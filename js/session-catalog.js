@@ -478,7 +478,7 @@ const session007Steps = [
     intro: 'Neighboring line and space positions represent neighboring steps.',
     blocks: [
       { type: 'notation', musicRefs: ['N001-A', 'N001-B', 'N001-C'], options: { reveal: true, revealDirections: true, revealLabels: false, revealLabel: 'Reveal directions' } },
-      { type: 'practice', phase: 'try', instruction: 'Point left to right across each card. Between notes, say repeat, up, or down. Then place your right hand over C–D–E and play the same shape on neighboring keys.', hint: 'Use only two notes first: same height means the same key; one step higher means move one white key right.' },
+      { type: 'practice', phase: 'try', instruction: 'Point left to right across each card. Between notes, say repeat, up, or down. Use the next step to try those shapes on the keys.', hint: 'Use only two notes first: same height means the same key; one step higher means move one white key right.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you connect higher/lower placement with right/left movement?', legacySelfCheck: true }
     ]
   },
@@ -487,7 +487,8 @@ const session007Steps = [
     intro: 'The staff guides movement even before every note has a name.',
     blocks: [
       { type: 'keyboard', labels: 'five-notes', highlights: ['C4', 'D4', 'E4'], assetRef: 'keyboard-c3-c5' },
-      { type: 'practice', phase: 'try', instruction: 'Choose each contour card in turn. Start on middle C and use adjacent C–D–E keys to follow its repeats, upward steps, and downward steps.', hint: 'Keep fingers 1–3 resting over C–D–E so “up” is one prepared key to the right.' },
+      { type: 'notation', musicRefs: ['N001-A', 'N001-B', 'N001-C'], options: { reveal: true, revealDirections: true, revealLabels: false, revealLabel: 'Check directions after playing' } },
+      { type: 'practice', phase: 'try', instruction: 'Start Contour A on middle C (C4), Contour B on E just above middle C (E4), and Contour C on middle C (C4). These are practice starts. Read the rest of each shape on neighboring C–D–E keys.', hint: 'Use right-hand fingers 1–3 for C–D–E. From the given start, move one white key for a step and press the same key again for a repeat.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you follow a four-note shape without letter labels?', legacySelfCheck: true }
     ]
   },

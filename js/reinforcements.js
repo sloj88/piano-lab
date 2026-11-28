@@ -51,7 +51,7 @@ export const reinforcementCatalog = {
   },
   'RF-READ-1': {
     id: 'RF-READ-1', title: 'Staff direction and time order', sessions: ['007', '008', '009', '010'],
-    repeat: 'Trace N001 left to right. Say repeat, up, or down between notes, then play the shape on C–D–E.',
+    repeat: 'Trace a contour card from left to right. Start A and C on middle C or B on the E just above it. Say repeat, up, or down, then play the shape.',
     prerequisite: 'Compare only two large noteheads: same height, one step higher, or one step lower. Move between C and D to match.',
     readiness: 'You can map an unfamiliar four-note contour to same, right, or left keyboard motion without needing letter names.',
     earlierSessionId: '007'

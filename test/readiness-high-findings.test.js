@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { sessionCatalog, assetCatalog } from '../js/session-catalog.js';
+import { musicLibrary } from '../js/music-library.js';
+import { reinforcementCatalog } from '../js/reinforcements.js';
+import { renderSessionStep } from '../js/session-renderer.js';
+
+const session = (id) => sessionCatalog.find((lesson) => lesson.id === id);
+const context = { music: musicLibrary, assets: assetCatalog, reinforcements: reinforcementCatalog };
+const render = (id, step, state = {}) => renderSessionStep(session(id), step, state, context);
+
+test('Session 007 gives each authored starting key beside the contour cards', () => {
+  const step = session('007').steps.find(({ id }) => id === 'play-the-shapes');
+  const cards = step.blocks.find(({ type }) => type === 'notation').musicRefs;
+  const instruction = step.blocks.find(({ type }) => type === 'practice').instruction;
+  assert.deepEqual(cards.map((id) => musicLibrary[id].measures[0].events.map(({ pitch }) => pitch)), [
+    ['C4', 'C4', 'D4', 'E4'], ['E4', 'D4', 'D4', 'C4'], ['C4', 'D4', 'E4', 'D4']
+  ]);
+  for (const ref of cards) {
+    const start = musicLibrary[ref].measures[0].events[0].pitch;
+    assert.match(instruction, new RegExp(`Contour ${ref.at(-1)} on [^()]+\\(${start}\\)`));
+  }
+  assert.match(reinforcementCatalog['RF-READ-1'].repeat, /A and C on middle C or B on the E/);
+  assert.match(render('007', 2), /Contour A[\s\S]+Contour B[\s\S]+Contour C/);
+});
