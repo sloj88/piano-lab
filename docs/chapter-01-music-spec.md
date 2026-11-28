@@ -16,7 +16,7 @@ All examples are original for Piano Lab. Before publication, a qualified piano t
 
 Scientific pitch notation is used in this specification so that implementers can identify an exact key. Learner-facing copy normally shows only the letter name once the position is established.
 
-- **Middle C is C4.** It is the C nearest the center of an 88-key piano and the fourth C from the left. On a shorter keyboard it may not be physically centered; the two-black-key rule remains dependable.
+- **Middle C is C4.** It is the fourth C from the left on a standard 88-key acoustic piano. The black-key group identifies the pitch class C. On shorter keyboards confirm C4 using the actual key range with octave shift and transpose neutral, or match to a verified reference. Recheck the register when changing instruments.
 - **Right-hand position:** C4–D4–E4–F4–G4 under fingers 1–2–3–4–5.
 - **Left-hand position:** C3–D3–E3–F3–G3 under fingers 5–4–3–2–1.
 - No exercise requires a key below C3 or above G4. A common 49-key portable keyboard can therefore support the chapter if it includes C3–G4.
@@ -69,6 +69,8 @@ Session 019 introduces two relative dynamic levels: **soft (`p`, piano)** and **
 Phrase shaping in Session 020 is taught through listening and plain language (“lead toward G, then settle back to C”). Crescendo and diminuendo symbols, slurs, articulation marks, and formal phrase-analysis terms are outside Chapter 01.
 
 ## Exercise and pattern library
+
+**Session 024 independent reading:** N003-E and N005-E are fresh one-measure 4/4 lines. Each uses four quarter notes. Treble D4–E4–D4–C4 uses RH 2–3–2–1. Bass D3–E3–E3–D3 uses LH 4–3–3–4. Give separate four-beat count-ins at an easy pulse and reveal note names after playing. The familiar landmark cards and listening pair are review. Session 023 retains both original D challenges.
 
 Durations use `q` = quarter note, `h` = half note, and `qr` = quarter rest. A vertical bar separates measures. Pitches separated by spaces sound in sequence. Repeated pitches require a new key press.
 
@@ -309,7 +311,7 @@ Typeset on paired treble and bass staves. The inactive staff contains one center
 5. Connect Measures 1–4, then Measures 5–8. Finally play all eight after a four-count.
 6. Add soft/strong contrast only after the hand changes and durations are dependable.
 
-The final piece uses only skills introduced by Session 020. Measure 7 is the single highest-coordination moment and receives isolated practice in Session 021. It contains a hand change but not simultaneous hands.
+Session 021 teaches written bass G3 before the piece preview. Use the existing bass F3 landmark to find the next space up, and map it to the next white key right with LH finger 1. Then practise the measure 6 C3–E3–G3 skips with LH 5–3–1 and the release back to C3 before joining measures 6–7. Measure 7 is the single highest-coordination moment and receives isolated practice in Session 021. It contains a hand change but not simultaneous hands.
 
 Reference audio is required for the polished target, but it should be offered after score preview. Provide: (1) rhythm plus count at 52 bpm, (2) hands/phrases separately at 52 bpm, and (3) a complete musical performance at 60–64 bpm. A moving beat cursor is useful but optional.
 

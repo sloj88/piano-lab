@@ -606,6 +606,7 @@ Point to the centered rest on the lower staff while the learner counts “1, 2, 
 - **Time budget:** preview 2 min; tapping 2 min; hands/sections 4 min; transition loop 3 min; two phrase attempts 2 min; reflection 1 min = **14 minutes**.
 - **Observable outcome:** Plays both four-measure sections separately and improves a specifically identified transition.
 - **Reflection:** Understanding—“Can I explain why I isolate a difficult place?” Playing—“Which measure is ready, practicing, or stuck?”
+- **Bass reading bridge:** Before the piece preview, find written G3 as the space just above F3 and play F–G with LH 2–1. Isolate the measure 6 C3–E3–G3 skips and rehearse releasing G3 as the hand returns easily to C3 on the next downbeat.
 - **Practicing:** Repeat only the named measure plus one neighboring measure using **RF-FINAL-1**.
 - **Stuck:** Remove pitch: tap M6–7 with hand labels; then play C3 on beat 1 and C4/D4 on beats 3/4. Revisit Session 015 or 017 as appropriate.
 - **Keep Playing:** Practice starting from Measure 5 and from Measure 7 so the piece does not depend on always starting at the beginning.

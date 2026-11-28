@@ -54,8 +54,10 @@ test('all count-bearing WAVs start with the correct audible sequence for their m
     ['p03-rhythm-count', 52], ['p03-sections', 52], ['p03-performance', 62],
     ...chapterTwo.map(({ audioRef, tempo, meter }) => [audioRef, tempo.model, meter.beats])
   ];
+  const listeningPairs = new Set(Object.values(musicLibrary).filter(({ kind }) => kind === 'listening-set')
+    .flatMap(({ pairs }) => pairs.map(({ audioRef }) => audioRef)));
   assert.deepEqual(fixtures.map(([id]) => id).sort(),
-    Object.values(assetCatalog).filter(({ type, id }) => type === 'audio' && !id.startsWith('e001-pair-')).map(({ id }) => id).sort());
+    Object.values(assetCatalog).filter(({ type, id }) => type === 'audio' && !listeningPairs.has(id)).map(({ id }) => id).sort());
   for (const [id, bpm, countIn = 4] of fixtures) {
     const samples = readAsset(id);
     const beat = 60 / bpm;

@@ -47,6 +47,13 @@ export const musicLibrary = {
       }
     ]
   },
+  E003: {
+    id: 'E003', title: 'Same or different single notes', kind: 'listening-set',
+    pairs: [
+      { id: 'A', answer: 'same', audioRef: 'e003-pair-a', first: ['C4'], second: ['C4'] },
+      { id: 'B', answer: 'different', audioRef: 'e003-pair-b', first: ['C4'], second: ['D4'] }
+    ]
+  },
   P001: {
     id: 'P001',
     title: 'Sixteen steady beats',
@@ -75,11 +82,12 @@ export const musicLibrary = {
   N002: { id: 'N002', title: 'Treble landmarks', kind: 'reference-set', refs: ['N002-A', 'N002-B'] },
   'N002-A': meteredExample('N002-A', 'Middle C and treble G', [[['C4', 1, 'quarter'], ['G4', 5, 'quarter'], ['C4', 1, 'half']]]),
   'N002-B': meteredExample('N002-B', 'Treble G and middle C', [[['G4', 5, 'quarter'], ['C4', 1, 'quarter'], ['G4', 5, 'half']]]),
-  N003: { id: 'N003', title: 'Treble C–D–E reading cards', kind: 'reference-set', refs: ['N003-A', 'N003-B', 'N003-C', 'N003-D'] },
+  N003: { id: 'N003', title: 'Treble C–D–E reading cards', kind: 'reference-set', refs: ['N003-A', 'N003-B', 'N003-C', 'N003-D', 'N003-E'] },
   'N003-A': meteredExample('N003-A', 'Reading card A', [[['C4', 1, 'quarter'], ['D4', 2, 'quarter'], ['E4', 3, 'quarter'], ['D4', 2, 'quarter']]]),
   'N003-B': meteredExample('N003-B', 'Reading card B', [[['E4', 3, 'quarter'], ['E4', 3, 'quarter'], ['D4', 2, 'quarter'], ['C4', 1, 'quarter']]]),
   'N003-C': meteredExample('N003-C', 'Reading card C', [[['C4', 1, 'quarter'], ['C4', 1, 'quarter'], ['D4', 2, 'quarter'], ['E4', 3, 'quarter']]]),
   'N003-D': meteredExample('N003-D', 'Reading challenge D', [[['D4', 2, 'quarter'], ['C4', 1, 'quarter'], ['D4', 2, 'quarter'], ['E4', 3, 'quarter']]]),
+  'N003-E': meteredExample('N003-E', 'New treble line', [[['D4', 2, 'quarter'], ['E4', 3, 'quarter'], ['D4', 2, 'quarter'], ['C4', 1, 'quarter']]], { notation: { clef: 'treble' } }),
   P01: meteredExample('P01', 'Three-Step Walk', [
     [['C4', 1, 'quarter'], ['D4', 2, 'quarter'], ['E4', 3, 'half']],
     [['E4', 3, 'quarter'], ['D4', 2, 'quarter'], ['C4', 1, 'half']],
@@ -104,11 +112,12 @@ export const musicLibrary = {
   N004: { id: 'N004', title: 'Bass landmarks', kind: 'reference-set', refs: ['N004-A', 'N004-B'] },
   'N004-A': meteredExample('N004-A', 'Bass C and F', [[['C3', 5, 'quarter'], ['F3', 2, 'quarter'], ['C3', 5, 'half']]], { notation: { clef: 'bass' } }),
   'N004-B': meteredExample('N004-B', 'Bass F and C', [[['F3', 2, 'quarter'], ['C3', 5, 'quarter'], ['F3', 2, 'half']]], { notation: { clef: 'bass' } }),
-  N005: { id: 'N005', title: 'Bass C–D–E reading cards', kind: 'reference-set', refs: ['N005-A', 'N005-B', 'N005-C', 'N005-D'] },
+  N005: { id: 'N005', title: 'Bass C–D–E reading cards', kind: 'reference-set', refs: ['N005-A', 'N005-B', 'N005-C', 'N005-D', 'N005-E'] },
   'N005-A': meteredExample('N005-A', 'Bass reading card A', [[['C3', 5, 'quarter'], ['D3', 4, 'quarter'], ['E3', 3, 'quarter'], ['D3', 4, 'quarter']]], { notation: { clef: 'bass' } }),
   'N005-B': meteredExample('N005-B', 'Bass reading card B', [[['E3', 3, 'quarter'], ['E3', 3, 'quarter'], ['D3', 4, 'quarter'], ['C3', 5, 'quarter']]], { notation: { clef: 'bass' } }),
   'N005-C': meteredExample('N005-C', 'Bass reading card C', [[['C3', 5, 'quarter'], ['C3', 5, 'quarter'], ['D3', 4, 'quarter'], ['E3', 3, 'quarter']]], { notation: { clef: 'bass' } }),
   'N005-D': meteredExample('N005-D', 'Bass reading challenge D', [[['D3', 4, 'quarter'], ['C3', 5, 'quarter'], ['D3', 4, 'quarter'], ['E3', 3, 'quarter']]], { notation: { clef: 'bass' } }),
+  'N005-E': meteredExample('N005-E', 'New bass line', [[['D3', 4, 'quarter'], ['E3', 3, 'quarter'], ['E3', 3, 'quarter'], ['D3', 4, 'quarter']]], { notation: { clef: 'bass' } }),
   H001: {
     id: 'H001', title: 'Hands take turns', kind: 'hand-pattern', meter: { beats: 4, beatValue: 4 }, tempo: { min: 48, max: 56 },
     measures: [

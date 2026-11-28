@@ -1,3 +1,5 @@
+import { reinforcementCatalog } from './reinforcements.js';
+
 const explain = (...paragraphs) => ({ type: 'text', phase: 'explain', paragraphs });
 const demonstrate = (...paragraphs) => ({ type: 'text', phase: 'demonstrate', paragraphs });
 const score = (musicRefs, options = {}) => ({
@@ -13,7 +15,7 @@ const model = (id, counts, transcript, bpm = 56) => ({
   tracks: [{ assetRef: id, label: `Play with a ${counts}-beat count-in` }], transcript
 });
 
-function session({ id, title, type, objective, prerequisites, musicRefs, assetRefs = [], card, additionalCards = [], revisit, repeat, minutes = 12,
+function session({ id, title, type, objective, prerequisites, musicRefs, assetRefs = [], card, additionalCards = [], revisit, repeat, stuckChoices, minutes = 12,
   preview, demonstration, practice, outcome, understanding, playing, extension }) {
   return {
     id, title, type, chapter: 2, objective, prerequisites,
@@ -30,17 +32,23 @@ function session({ id, title, type, objective, prerequisites, musicRefs, assetRe
       practicing: { label: 'Practicing', guidance: 'Try one short repeat and check what changed.', reinforcementRefs: [card], ...(repeat ? { exercise: repeat } : {}) },
       stuck: {
         label: 'Stuck',
-        guidance: revisit
+        guidance: stuckChoices ? 'Choose one short repair below.' : revisit
           ? 'Try the simpler starting point below, or revisit the earlier session.'
           : 'Try the simpler starting point below, or choose a session to revisit.',
         reinforcementRefs: [card],
-        ...(revisit ? { earlierSessionId: revisit } : {})
+        ...(revisit ? { earlierSessionId: revisit } : {}),
+        ...(stuckChoices ? { choices: stuckChoices } : {})
       }
     },
     reinforcementRefs: [card, ...additionalCards],
     pedagogicalReview: [`Session ${id} score, physical instructions, and beginner pacing require qualified piano-teacher review.`]
   };
 }
+
+const pieceRecoveryChoices = [
+  { label: 'Window Lights is hard to keep going', instruction: 'Count three and play just the bar where you lost the pulse. Count the final silent beat if you work on the ending.', card: 'RF02-PIECE-T', revisits: [{ sessionId: '045', label: 'Build Window Lights' }] },
+  { label: 'Footpath is hard to keep going', instruction: 'Tap one eighth-note pair into the next “1,” then play just that join slowly with an easy left hand.', card: 'RF02-PIECE-B', revisits: [{ sessionId: '047', label: 'Build Footpath' }] }
+];
 
 export const chapterTwoSessions = [
   session({
@@ -96,12 +104,12 @@ export const chapterTwoSessions = [
     prerequisites: ['013', '026'], musicRefs: ['C02-028'], card: 'RF02-BASS', revisit: '013',
     preview: [explain('Bass F sits on the fourth line from the bottom. G is in the space immediately above it. In this position, that step up moves right by one white key.'),
       firstBar('C02-028', 'One step up from bass F', { readingChallenge: true }),
-      tryIt('Point to F on the line and G in the space above. Set your left little finger on lower C, then play F with finger 2 and G with finger 1 without shifting your hand.', 'Start at the C one octave below middle C. The next white keys to the right are D, E, F, and G.')],
+      tryIt('Point to F on the line and G in the space above. Find lower C to orient your left hand. Play F with finger 2 and G with finger 1. Let the wrist adjust easily.', 'Start at the C one octave below middle C. The next white keys to the right are D, E, F, and G.')],
     demonstration: [score(['C02-028'], { readingChallenge: true }), demonstrate('Trace bar 1 up and back from F. Follow the downward steps in bar 2. Notice the matching staff positions across the barline. Release and press again when the same note repeats.')],
     practice: [reading(['C02-028']), tryIt('Prepare LH silently and play each bar alone, then both after one four-count. Notice the direction at each step and listen for two separate F attacks across the barline.', 'Find F with finger 2, then add only the step up to G with finger 1 before trying the full bar.')],
     outcome: 'Can you follow the bass notes in either direction while keeping the hand comfortable?',
     understanding: 'I can find G from F and tell repeats from steps.',
-    playing: 'I can read both bars without shifting the left-hand position.',
+    playing: 'I can read both bars with an easy left hand.',
     extension: 'Return to the start of either bar and play it once more.'
   }),
   session({
@@ -195,6 +203,11 @@ export const chapterTwoSessions = [
     prerequisites: ['030', '032', '033'], musicRefs: ['C02-032', 'C02-034-T2', 'C02-034-B3', 'C02-034-T4'],
     card: 'RF02-THREE', additionalCards: ['RF02-TWO', 'RF02-WHOLE'], revisit: '032',
     repeat: 'Pick the count that slipped. Revisit 030 for two beats, 032 for three, or 033 for four. Then count in and play one bar of that meter.',
+    stuckChoices: [
+      { label: 'I lose the two-beat count', instruction: 'Say “1, 2” evenly once, then begin the first bar on the next 1.', card: 'RF02-TWO', revisits: [{ sessionId: '030', label: 'Two beats to a bar' }] },
+      { label: 'I lose the three-beat count', instruction: 'Say “1, 2, 3” evenly. Tap the first note when you reach the next 1.', card: 'RF02-THREE', revisits: [{ sessionId: '032', label: 'Three beats to a bar' }] },
+      { label: 'I lose the four-beat count', instruction: 'Say four even counts before the first note. Count all four beats while holding one key.', card: 'RF02-WHOLE', revisits: [{ sessionId: '033', label: 'Four steady beats' }] }
+    ],
     preview: [
       explain('The top number tells you how many beats to count before entering. Recall the count for this familiar card.'),
       firstBar('C02-032', 'Recall a familiar count-in', { readingChallenge: true }),
@@ -441,6 +454,11 @@ export const chapterTwoSessions = [
     prerequisites: ['036', '039', '040', '043'], musicRefs: ['C02-044-T', 'C02-044-B'],
     card: 'RF02-TIE', additionalCards: ['RF02-REST', 'RF02-PAIR'], revisit: '043',
     repeat: 'Choose one beat to repair. For silence, revisit 036. For the pair, revisit 039 or 040. For a hold, revisit 042 or 043. Then retry the beat in its bar.',
+    stuckChoices: [
+      { label: 'I lose the silent beats', instruction: 'Count one bar aloud and let your hand stay quiet through each rest.', card: 'RF02-REST', revisits: [{ sessionId: '036', label: 'Count through rests' }] },
+      { label: 'I rush a repeated note or pair', instruction: 'Say “1-and, 2.” Tap each syllable, keeping the numbered beats even.', card: 'RF02-PAIR', revisits: [{ sessionId: '038', label: 'Share one beat' }] },
+      { label: 'I press again at the tie', instruction: 'Press once before the barline, then keep the key down through the new 1.', card: 'RF02-TIE', revisits: [{ sessionId: '042', label: 'Hold across a barline' }, { sessionId: '043', label: 'Bass tie' }] }
+    ],
     preview: [
       explain('The score can ask for a release, a fresh attack on the same key, or a continuing hold. Look for the mark that tells you which action to use.'),
       score(['C02-044-T', 'C02-044-B'], { readingChallenge: true }),
@@ -582,6 +600,7 @@ export const chapterTwoSessions = [
     assetRefs: ['c02-p01-reference', 'c02-p02-reference'],
     card: 'RF02-PIECE-T', additionalCards: ['RF02-PIECE-B'], revisit: '046',
     repeat: 'For Window Lights, count three and reconnect one join softly. For Footpath, tap one pair into the next 1, then play the join with an easy left hand.',
+    stuckChoices: pieceRecoveryChoices,
     preview: [
       explain('The two pieces have different characters. Recall the gentle p and comfortable f from Session 019.'),
       score(['C02-P01', 'C02-P02'], { readingChallenge: true }),
@@ -637,6 +656,11 @@ export const chapterTwoSessions = [
     assetRefs: ['c02-052-rhythm'], card: 'RF02-READ',
     additionalCards: ['RF02-START', 'RF02-TWO', 'RF02-REST', 'RF02-PAIR', 'RF02-PIECE-T', 'RF02-PIECE-B'],
     repeat: 'Choose support for one task. For a sight start, rehearse the silent setup in Session 026 or shorten the line to one bar. For rhythm, revisit Session 030 for the count-in, 036 for silence, or 038 for pairs. For piece continuity, replay one join from Session 046 or 048.',
+    stuckChoices: [
+      { label: 'I cannot find my start on the staff', instruction: 'Try only the first bar. Use a familiar staff position to find the starting key and count in again.', card: 'RF02-READ', revisits: reinforcementCatalog['RF02-READ'].revisitOptions },
+      { label: 'I lose the rhythm or count', instruction: 'Say “1, 2” evenly, then clap just one bar and keep saying both numbers through any silence.', card: 'RF02-TWO', revisits: [{ sessionId: '030', label: 'Two-beat count-in' }, { sessionId: '036', label: 'Silence' }, { sessionId: '038', label: 'Eighth-note pairs' }] },
+      ...pieceRecoveryChoices
+    ],
     preview: [
       explain('Use the reading routine you have built through the chapter. Give yourself one comfortable attempt at each task and choose one thing to revisit afterward.'),
       firstBar('C02-026', 'Warm-up · a familiar bar', { readingChallenge: true }),

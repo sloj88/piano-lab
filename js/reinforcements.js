@@ -3,7 +3,7 @@ export const reinforcementCatalog = {
     id: 'RF-KG-1',
     title: 'Keyboard groups and C landmarks',
     sessions: ['001', '002'],
-    repeat: 'Find three groups of two black keys. For each, point to the white key immediately left and say “C.” Choose the C nearest the instrument’s middle and play it once.',
+    repeat: 'Find three groups of two black keys. For each, point to the white key immediately left and say “C.” Return to the middle C confirmed in Session 001 and play it once. Recheck the register if you changed instruments.',
     prerequisite: 'Cover most of the keyboard so only one two-black-key group and nearby white keys remain. Touch the group, slide to its left edge, and point to C without playing.',
     readiness: 'You can find C beside two different two-black-key groups without counting white keys from an end.',
     earlierSessionId: null
@@ -12,8 +12,8 @@ export const reinforcementCatalog = {
     id: 'RF-RH-1',
     title: 'Right-hand five-note position and control',
     sessions: ['001', '004'],
-    repeat: 'Place right-hand fingers 1–5 on C–G, play C–D–E–F–G and back once per steady beat, then release the hand completely.',
-    prerequisite: 'Rest right-hand finger 1 on C and finger 2 on D. Alternate C and D for four slow beats without moving the wrist sideways.',
+    repeat: 'Play C–D–C slowly with fingers 1–2–1. Add E if that feels easy. Release your hand and take a break before another attempt.',
+    prerequisite: 'Rest right-hand finger 1 on C and finger 2 on D. Alternate C and D slowly. Keep the wrist free to adjust and release your hand afterward. Stop for pain, numbness, tingling, or tension that persists after a pause.',
     readiness: 'You can play the five-note walk with the intended fingers, no extra turn-around pause, and no pain or persistent tension.',
     earlierSessionId: null
   },
@@ -22,7 +22,7 @@ export const reinforcementCatalog = {
     title: 'Same and different pitch',
     sessions: ['002'],
     repeat: 'Hear one listening pair, replay it once, choose Same or Different, reveal the notes, and play both versions on your physical keys.',
-    prerequisite: 'Compare two single-note pairs on your piano: C then C, and C then D. Say “same key” or “different key,” then look at the keys.',
+    prerequisite: 'In Session 002, choose the short listening option under Stuck. Hear two single notes and choose Same or Different before revealing them.',
     readiness: 'You can identify two of the three short pairs with replay available and point to the changed position after the reveal.',
     earlierSessionId: '001'
   },
@@ -51,7 +51,7 @@ export const reinforcementCatalog = {
   },
   'RF-READ-1': {
     id: 'RF-READ-1', title: 'Staff direction and time order', sessions: ['007', '008', '009', '010'],
-    repeat: 'Trace N001 left to right. Say repeat, up, or down between notes, then play the shape on C–D–E.',
+    repeat: 'Trace a contour card from left to right. Start A and C on middle C or B on the E just above it. Say repeat, up, or down, then play the shape.',
     prerequisite: 'Compare only two large noteheads: same height, one step higher, or one step lower. Move between C and D to match.',
     readiness: 'You can map an unfamiliar four-note contour to same, right, or left keyboard motion without needing letter names.',
     earlierSessionId: '007'
@@ -95,7 +95,7 @@ export const reinforcementCatalog = {
     id: 'RF-BASS-1', title: 'Bass landmarks C and F', sessions: ['013', '014', '016'],
     repeat: 'Shuffle four C3/F3 cards. Point, name, and play; then perform N004 A.',
     prerequisite: 'Match only written C3 in the bass second space to left-hand C3. Add F3 after three accurate C3 matches.',
-    readiness: 'You can identify both written landmarks and play with left-hand fingers 5 and 2 without shifting the five-note position.',
+    readiness: 'You can identify both written landmarks and play with left-hand fingers 5 and 2 with a comfortably mobile hand.',
     earlierSessionId: '013'
   },
   'RF-BASS-2': {
@@ -150,7 +150,7 @@ export const reinforcementCatalog = {
   'RF-FINAL-1': {
     id: 'RF-FINAL-1', title: 'Build Across the Keys in sections', sessions: ['021', '022', '023', '024'],
     repeat: 'Choose one two-measure unit from P03. Tap and count it, play each involved hand alone, then play the unit once in context.',
-    prerequisite: 'For Measures 6–7, tap hand labels only: LH on beat 1 of Measure 7, wait on beat 2, RH on beats 3 and 4. Then use only C3, C4, and D4.',
+    prerequisite: 'If measure 6 is hard to read, find written F and the G space just above it in Session 021. Try the left-hand C, E, G and release G before returning to lower C. For measure 7 alone, count left, rest, right, right.',
     readiness: 'You can play Measures 1–4 and 5–8 separately and name the specific measure or transition needing work.',
     earlierSessionId: '021'
   },

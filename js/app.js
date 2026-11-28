@@ -116,7 +116,7 @@ function renderHomeView({ focus = false } = {}) {
 function openSession(sessionId, { focus = true } = {}) {
   const nextNavigation = revisitSession(sessionId, sessionCatalog, progress, navigation);
   if (nextNavigation.viewingSessionId !== sessionId) return;
-  navigation = nextNavigation;
+  navigation = { viewingSessionId: nextNavigation.viewingSessionId };
   elements.home.hidden = true;
   elements.learning.hidden = false;
   render({ focus });
@@ -129,7 +129,7 @@ function render({ focus = false } = {}) {
   updateMetadata(session);
   elements.step.innerHTML = renderSessionStep(session, state.stepIndex, state, {
     music: musicLibrary, reinforcements: reinforcementCatalog, assets: assetCatalog,
-    endOfCatalog: nextSessionId(session.id, sessionCatalog) === null
+    endOfCatalog: nextSessionId(session.id, sessionCatalog) === null, supportOriginId: navigation.supportOriginId
   });
   renderNavigation(session, state);
   updateProgress(session, state);
@@ -173,6 +173,7 @@ elements.chapterNavigation.addEventListener('click', (event) => {
   const button = event.target.closest('[data-session]');
   if (!button) return;
   navigation = revisitSession(button.dataset.session, sessionCatalog, progress, navigation);
+  if (navigation.viewingSessionId === navigation.supportOriginId) navigation = { viewingSessionId: navigation.viewingSessionId };
   render({ focus: true });
 });
 elements.stepList.addEventListener('click', (event) => {
@@ -191,7 +192,11 @@ elements.step.addEventListener('change', (event) => {
   if (readiness) progress = store.setReadiness(session.id, readiness.value);
   renderNavigation(session, progress.sessions[session.id]);
   updateProgress(session, progress.sessions[session.id]);
-  if (readiness) $('[data-readiness-guidance]').innerHTML = renderReadinessGuidance(session, progress.sessions[session.id], reinforcementCatalog);
+  if (readiness) {
+    stopActiveMedia();
+    $('[data-readiness-guidance]').innerHTML = renderReadinessGuidance(session, progress.sessions[session.id], reinforcementCatalog,
+      { music: musicLibrary, assets: assetCatalog });
+  }
 });
 elements.step.addEventListener('click', (event) => {
   if (event.target.closest('[data-ask-chatgpt]')) {
@@ -226,16 +231,18 @@ elements.step.addEventListener('click', (event) => {
     const card = listeningAnswer.closest('[data-listening-pair]');
     card.dataset.selectedAnswer = listeningAnswer.dataset.listeningAnswer;
     card.querySelectorAll('[data-listening-answer]').forEach((button) => button.setAttribute('aria-pressed', String(button === listeningAnswer)));
+    if (card.querySelector('[data-listening-reveal]').hidden) card.querySelector('[data-reveal-answer]').disabled = false;
     card.querySelector('.audio-status').textContent = `${listeningAnswer.textContent} selected. Reveal when you are ready to check.`;
     return;
   }
   const revealAnswer = event.target.closest('[data-reveal-answer]');
   if (revealAnswer) {
     const card = revealAnswer.closest('[data-listening-pair]');
+    const selected = card.dataset.selectedAnswer;
+    if (!selected) return;
     const reveal = card.querySelector('[data-listening-reveal]');
     reveal.hidden = false;
-    const selected = card.dataset.selectedAnswer;
-    const result = selected ? (selected === card.dataset.answer ? 'Your choice matches.' : 'Your choice was different this time.') : 'No choice was recorded; use the notes to explore the sound.';
+    const result = selected === card.dataset.answer ? 'Your choice matches.' : 'Your choice was different this time.';
     card.querySelector('.audio-status').textContent = `${result} The answer and notes are revealed.`;
     revealAnswer.textContent = 'Answer revealed';
     revealAnswer.disabled = true;
@@ -296,8 +303,16 @@ elements.step.addEventListener('click', (event) => {
   }
   const revisit = event.target.closest('[data-revisit-session]');
   if (revisit) {
+    const origin = navigation.viewingSessionId;
     navigation = revisitSession(revisit.dataset.revisitSession, sessionCatalog, progress, navigation);
+    if (navigation.viewingSessionId !== origin && !navigation.supportOriginId) {
+      navigation = { ...navigation, supportOriginId: origin };
+    }
     render({ focus: true });
+    return;
+  }
+  if (event.target.closest('[data-return-from-support]') && navigation.supportOriginId) {
+    openSession(navigation.supportOriginId);
     return;
   }
   if (event.target.closest('[data-finish-session]')) {
