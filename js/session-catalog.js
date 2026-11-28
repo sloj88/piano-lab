@@ -156,7 +156,7 @@ const publishedSteps = [
         ]
       },
       { type: 'keyboard', labels: 'five-notes', highlights: ['C4', 'D4', 'E4', 'G4'], assetRef: 'keyboard-c3-c5' },
-      { type: 'text', phase: 'demonstrate', paragraphs: ['Read left to right. The melody climbs C–D–E, skips over F to G, then walks back E–D–C.'] },
+      { type: 'text', phase: 'demonstrate', paragraphs: ['Read left to right. The melody steps up C–D–E, skips over F to G, then skips back over F to E. It ends by stepping down D–C.'] },
       { type: 'musical-pattern', musicRef: 'M001' },
       {
         type: 'practice', phase: 'try',

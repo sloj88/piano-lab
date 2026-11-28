@@ -128,3 +128,15 @@ test('tempo labels and fixed-volume alternatives make a separate distinction fro
   for (const id of ['046', '048', '050']) assert.match(render(id, 'preview'), /always sound at one volume/);
   assert.match(render('052', 'play'), /always sound at one volume/);
 });
+
+test('first melody names both skips and the Chapter 01 rhythm answer stays behind its reveal', () => {
+  assert.deepEqual(musicLibrary.M001.events.map(({ pitch }) => pitch), ['C4', 'D4', 'E4', 'G4', 'E4', 'D4', 'C4']);
+  assert.match(render('001', 'first-melody'), /skips over F to G, then skips back over F to E/);
+
+  const challenge = render('023', 'rhythm-reading-challenges');
+  assert.doesNotMatch(challenge, /Count 1 D\?/);
+  const firstCard = challenge.match(/<article class="notation-card"><h4>Rhythm card<\/h4>(.*?)<\/article>/s)?.[1];
+  const [unrevealed, answer] = firstCard.split('<details class="score-reveal">');
+  assert.doesNotMatch(unrevealed, /C3 quarter|D3 quarter/);
+  assert.match(answer, /C3 quarter.*D3 quarter.*quarter rest.*E3 quarter/);
+});
