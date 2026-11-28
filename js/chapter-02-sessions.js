@@ -96,12 +96,12 @@ export const chapterTwoSessions = [
     prerequisites: ['013', '026'], musicRefs: ['C02-028'], card: 'RF02-BASS', revisit: '013',
     preview: [explain('Bass F sits on the fourth line from the bottom. G is in the space immediately above it. In this position, that step up moves right by one white key.'),
       firstBar('C02-028', 'One step up from bass F', { readingChallenge: true }),
-      tryIt('Point to F on the line and G in the space above. Set your left little finger on lower C, then play F with finger 2 and G with finger 1 without shifting your hand.', 'Start at the C one octave below middle C. The next white keys to the right are D, E, F, and G.')],
+      tryIt('Point to F on the line and G in the space above. Find lower C to orient your left hand. Play F with finger 2 and G with finger 1. Let the wrist adjust easily.', 'Start at the C one octave below middle C. The next white keys to the right are D, E, F, and G.')],
     demonstration: [score(['C02-028'], { readingChallenge: true }), demonstrate('Trace bar 1 up and back from F. Follow the downward steps in bar 2. Notice the matching staff positions across the barline. Release and press again when the same note repeats.')],
     practice: [reading(['C02-028']), tryIt('Prepare LH silently and play each bar alone, then both after one four-count. Notice the direction at each step and listen for two separate F attacks across the barline.', 'Find F with finger 2, then add only the step up to G with finger 1 before trying the full bar.')],
     outcome: 'Can you follow the bass notes in either direction while keeping the hand comfortable?',
     understanding: 'I can find G from F and tell repeats from steps.',
-    playing: 'I can read both bars without shifting the left-hand position.',
+    playing: 'I can read both bars with an easy left hand.',
     extension: 'Return to the start of either bar and play it once more.'
   }),
   session({

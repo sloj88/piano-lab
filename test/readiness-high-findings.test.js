@@ -33,3 +33,14 @@ test('middle C setup distinguishes actual sounding register from keyboard geogra
   assert.match(render('011', 0), /confirm C4 again[\s\S]+keyboard has C3/);
   assert.doesNotMatch(setup + render('002', 0) + render('011', 0) + reinforcementCatalog['RF-KG-1'].repeat, /C nearest/);
 });
+
+test('Session 001 sets up a stable instrument before playing and offers a smaller hand position', () => {
+  const firstStep = render('001', 0);
+  assert.match(firstStep, /stable seat[\s\S]+keyboard does not wobble[\s\S]+Support both feet[\s\S]+reach the keys easily/);
+  const fingers = render('001', 3);
+  assert.match(fingers, /wrist roughly in line[\s\S]+free to move/);
+  assert.match(fingers, /C–D–C[\s\S]+C–D–E–D–C/);
+  assert.match(fingers, /Stop playing if you feel pain, numbness, tingling, or tension/);
+  assert.match(render('001', 4), /That is enough for a first try/);
+  assert.doesNotMatch(fingers + reinforcementCatalog['RF-RH-1'].prerequisite, /keep your wrist level|Lift only|without moving the wrist/);
+});

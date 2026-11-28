@@ -55,7 +55,8 @@ const publishedSteps = [
         type: 'text', phase: 'explain',
         paragraphs: [
           'The wide <strong>white keys</strong> are the notes you will begin with. The shorter <strong>black keys</strong> sit above them.',
-          'Look across your instrument. Black keys always alternate in groups of <strong>two</strong> and <strong>three</strong>. These groups are your landmarks.'
+          'Look across your instrument. Black keys repeat in groups of <strong>two</strong> and <strong>three</strong>. These groups are your landmarks.',
+          'Before you play, use a stable seat and make sure the keyboard does not wobble. Support both feet on the floor or a firm footrest. Sit close enough to reach the keys easily, with room for your elbows to move and your shoulders to stay relaxed.'
         ]
       },
       { type: 'keyboard', labels: 'groups', highlights: [], assetRef: 'keyboard-c3-c5' },
@@ -120,22 +121,22 @@ const publishedSteps = [
     id: 'finger-pattern',
     title: 'Your first finger pattern',
     kicker: 'Move with ease',
-    intro: 'Give each finger one note and let your hand stay calm.',
+    intro: 'Learn the finger numbers and choose a comfortable group of keys.',
     blocks: [
       {
         type: 'text', phase: 'explain',
         paragraphs: [
           'Right-hand fingers are numbered from thumb to pinky: <strong>thumb 1</strong>, index 2, middle 3, ring 4, pinky 5.',
-          'Sit tall but not stiff. Let your shoulders drop, keep your wrist level, and curve your fingers as if loosely holding a small ball. Place fingers 1–5 on C–G.'
+          'Let your shoulders drop. Keep your wrist roughly in line with your arm and free to move. Let unused fingers rest easily. Start with two or three keys if the five-key position feels crowded or stretched.'
         ]
       },
       { type: 'finger-position', hand: 'right', assetRef: 'right-hand-fingers' },
       { type: 'keyboard', labels: 'fingers', highlights: ['C4', 'D4', 'E4', 'F4', 'G4'], assetRef: 'keyboard-c3-c5' },
-      { type: 'text', phase: 'demonstrate', paragraphs: ['Play upward slowly: C–D–E–F–G with fingers 1–2–3–4–5. Then play downward: G–F–E–D–C with 5–4–3–2–1.'] },
+      { type: 'text', phase: 'demonstrate', paragraphs: ['Try C–D–C with thumb, index, thumb (1–2–1). For three keys, try C–D–E–D–C (1–2–3–2–1). If five keys feel comfortable, try C–D–E–F–G and back with fingers 1–5 and back.'] },
       {
         type: 'practice', phase: 'try',
-        instruction: 'On your piano, play up and down three times. Lift only the finger you need. Pause if your wrist tightens, gently shake out your hand, and reset.',
-        hint: 'Quiet and even is better than fast. There is no need to stretch—place the hand so each fingertip rests naturally over its key.'
+        instruction: 'Play one of these patterns slowly. Release each key as you move on. Let your hand come away from the keys afterward. Take a break or reset before repeating. Stop playing if you feel pain, numbness, tingling, or tension that stays after a pause.',
+        hint: 'Choose fewer keys whenever a span feels uncomfortable. Let your hand come away from the keyboard between tries.'
       },
       { type: 'reflection', phase: 'reflect', prompt: 'Were your shoulders loose? Did every note sound on its own? Comfort and control matter more than speed.', legacySelfCheck: true }
     ]
@@ -149,7 +150,7 @@ const publishedSteps = [
       {
         type: 'text', phase: 'explain',
         paragraphs: [
-          'Keep your right hand in the same five-note position. Your melody is <strong>C–D–E–G–E–D–C</strong>. The matching fingers are <strong>1–2–3–5–3–2–1</strong>.',
+          'Use the same keys as before. Here is the full melody, if you want to try it: <strong>C–D–E–G–E–D–C</strong>. The matching fingers are <strong>1–2–3–5–3–2–1</strong>.',
           'Each dash means “next note,” not a long pause. Play at any steady, comfortable speed.'
         ]
       },
@@ -158,10 +159,10 @@ const publishedSteps = [
       { type: 'musical-pattern', musicRef: 'M001' },
       {
         type: 'practice', phase: 'try',
-        instruction: 'First say the note names. Next, tap the finger numbers on your leg. Then play one note at a time on your piano. When that feels clear, play the whole melody without stopping.',
-        hint: 'The only leap is from E (finger 3) to G (finger 5). Keep finger 5 resting over G so the leap feels small.'
+        instruction: 'Say the note names, then try the opening C–D or C–D–E on your piano. That is enough for a first try. If the hand moves easily, play more of the melody at your own pace.',
+        hint: 'Let your hand move easily toward G. If reaching it feels awkward, stop after the opening notes and release your hand.'
       },
-      { type: 'reflection', phase: 'reflect', prompt: 'Now look away from the pattern and play it from memory. If you miss a note, calmly begin again—mistakes are useful information.', legacySelfCheck: true }
+      { type: 'reflection', phase: 'reflect', prompt: 'Which part could you play comfortably? Try the opening from memory only if you want another go.', legacySelfCheck: true }
     ]
   }
 ];
@@ -227,7 +228,7 @@ const sliceBSessions = () => [
     prerequisites: ['007'], duration: { min: 10, max: 15 }, steps: session008Steps,
     musicRefs: ['N002', 'N002-A', 'N002-B'], assetRefs: ['keyboard-c3-c5'],
     outcome: 'Identifies written C and G without a mnemonic and plays the matching keys in a fixed right-hand position.',
-    reflection: { understanding: 'I can recognize middle C and treble G from their staff locations.', playing: 'I can move between C with finger 1 and G with finger 5 without shifting my hand.' },
+    reflection: { understanding: 'I can recognize middle C and treble G from their staff locations.', playing: 'I can move between C with finger 1 and G with finger 5 while allowing small, comfortable hand movements.' },
     keepPlaying: ['Find another C and G on the keyboard and compare whether they sound higher or lower. Staff reading stays at middle C and treble G.'],
     readiness: {
       ready: { label: 'Ready', guidance: 'Continue when you choose, or shuffle the two landmarks once more.' },
@@ -287,7 +288,7 @@ const session002Steps = [
     id: 'retrieve-melody', title: 'Bring back the melody', kicker: 'Play from memory',
     intro: 'Recall the shape before you reveal the sequence.',
     blocks: [
-      { type: 'text', phase: 'explain', paragraphs: ['Place right-hand fingers 1–5 over C–G. Try the short melody from Session 001 once from memory. A pause to think is useful; perfection is not required.'] },
+      { type: 'text', phase: 'explain', paragraphs: ['Prepare the keys you used in Session 001. Try the opening of the melody or, if comfortable, the whole melody once from memory. A pause to think is useful; perfection is not required.'] },
       { type: 'practice', phase: 'try', instruction: 'Play the melody once from memory. Then use the hint to check the sequence and make one calm correction if needed.', hint: 'C–D–E–G–E–D–C with right-hand fingers 1–2–3–5–3–2–1.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Which part returned first: the note names, the finger pattern, or the sound?', legacySelfCheck: true }
     ]
@@ -365,7 +366,7 @@ const session004Steps = [
     blocks: [
       { type: 'finger-position', hand: 'right', assetRef: 'right-hand-fingers' },
       { type: 'keyboard', labels: 'fingers', highlights: ['C4', 'D4', 'E4', 'F4', 'G4'], assetRef: 'keyboard-c3-c5' },
-      { type: 'practice', phase: 'try', instruction: 'Place right-hand fingers 1–5 on C–G. Let your shoulders rest, keep your wrist free, and check that no finger is forced to stretch.', hint: 'Release your hand completely, shake it out gently, and place it again. Stop if you feel pain, tingling, or numbness.' },
+      { type: 'practice', phase: 'try', instruction: 'Prepare right-hand fingers 1–5 near C–G if that feels easy. Let your shoulders and wrist move naturally. Stay with C–D or C–D–E if five keys feel crowded.', hint: 'Release your hand completely, shake it out gently, and place it again. Stop if you feel pain, tingling, or numbness.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can every fingertip rest over its own key without gripping?', legacySelfCheck: true }
     ]
   },
@@ -376,7 +377,7 @@ const session004Steps = [
       { type: 'text', phase: 'explain', paragraphs: ['Count 1–4 again and again. G may arrive on a different count each time; that is fine. Do not add a pause at G. A slower, even pattern teaches more than a fast, uneven one.'] },
       { type: 'text', phase: 'demonstrate', paragraphs: ['Start the guide to see one beat move through C–D–E–F–G–F–E–D–C. The turn at G receives exactly one beat, just like every other note.'] },
       { type: 'pulse-guide', musicRef: 'K001' },
-      { type: 'practice', phase: 'try', instruction: 'Count four preparation beats. Then play C–D–E–F–G–F–E–D–C, one note per continuing beat. Do not stop at G.', hint: 'Say the note names once without playing. Then try the pattern at a deliberately slower pulse.' },
+      { type: 'practice', phase: 'try', instruction: 'Count four preparation beats. Then play C–D–E–F–G–F–E–D–C, one note per beat. If the smaller pattern suits your hand today, turn at D or E instead.', hint: 'Say the note names once without playing. Then try the pattern at a deliberately slower pulse.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Did the count continue through G without an extra pause?', legacySelfCheck: true }
     ]
   },
@@ -531,7 +532,7 @@ const session008Steps = [
     blocks: [
       { type: 'notation', musicRefs: ['N002-A', 'N002-B'], options: { showAllFingers: true, showBeatGrid: true, reveal: true, revealLabel: 'Reveal note names' } },
       { type: 'practice', phase: 'try', instruction: 'Give a four-count, then play Pattern A. Reset and play Pattern B. Keep the half note sounding for two beats.', hint: 'Prepare fingers 1 and 5 over C and G before the count-in.' },
-      { type: 'reflection', phase: 'reflect', prompt: 'Can you move between C and G without shifting your whole hand?', legacySelfCheck: true }
+      { type: 'reflection', phase: 'reflect', prompt: 'Can you move between C and G with an easy hand and wrist?', legacySelfCheck: true }
     ]
   },
   {
@@ -650,7 +651,7 @@ const session011Steps = [
     blocks: [
       { type: 'keyboard', labels: 'left-fingers', highlights: ['C3', 'D3', 'E3', 'F3', 'G3'], assetRef: 'keyboard-c3-c5' },
       { type: 'practice', phase: 'try', instruction: 'Place left-hand fingers 5–1 on C3–G3. Let the arm feel supported, then release the hand completely. Reset once more without stretching.', hint: 'If the span feels forced, begin with only C3–D3–E3 under fingers 5–4–3.' },
-      { type: 'reflection', phase: 'reflect', prompt: 'Can the wrist stay level and free while the fingertips rest near the keys?', legacySelfCheck: true }
+      { type: 'reflection', phase: 'reflect', prompt: 'Can the wrist stay roughly in line with the arm and free to move?', legacySelfCheck: true }
     ]
   },
   {
@@ -719,7 +720,7 @@ const session013Steps = [
     blocks: [
       { type: 'keyboard', labels: 'left-fingers', highlights: ['C3', 'F3'], assetRef: 'keyboard-c3-c5' },
       { type: 'practice', phase: 'try', instruction: 'Point to written C3 and play it with left-hand finger 5. Point to F3 and play it with finger 2. Mix the order six times.', hint: 'Learn bass C alone first. Add F only after C feels dependable.' },
-      { type: 'reflection', phase: 'reflect', prompt: 'Can you match each landmark without shifting the five-note hand position?', legacySelfCheck: true }
+      { type: 'reflection', phase: 'reflect', prompt: 'Can you reach each landmark comfortably, letting your hand adjust as needed?', legacySelfCheck: true }
     ]
   },
   {
@@ -1304,7 +1305,7 @@ const sliceCSessions = () => [
     id: '013', title: 'Bass C and Bass F', summary: 'Recognize C3 and F3 as bass-clef landmarks and connect them to the left hand.', type: 'Learn', chapter: 1,
     objective: 'Recognize written C3 and F3 and play them with left-hand fingers 5 and 2.', prerequisites: ['007', '011'], duration: { min: 10, max: 15 }, steps: session013Steps,
     musicRefs: ['N004', 'N004-A', 'N004-B'], assetRefs: ['keyboard-c3-c5'], outcome: 'Matches written C3 and F3 to the correct key and finger without a letter mnemonic.',
-    reflection: { understanding: 'I can describe both bass-clef landmarks.', playing: 'I can play them without moving out of the five-note position.' }, keepPlaying: ['Find C3 and F3 in two new short written repeat patterns.'],
+    reflection: { understanding: 'I can describe both bass-clef landmarks.', playing: 'I can play them with a comfortable hand and wrist.' }, keepPlaying: ['Find C3 and F3 in two new short written repeat patterns.'],
     readiness: { ready: { label: 'Ready', guidance: 'Continue when you choose, or identify both landmarks once more.' }, practicing: { label: 'Practicing', guidance: 'Shuffle four C3/F3 cards and answer without a time limit.', reinforcementRefs: ['RF-BASS-1'] }, stuck: { label: 'Stuck', guidance: 'Learn written C3 alone, then add F3.', reinforcementRefs: ['RF-BASS-1'], earlierSessionId: '011' } },
     reinforcementRefs: ['RF-LH-1', 'RF-READ-1', 'RF-BASS-1'], pedagogicalReview: ['Session 013 bass-clef symbol, staff placement, and landmark teaching require qualified piano-teacher review.']
   },
@@ -1351,7 +1352,7 @@ export const sessionCatalog = [
     outcome: 'Finds middle C from the two-black-key landmark and makes a comfortable first attempt at the seven-note melody.',
     reflection: {
       understanding: 'I can explain how a two-black-key group helps me find C.',
-      playing: 'I can place right-hand fingers 1–5 and attempt the whole melody without pain.'
+      playing: 'I can play the opening notes with an easy hand and release between attempts.'
     },
     keepPlaying: [
       'Find more Cs on your instrument.',

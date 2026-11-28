@@ -12,8 +12,8 @@ export const reinforcementCatalog = {
     id: 'RF-RH-1',
     title: 'Right-hand five-note position and control',
     sessions: ['001', '004'],
-    repeat: 'Place right-hand fingers 1–5 on C–G, play C–D–E–F–G and back once per steady beat, then release the hand completely.',
-    prerequisite: 'Rest right-hand finger 1 on C and finger 2 on D. Alternate C and D for four slow beats without moving the wrist sideways.',
+    repeat: 'Play C–D–C slowly with fingers 1–2–1. Add E if that feels easy. Release your hand and take a break before another attempt.',
+    prerequisite: 'Rest right-hand finger 1 on C and finger 2 on D. Alternate C and D slowly. Keep the wrist free to adjust and release your hand afterward. Stop for pain, numbness, tingling, or tension that persists after a pause.',
     readiness: 'You can play the five-note walk with the intended fingers, no extra turn-around pause, and no pain or persistent tension.',
     earlierSessionId: null
   },
@@ -95,7 +95,7 @@ export const reinforcementCatalog = {
     id: 'RF-BASS-1', title: 'Bass landmarks C and F', sessions: ['013', '014', '016'],
     repeat: 'Shuffle four C3/F3 cards. Point, name, and play; then perform N004 A.',
     prerequisite: 'Match only written C3 in the bass second space to left-hand C3. Add F3 after three accurate C3 matches.',
-    readiness: 'You can identify both written landmarks and play with left-hand fingers 5 and 2 without shifting the five-note position.',
+    readiness: 'You can identify both written landmarks and play with left-hand fingers 5 and 2 with a comfortably mobile hand.',
     earlierSessionId: '013'
   },
   'RF-BASS-2': {
