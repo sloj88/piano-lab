@@ -136,7 +136,7 @@ export const reinforcementCatalog = {
   'RF-DYN-1': {
     id: 'RF-DYN-1', title: 'Relaxed soft and strong contrast', sessions: ['019', '020'],
     repeat: 'Listen to D001, play four comfortable soft C4 notes, fully reset, then four comfortably stronger notes. Stop after one contrast.',
-    prerequisite: 'Listen only and identify soft and strong. On a non-touch-sensitive keyboard, imitate free motion without demanding a volume change.',
+    prerequisite: 'Listen only and identify soft and strong. If your keys play at one volume, name the soft and strong sounds in the recording and practice an easy press and release at your usual volume.',
     readiness: 'You can produce or identify two levels while shoulder, jaw, fingers, and wrist stay comfortable.',
     earlierSessionId: '001'
   },

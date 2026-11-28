@@ -175,10 +175,10 @@ function dynamicDemoMarkup(block, context) {
       ${audioButton(example.audioRef, 'Hear soft, reset, then strong', { label: 'Soft then strong dynamics' })}
       <p class="audio-status" role="status" aria-live="polite">Four soft C notes, a silent reset, then four stronger C notes.</p>
     </div>
-    <div class="motion-model"><div><h4>Easy, free descent</h4><svg viewBox="0 0 260 115" role="img" aria-label="Side-view diagram of a relaxed hand moving a key down with a small free motion"><rect class="motion-key" x="42" y="78" width="176" height="19" rx="3"/><path class="motion-arm" d="M18 37 C72 39 94 48 130 53 C156 57 176 59 202 66"/><circle class="motion-joint" cx="130" cy="53" r="5"/><path class="motion-arrow" d="M206 48 v22 m-7-7 7 7 7-7"/></svg><p>Let the key move a little faster for the fuller sound while shoulder, jaw, and wrist stay easy.</p></div>
+    <div class="motion-model"><div><h4>Easy press and release</h4><svg viewBox="0 0 260 115" role="img" aria-label="Side-view schematic of an easy press down and the key returning up"><rect class="motion-key" x="42" y="78" width="176" height="19" rx="3"/><g class="motion-hand"><path class="motion-arm" d="M18 37 C72 39 94 48 130 53 C156 57 176 58 195 66 Q200 68 202 77"/><circle class="motion-joint" cx="130" cy="53" r="5"/></g><path class="motion-arrow" d="M221 49 v21 m-5-5 5 5 5-5 M242 70 v-21 m-5 5 5-5 5 5"/></svg><p><strong>Press:</strong> Let the fingertip follow the key down with a small, easy motion. <strong>Release:</strong> Ease the finger off so the key rises again. Pause with the hand relaxed.</p></div>
       <div class="avoid-motion"><h4>Avoid bracing or striking</h4><p aria-hidden="true" class="avoid-symbol">×</p><p>Do not raise, lock, or drive the hand into the key. Stop for pain, numbness, or persistent tension.</p></div>
     </div>
-    <p class="motion-note">On a non-touch-sensitive keyboard, listen for the contrast and rehearse only the relaxed motion. Do not force the instrument to become louder.</p>
+    <p class="motion-note">If your keyboard plays at one volume, name the soft and strong sounds you hear in the example. Use a comfortable press and release at your keyboard’s usual volume.</p>
   </section>`;
 }
 

@@ -631,7 +631,7 @@ const session010Steps = [
     intro: 'One named repair is more useful than judging the whole performance.',
     blocks: [
       { type: 'practice', phase: 'try', instruction: 'Choose one measure to revisit. Count it, play it slowly once, then add the next measure or replay the piece if useful.', hint: 'If the whole piece feels too large, prepare and play only Measures 1–2 today.' },
-      { type: 'audio-reference', title: 'Reference performances', collapsed: true, summary: 'Hear after my try', tracks: [{ assetRef: 'p01-practice', label: 'Play the practice version at 56 bpm' }, { assetRef: 'p01-musical', label: 'Play the musical version at 64 bpm' }], transcript: 'Spoken four-count, then the four written measures of Three-Step Walk.' },
+      { type: 'audio-reference', title: 'Reference performances', collapsed: true, summary: 'Hear after my try', tracks: [{ assetRef: 'p01-practice', label: 'Play the practice version at 56 bpm' }, { assetRef: 'p01-musical', label: 'Play the faster reference at 64 bpm' }], transcript: 'Both recordings use the same notes and tone settings after a spoken four-count. The faster reference changes the pace. For a change in loudness within a phrase, compare the models in Session 020.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you show your preview method and complete the phrase with a recognizable ending?', legacySelfCheck: true }
     ]
   }
@@ -868,7 +868,7 @@ const session016Steps = [
     intro: 'Practice each hand change, then keep the musical thread through all four measures.',
     blocks: [
       { type: 'practice', phase: 'try', instruction: 'Practice the Measure 1→2 and Measure 3→4 changes. Then count four and play all of Hello, Down There at a comfortable 52–60 bpm. Repair one transition and replay.', hint: 'If needed, play Measure 1, count one full silent four-beat measure with both hands prepared, then play Measure 2.' },
-      { type: 'audio-reference', title: 'Reference performances', collapsed: true, summary: 'Hear after my try', tracks: [{ assetRef: 'p02-practice', label: 'Play the practice version at 52 bpm' }, { assetRef: 'p02-musical', label: 'Play the reference version at 60 bpm' }], transcript: 'Four-count, then RH Measure 1, LH Measure 2, RH Measure 3, and LH Measure 4. No notes sound simultaneously.' },
+      { type: 'audio-reference', title: 'Reference performances', collapsed: true, summary: 'Hear after my try', tracks: [{ assetRef: 'p02-practice', label: 'Play the practice version at 52 bpm' }, { assetRef: 'p02-musical', label: 'Play the faster reference at 60 bpm' }], transcript: 'Four-count, then RH Measure 1, LH Measure 2, RH Measure 3, and LH Measure 4. No notes sound simultaneously.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you follow top/right and bottom/left staves and change hands while the count continues?', legacySelfCheck: true }
     ]
   }
@@ -976,7 +976,7 @@ const session019Steps = [
     id: 'play-dynamic-groups', title: 'Make two easy sound levels', kicker: 'Reset between groups',
     intro: 'One comfortable note is enough for this movement experiment.',
     blocks: [
-      { type: 'practice', phase: 'try', instruction: 'On C4, play four relaxed p quarter notes. Release your hand and reset. Then play four comfortably stronger f notes without raising the shoulder or locking the wrist. Alternate only once more.', hint: 'If your keyboard is not touch-sensitive, practice the free motion without demanding a volume change. Stop for pain, numbness, or persistent tension.' },
+      { type: 'practice', phase: 'try', instruction: 'On C4, play four relaxed p quarter notes. Release your hand and reset. Then play four comfortably stronger f notes without raising the shoulder or locking the wrist. Alternate only once more.', hint: 'If pressing differently gives you the same volume, listen to the model and point to p or f. Play at your keyboard’s usual volume and release easily after each note. Stop for pain, numbness, or persistent tension.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can the sound change while your shoulder, jaw, and wrist remain easy?', legacySelfCheck: true }
     ]
   },
@@ -985,7 +985,7 @@ const session019Steps = [
     intro: 'Keep the notes and pulse the same while the relative sound level changes.',
     blocks: [
       { type: 'musical-pattern', musicRef: 'M001' },
-      { type: 'practice', phase: 'try', instruction: 'Play M001 once at p. Fully reset, then play it at a comfortable f. Do not chase maximum loudness.', hint: 'If tension appears, stop the playing task and use listening only. Persistent discomfort deserves qualified guidance.' },
+      { type: 'practice', phase: 'try', instruction: 'Play M001 once at p. Fully reset, then play it at a comfortable f. Do not chase maximum loudness.', hint: 'If your keys always sound at one volume, listen and name which version sounds soft and which sounds strong. Keep your own playing comfortable. If tension persists, stop playing.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you make or identify two levels without strain or force?', legacySelfCheck: true }
     ]
   }
@@ -1008,7 +1008,7 @@ const session020Steps = [
     blocks: [
       { type: 'notation', musicRefs: ['M001-METERED'], options: { showStartingFinger: true } },
       { type: 'audio-reference', title: 'Compare the phrase', tracks: [{ assetRef: 'm001-even', label: 'Hear flat, even playing' }, { assetRef: 'm001-shaped', label: 'Hear a subtle destination and return' }], transcript: 'Both recordings use C4 quarter, D4 quarter, E4 half; then G4, E4, D4, C4 as quarter notes. The shaped version gently leads to G4 and settles on C4 without changing rhythm.' },
-      { type: 'practice', phase: 'try', instruction: 'Play the phrase evenly once. Then play it again with a subtle lead toward G and a relaxed return to C.', hint: 'Do not add pauses or change note lengths. The shape can be small.' },
+      { type: 'practice', phase: 'try', instruction: 'Play the phrase evenly once. Then play it again with a subtle lead toward G and a relaxed return to C.', hint: 'Keep the pulse and note lengths the same. If your keyboard plays at one volume, keep your own sound steady and listen for where the model grows and eases.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you hear and make a destination without changing the written rhythm?', legacySelfCheck: true }
     ]
   },
@@ -1100,7 +1100,7 @@ const session022Steps = [
     id: 'performance-preview', title: 'Prepare a complete attempt', kicker: 'Score first, reference by choice',
     intro: 'Set up silently, preview the complete score, and choose a comfortable pulse before listening or playing.',
     blocks: [
-      { type: 'text', phase: 'explain', paragraphs: ['A performance attempt keeps the musical thread from beginning to end. If a small error happens, continue when you can.', 'The goal is recognizable continuity, hand order, and an intentional p/f contrast—not flawless playing.'] },
+      { type: 'text', phase: 'explain', paragraphs: ['A performance attempt keeps the musical thread from beginning to end. If a small error happens, continue when you can.', 'Aim for continuity, correct hand order, and a comfortable soft-to-strong contrast. If key touch does not change volume, keep an even sound and point to the change you hear in the reference.'] },
       { type: 'notation', musicRefs: ['P03'], options: { measureNumbers: true, showEntranceFingers: true, enlarge: true } },
       { type: 'audio-reference', title: 'Reference performance at 62 bpm', collapsed: true, summary: 'Hear after previewing the notation—before or after my first run', tracks: [{ assetRef: 'p03-performance', label: 'Hear the complete reference performance' }], transcript: 'Four-count, then all eight measures. Measures 1–4 are soft; Measures 5–8 are stronger but unforced. Measure 7 changes from LH on beat 1 to RH on beats 3 and 4 after a silent beat 2.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you point to the first notes, hand changes, rest, and dynamic plan before starting?', legacySelfCheck: true }

@@ -185,7 +185,7 @@ Completing a reinforcement card may be recorded as a helpful event, but it must 
 
 - **Relevant sessions:** Seed 019; apply 020–024.
 - **Short repeat:** Listen to D001, play four comfortable soft C4 notes, fully reset, then four comfortably stronger notes. Stop after one contrast to avoid forceful repetition.
-- **Simpler prerequisite:** Listening only: identify the soft and strong recording. On a non-touch-sensitive keyboard, imitate free motion without demanding a volume change.
+- **Simpler prerequisite:** Listening only: identify the soft and strong recording. If the keys give only one volume, name the soft and strong sounds from the model and practice a comfortable press and release at that usual volume.
 - **Readiness indicator:** Produces or identifies two clear levels while shoulder, jaw, fingers, and wrist remain comfortable; stronger playing is not harsh or painful.
 - **Later review:** M001 shaping 020, P03 dynamics 021–022, and performance in 024.
 

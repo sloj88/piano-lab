@@ -191,3 +191,25 @@ test('the count decoder rejects malformed RIFF and unsupported sample formats wi
   cases.push([wave(chunk('fmt ', wrongAlignment), data), /incorrect PCM block alignment/]);
   for (const [wav, error] of cases) assert.throws(() => decodeCountWav(wav, 'test-count.wav'), error);
 });
+
+test('the faster P01 reference retains its tone level while the equal-tempo M001 comparison shapes it', () => {
+  const noteLevel = (samples, seconds) => {
+    const window = samples.subarray(frame(seconds + 0.10), frame(seconds + 0.23));
+    return Math.sqrt(window.reduce((sum, sample) => sum + sample ** 2, 0) / window.length);
+  };
+  const practice = readAsset('p01-practice');
+  const faster = readAsset('p01-musical');
+  for (const beat of [4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 18]) {
+    const slowerLevel = noteLevel(practice, beat * 60 / 56);
+    const fasterLevel = noteLevel(faster, beat * 60 / 64);
+    assert.ok(slowerLevel > 500 && Math.abs(fasterLevel - slowerLevel) <= 1, `P01 beat ${beat}`);
+  }
+
+  const even = readAsset('m001-even');
+  const shaped = readAsset('m001-shaped');
+  const relativeLevel = (beat) => noteLevel(shaped, beat) / noteLevel(even, beat);
+  assert.equal(even.length, shaped.length);
+  assert.ok(relativeLevel(4) < 0.75, 'the shaped opening is softer');
+  assert.ok(relativeLevel(8) > 1.15, 'the shaped destination is stronger at the same onset');
+  assert.ok(relativeLevel(11) < relativeLevel(4), 'the shaped ending eases further');
+});

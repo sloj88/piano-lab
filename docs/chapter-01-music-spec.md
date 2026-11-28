@@ -254,7 +254,7 @@ Durations use `q` = quarter note, `h` = half note, and `qr` = quarter rest. A ve
 | 3 | C4 q, C4 q, D4 q, E4 q | 1, 1, 2, 3 |
 | 4 | D4 q, C4 q, C4 h | 2, 1, 1 |
 
-Typeset in treble clef. Show `RH` and the starting finger only. The final half note should sound like an ending, but no fermata is used. Reference audio is useful after the learner’s first independent attempt; provide 56 bpm practice and 64 bpm musical versions.
+Typeset in treble clef. Show `RH` and the starting finger only. The final half note should sound like an ending, but no fermata is used. Reference audio is useful after the learner’s first independent attempt; provide 56 bpm practice and 64 bpm faster references with the same notes and tone settings. Use the equal-tempo M001 pair in Session 020 to teach phrasing through changing sound levels.
 
 ### Piece P02 — “Hello, Down There”
 

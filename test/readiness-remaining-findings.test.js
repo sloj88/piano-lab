@@ -118,3 +118,13 @@ test('short score rows retain both pieces, bar numbers, accessible staff positio
     assert.match(contents, /Open an enlarged score/);
   }
 });
+
+test('tempo labels and fixed-volume alternatives make a separate distinction from dynamics', () => {
+  const reference = render('010', 'repair-and-replay');
+  assert.match(reference, /Play the faster reference at 64 bpm/);
+  assert.match(reference, /faster reference changes the pace/);
+  assert.doesNotMatch(reference, /musical version/);
+  assert.match(render('019', 'meet-p-and-f'), /one volume.*soft and strong sounds/);
+  for (const id of ['046', '048', '050']) assert.match(render(id, 'preview'), /always sound at one volume/);
+  assert.match(render('052', 'play'), /always sound at one volume/);
+});

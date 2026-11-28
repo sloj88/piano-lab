@@ -12,6 +12,7 @@ const reading = (musicRefs) => score(musicRefs, { readingChallenge: true, reveal
 const firstBar = (musicRef, sectionTitle, options = {}) => score([musicRef], {
   measureIndexes: [0], sectionTitle, ...options
 });
+const fixedVolumeOption = 'If your keys always sound at one volume, keep a steady pulse. Listen to a reference when you want to hear the contrast, then name the sound you intend.';
 const tryIt = (instruction, hint) => ({ type: 'practice', phase: 'try', instruction, hint });
 const model = (id, counts, transcript, bpm = 56) => ({
   type: 'audio-reference', title: `Hear the example at ${bpm} bpm`,
@@ -508,7 +509,7 @@ export const chapterTwoSessions = [
     objective: 'Play all eight bars with a steady three-beat pulse and a gentle ending.',
     prerequisites: ['045'], musicRefs: ['C02-P01'], assetRefs: ['c02-p01-reference'], card: 'RF02-PIECE-T', revisit: '045',
     preview: [
-      explain('Use the complete score to plan your start and finish. A double barline separates the two sections.'),
+      explain('Use the complete score to plan your start and finish. A double barline separates the two sections.', fixedVolumeOption),
       pieceScore(['C02-P01']),
       tryIt('Find the first note, point to the start of bar 5, and find the last rest. Use the score in short rows if the full line is awkward to view. Say the three-count and decide how softly you want to begin.', 'Follow the measure numbers to bar 8. The rest lasts through the final beat.')
     ],
@@ -554,7 +555,7 @@ export const chapterTwoSessions = [
     objective: 'Play all eight bars with a steady walking pulse and a comfortable strong sound.',
     prerequisites: ['047'], musicRefs: ['C02-P02'], assetRefs: ['c02-p02-reference'], card: 'RF02-PIECE-B', revisit: '047',
     preview: [
-      explain('Use the complete score to plan the two places where a pair leads into a new bar. Keep the strong sound comfortable and the pulse even.'),
+      explain('Use the complete score to plan the two places where a pair leads into a new bar. Keep the strong sound comfortable and the pulse even.', fixedVolumeOption),
       pieceScore(['C02-P02']),
       tryIt('Find the pairs in bars 1 and 5 and the rest in bar 3. Tap each pair into the following downbeat before you play.', 'Slow your count until the next 1 arrives without a rush.')
     ],
@@ -605,7 +606,7 @@ export const chapterTwoSessions = [
     repeat: 'For Window Lights, count three and reconnect one join softly. For Footpath, tap one pair into the next 1, then play the join with an easy left hand.',
     stuckChoices: pieceRecoveryChoices,
     preview: [
-      explain('The two pieces have different characters. Recall the gentle p and comfortable f from Session 019.'),
+      explain('The two pieces have different characters. Recall the gentle p and comfortable f from Session 019.', fixedVolumeOption),
       pieceScore(['C02-P01', 'C02-P02']),
       tryIt('Point to the clef, meter, and dynamic in each score. Say which piece you want to play first and tap its count-in.', 'Window Lights has a right-hand three-count and a gentle p. Footpath has a left-hand two-count and a comfortable f.')
     ],
@@ -678,7 +679,7 @@ export const chapterTwoSessions = [
     practice: [
       tryIt('Choose one new line, treble or bass. For either choice, find the first key from a staff landmark, give a three-beat count-in and read once at a pace you can keep. Try four bars, or stop after one bar and reflect if you need more time. If you lose your place, release and find a barline before starting again.', 'Scan the clef and meter, find a landmark, and trace to the start. Keep your hand easy and use brief glances as needed.'),
       score(['C02-052-T', 'C02-052-B'], { readingChallenge: true }),
-      tryIt('After the new line, try Window Lights and Footpath from their familiar scores. If needed, perform one four-bar section of each instead of trying both whole pieces. Reset your hands and pulse between pieces. Settle into a gentle three-beat pulse for Window Lights and a comfortably strong two-beat walk for Footpath. Count through the rests.', 'Point to the meter and dynamic before each piece. Pause if your hand tightens, and stop if you feel pain, numbness, or persistent tension.'),
+      tryIt('After the new line, try Window Lights and Footpath from their familiar scores. If needed, perform one four-bar section of each instead of trying both whole pieces. Reset your hands and pulse between pieces. Settle into a gentle three-beat pulse for Window Lights and a comfortably strong two-beat walk for Footpath. Count through the rests.', `${fixedVolumeOption} Pause if your hand tightens, and stop if you feel pain, numbness, or persistent tension.`),
       pieceScore(['C02-P01', 'C02-P02'])
     ],
     outcome: 'What did you understand from the score? What could you play at a comfortable pulse? Which one skill or session would you revisit? Pick one even if you did only part of the milestone.',
