@@ -241,7 +241,7 @@ const sliceBSessions = () => [
     readiness: {
       ready: { label: 'Ready', guidance: 'Continue when you choose, or shuffle the two landmarks once more.' },
       practicing: { label: 'Practicing', guidance: 'Point, name, and play four mixed C and G cards.', reinforcementRefs: ['RF-READ-2'] },
-      stuck: { label: 'Stuck', guidance: 'Match only the ledger-line middle C before adding G.', reinforcementRefs: ['RF-READ-2'], earlierSessionId: '007' }
+      stuck: { label: 'Stuck', guidance: 'Open the treble landmark example here. Find middle C on the short line below the staff before adding G.', reinforcementRefs: ['RF-READ-2'], reviewMusicRef: 'N002-A' }
     },
     reinforcementRefs: ['RF-READ-1', 'RF-READ-2'],
     pedagogicalReview: ['Session 008 treble-clef, ledger-line, and landmark teaching require qualified piano-teacher review.']

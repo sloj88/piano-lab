@@ -280,8 +280,12 @@ export function renderReadinessGuidance(session, state, reinforcements, context 
   const earlierSessionId = config.earlierSessionId ?? reinforcement.earlierSessionId;
   const options = readiness === 'stuck' && !config.earlierSessionId ? reinforcement.revisitOptions : undefined;
   const revisits = options ?? (earlierSessionId ? [{ sessionId: earlierSessionId }] : []);
-  const revisitButtons = renderRevisitButtons(revisits);
-  return `<div class="reinforcement-card"><p><strong>${config.label}:</strong> ${config.guidance}</p><h4>${reinforcement.title}</h4><p>${instruction}</p><button class="text-button" type="button" data-reinforcement="${reinforcement.id}" data-reinforcement-kind="${readiness}">I tried this support</button>${revisitButtons}</div>`;
+  const revisitButtons = renderRevisitButtons(revisits.filter(({ sessionId }) => sessionId !== session.id));
+  const review = readiness === 'stuck' && config.reviewMusicRef ? notationMarkup({
+    musicRefs: [config.reviewMusicRef],
+    options: { hiddenUntilReveal: true, showLabels: true, revealLabel: 'Open the landmark example' }
+  }, context) : '';
+  return `<div class="reinforcement-card"><p><strong>${config.label}:</strong> ${config.guidance}</p><h4>${reinforcement.title}</h4><p>${instruction}</p>${review}<button class="text-button" type="button" data-reinforcement="${reinforcement.id}" data-reinforcement-kind="${readiness}">I tried this support</button>${revisitButtons}</div>`;
 }
 
 export function renderSessionEnding(session, state, reinforcements, context = {}) {

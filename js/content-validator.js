@@ -396,6 +396,10 @@ export function validateCurriculum({ sessions = [], reinforcements = {}, music =
     }
     const stuck = session.readiness?.stuck;
     const stuckPath = `${path}.readiness.stuck`;
+    if (stuck?.reviewMusicRef !== undefined &&
+        (!session.musicRefs?.includes(stuck.reviewMusicRef) || !music[stuck.reviewMusicRef]?.measures?.length)) {
+      errors.push(issue('recovery-score', `${stuckPath}.reviewMusicRef`, 'Choose a metered score already used in this session.'));
+    }
     const validateEarlier = (target, targetPath) => {
       const earlier = ids.indexOf(target);
       if (earlier < 0) errors.push(issue('reinforcement-session', targetPath, `Unknown revisit session ${target}.`));
@@ -432,7 +436,7 @@ export function validateCurriculum({ sessions = [], reinforcements = {}, music =
       }
     } else {
       const card = reinforcements[stuck?.reinforcementRefs?.[0]];
-      const fallback = stuck?.earlierSessionId ?? (!card?.revisitOptions && card?.earlierSessionId);
+      const fallback = stuck?.earlierSessionId ?? (!stuck?.reviewMusicRef && !card?.revisitOptions && card?.earlierSessionId);
       if (fallback) validateEarlier(fallback, stuckPath);
     }
     if (!session.reflection?.understanding || !session.reflection?.playing) errors.push(issue('reflection', `${path}.reflection`, 'Understanding and playing reflection prompts are required.'));

@@ -1,9 +1,11 @@
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { validateCurriculum } from '../js/content-validator.js';
 import { assetCatalog, sessionCatalog } from '../js/session-catalog.js';
 import { musicLibrary } from '../js/music-library.js';
 import { reinforcementCatalog } from '../js/reinforcements.js';
-import { renderSessionStep } from '../js/session-renderer.js';
+import { renderReadinessGuidance, renderSessionStep } from '../js/session-renderer.js';
 
 const session = (id) => sessionCatalog.find((item) => item.id === id);
 const context = { music: musicLibrary, assets: assetCatalog, reinforcements: reinforcementCatalog };
@@ -61,4 +63,34 @@ test('keyboard diagram names describe visible relationships and keep hint diagra
   const retrieval = render('002', 'retrieve-landmarks');
   assert.doesNotMatch(retrieval.split('<details>')[0], /role="img"/);
   assert.match(retrieval, /<details><summary>Need a hint\?<\/summary>.*?role="img".*?C4/s);
+});
+
+test('treble Stuck opens the correct teaching score and bass practice starts on the written note', () => {
+  const markup = render('008', 'landmarks-without-labels', { readiness: 'stuck' });
+  assert.doesNotMatch(markup, /data-revisit-session="007"/);
+  assert.match(markup, /Open the landmark example.*C4 quarter/s);
+  assert.deepEqual(musicLibrary.N005.refs.map((id) => musicLibrary[id].measures[0].events[0].pitch),
+    ['C3', 'E3', 'C3', 'D3', 'D3']);
+  assert.match(reinforcementCatalog['RF-BASS-2'].repeat, /landmark to find the first written note.*Start on that note/);
+  assert.equal(reinforcementCatalog['RF-READ-2'].earlierSessionId, '008');
+
+  const sessions = structuredClone(sessionCatalog);
+  sessions[7].readiness.stuck.reviewMusicRef = 'M001';
+  const result = validateCurriculum({ sessions, music: musicLibrary, assets: assetCatalog, reinforcements: reinforcementCatalog });
+  assert.ok(result.errors.some(({ code }) => code === 'recovery-score'));
+});
+
+test('Practicing never renders a redundant same-session visit and real Stuck routes remain', () => {
+  const affected = new Set(['005', '007', '011', '013', '015', '021', '038']);
+  for (const item of sessionCatalog) {
+    const guidance = renderReadinessGuidance(item, { readiness: 'practicing' }, reinforcementCatalog, context);
+    assert.ok(!guidance.includes(`data-revisit-session="${item.id}"`), item.id);
+    if (affected.has(item.id)) {
+      assert.match(guidance, /I tried this support/);
+      assert.match(readFileSync(new URL('../index.html', import.meta.url), 'utf8'), /id="repeat-session"[^>]*>Repeat this session/);
+    }
+  }
+  const support = renderReadinessGuidance(session('052'), { readiness: 'stuck' }, reinforcementCatalog, context);
+  assert.match(support, /data-revisit-session="027"/);
+  assert.match(support, /data-revisit-session="028"/);
 });
