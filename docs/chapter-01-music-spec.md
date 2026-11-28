@@ -307,7 +307,7 @@ Typeset on paired treble and bass staves. The inactive staff contains one center
 1. Tap the rhythm of Measures 1–4, then 5–8, counting every beat and rest.
 2. Play RH Measures 1–2 and 5, then RH beats 3–4 of Measure 7 through Measure 8.
 3. Play LH Measures 3–4 and 6, then beat 1 of Measure 7.
-4. Loop Measures 6–7 at 48–52 bpm using “LH, hold; LH, rest; RH, RH” as a temporary cue.
+4. Loop Measures 6–7 at 48–52 bpm using “1 LH C, 2 LH E, 3 LH G, 4 hold. New bar: 1 LH C, 2 rest, 3 RH C, 4 RH D” as a temporary cue.
 5. Connect Measures 1–4, then Measures 5–8. Finally play all eight after a four-count.
 6. Add soft/strong contrast only after the hand changes and durations are dependable.
 

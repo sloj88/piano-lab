@@ -592,7 +592,7 @@ Point to the centered rest on the lower staff while the learner counts “1, 2, 
 
 > Building a piece means solving small parts before asking for a full performance. Preview the score, tap its rhythm, prepare each hand, and practice the place where the hand changes. Repeating a whole piece is not always the quickest way to improve one difficult moment.
 
-**Demonstration:** Show P03’s two four-measure phrases and model its preparation plan. Demonstrate Measure 6→7 slowly with the temporary cue “left, hold; left, rest; right, right.” Do not perform the whole piece before the learner previews it.
+**Demonstration:** Show P03’s two four-measure phrases and model its preparation plan. Demonstrate Measure 6→7 slowly with the temporary cue “1 left C, 2 left E, 3 left G, 4 hold. New bar: 1 left C, 2 rest, 3 right C, 4 right D.” Do not perform the whole piece before the learner previews it.
 
 **Core physical exercise**
 
