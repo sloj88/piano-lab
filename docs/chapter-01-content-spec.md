@@ -172,11 +172,11 @@ The learner should sit at a height and distance that allow the forearms to feel 
 
 1. Count and tap four quarter-note beats.
 2. Press C4 once and hold through counts 1–2; lift and press again as count 3 arrives. Hold through count 4, then lift on the imagined next 1.
-3. Speak, tap, then play each R001 pattern on C4.
-4. Play the first pattern once more using C4, D4, E4 for its three sounds while preserving the durations.
+3. Speak, tap, and play Pattern A on C4. Try another card if useful.
+4. As a transfer exercise, use C4, D4, and E4 for the three sounds in Pattern A while keeping the same durations.
 
 - **Visual/notation:** Large quarter and half note with one/two beat blocks; 4/4 measures; C4 keyboard highlight.
-- **Time budget:** explanation/model 3 min; isolated duration 2 min; four patterns 5 min; pitch transfer 2 min; reflection 1 min = **13 minutes**.
+- **Time budget:** explanation/model 3 min; isolated duration 2 min; first rhythm pattern and optional extra card 5 min; optional pitch transfer 2 min; reflection 1 min = **13 minutes**.
 - **Observable outcome:** Presses once for a half note and releases after two counted beats in at least two patterns.
 - **Reflection:** Understanding—“Can I explain the difference between one beat and two beats?” Playing—“Can I keep counting while a sound continues?”
 - **Practicing:** Alternate four C4 quarter notes with two C4 half notes.
@@ -199,11 +199,11 @@ The learner should sit at a height and distance that allow the forearms to feel 
 
 1. Hear R002 A; tap and play it on C4.
 2. Optionally try B or C, using C4/D4 as written.
-3. Choose the least secure pattern, reveal its count, and play it twice the same way.
+3. If a repair would help, reveal the count and retry one longer note.
 4. Finish by explaining where the two-beat note occurred.
 
 - **Visual/notation:** Audio/replay controls, hidden-then-revealed score/count blocks, C4/D4 key diagram.
-- **Time budget:** model 2 min; three echoes 6 min; repair 3 min; reflection 1 min = **12 minutes**.
+- **Time budget:** model 2 min; first echo and optional additional practice 6 min; optional repair 3 min; reflection 1 min = **12 minutes**.
 - **Observable outcome:** Copies one echo after replay as needed and can point to a half note.
 - **Reflection:** Understanding—“Can I hear which sound lasts two beats?” Playing—“Can I copy the rhythm without adding an extra press?”
 - **Practicing:** Loop one pattern as Listen → Tap → Play three times.
@@ -614,10 +614,10 @@ Point to the centered rest on the lower staff while the learner counts “1, 2, 
 **Core physical exercise**
 
 1. Preview hand labels, starting notes, quarter/half/rest values, and `p`/`f` plan.
-2. Tap Measures 1–4, then 5–8 while counting.
-3. Play RH sections, then LH sections, as listed in P03’s preparation plan.
-4. Loop Measures 6–7 three calm times; stop and simplify if tension appears.
-5. Connect Measures 1–4 and, separately, Measures 5–8. No full run is required.
+2. Tap one section while counting. Add the other if time permits.
+3. Practice the right-hand opening and left-hand Measure 6 with their scores. Use the additional entrances as follow-up.
+4. Try Measures 6–7 with the mini-score. Stop and simplify if tension appears.
+5. Connect one four-measure section. Try the other on this visit or a later one.
 
 - **Visual/notation:** Full P03 score, section cards, hand labels, measure numbers, isolated M6–7 view, rhythm/count audio.
 - **Time budget:** preview 2 min; tapping 2 min; hands/sections 4 min; transition loop 3 min; two phrase attempts 2 min; reflection 1 min = **14 minutes**.
@@ -643,10 +643,10 @@ Point to the centered rest on the lower staff while the learner counts “1, 2, 
 **Core physical exercise**
 
 1. Check bench/keyboard stability, both hand positions, first notes, and chosen tempo.
-2. Count four and perform P03 from start to finish.
+2. With the score visible, count four and try P03 from start to finish, or start with one four-measure section.
 3. Reflect on continuity, comfort, pulse, notes/rhythm, and `p`/`f` contrast.
 4. Repair exactly one place for up to two minutes.
-5. Perform once more, accepting small errors while preserving the ending.
+5. If a replay would help, start from the preceding measure or try the whole piece again.
 
 - **Visual/notation:** Responsive full score with enlarged/scroll mode, optional beat cursor, local reference recordings at practice/performance speeds.
 - **Time budget:** setup/preview 2 min; first run 2 min; reflection/repair 4 min; second run 2 min; final reflection 2 min = **12 minutes**.
@@ -666,7 +666,7 @@ Point to the centered rest on the lower staff while the learner counts “1, 2, 
 
 > A no-hints challenge is a memory check, not an exam. Try first, then reveal the help. A missed item shows what to revisit; it does not erase completed work. Choose accuracy, pulse, and comfort over speed.
 
-**Demonstration:** Explain the six-card format and show how Reveal records “used a hint” without marking failure. Do not demonstrate the actual answers.
+**Demonstration:** Explain the optional after-attempt reveals. Keep the answers folded. One rhythm bar and one clef make a useful first pass.
 
 **Core physical exercise**
 
@@ -682,7 +682,7 @@ Point to the centered rest on the lower staff while the learner counts “1, 2, 
 - **Observable outcome:** Demonstrates retained foundations and names one specific reinforcement target with evidence.
 - **Reflection:** Understanding—select the least secure idea from landmarks, rhythm, reading, listening, or expression. Playing—select the least secure physical task.
 - **Practicing:** Use the linked reinforcement for the selected skill, not the whole challenge again.
-- **Stuck:** Reveal every answer, choose the earliest missing prerequisite in the reinforcement map, and revisit it without changing current position.
+- **Stuck:** Choose one difficulty and use its simpler action or revisit without changing current position.
 - **Keep Playing:** Shuffle the six cards and try a different order, or play P01 and P02 as a mini-review.
 
 ### 024 — Chapter 01 Milestone · Play
@@ -701,12 +701,12 @@ Use 14 minutes as a planning estimate. Set one attempt per activity and pause at
 
 **Core physical exercise**
 
-1. Find C4; play K001 and K002 with an approximately steady pulse.
-2. Identify C4/G4 and C3/F3 in notation; read one short C–E line in each clef.
-3. Tap and play one R004 rhythm containing a half note and quarter rest.
-4. Hear and reproduce or identify one E001 three-note pattern.
-5. Prepare and perform P03 with intended `p`/`f` contrast.
-6. Complete understanding, playing, and readiness reflections for each milestone area.
+1. Find your confirmed middle C and try a small walk with each hand.
+2. Read one new short clef line. Use landmark reminders if needed and try the other clef if time permits.
+3. Tap and play one bar of the mixed rhythm. Add the second bar if useful.
+4. Make one same/different choice with the E001 pair. Play a revealed pattern if useful.
+5. Prepare and try a section or all of P03 with the written dynamic in mind.
+6. Reflect on understanding, playing and one skill to revisit, even if some activities are unfinished.
 
 - **Visual/notation:** Milestone checklist with observable behaviors, independent hints, full P03 score, audio replay; no percentage grade or locked chapter gate.
 - **Time budget:** setup/patterns 2 min; landmarks/reading 3 min; rhythm 2 min; listening 2 min; P03 3 min; reflection/next step 2 min = **14 minutes**.
