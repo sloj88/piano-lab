@@ -383,3 +383,5 @@ No example listens to the learner. There is no microphone permission, MIDI conne
 ## Session 006 implementation decision (baseline unchanged)
 
 The approved outline describes the Session 006 echoes as “two-measure echo patterns.” The intended implementation is: R002 A–C are the one-measure core echoes, and R002 D is the optional two-measure Keep Playing echo. The outline phrase is interpreted as allowing the activity to develop to two measures, not requiring every core echo to span two measures. This specification records that content decision explicitly; no approved curriculum baseline document has been edited.
+
+Paired scores use a brace and share an opening barline. Hand labels sit above each staff. Paired fingering numbers occupy their own row below the staff, with a separate row for optional pitch names. In pitched examples, stems above the middle line point down. Stems on or below it point up unless grouped by a beam. Direction-only cards in Session 007 use an unpitched staff with no clef.

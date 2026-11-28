@@ -483,7 +483,7 @@ const session007Steps = [
     id: 'meet-the-staff', title: 'Meet the five-line staff', kicker: 'See pitch shape',
     intro: 'Written music moves from left to right and places sounds higher or lower.',
     blocks: [
-      { type: 'text', phase: 'explain', paragraphs: ['The five horizontal lines are called a <strong>staff</strong>. A note placed higher sounds higher and moves right on this part of the keyboard. A note placed lower sounds lower and moves left. Notes at the same height repeat the same key.', 'Today, follow shape. Specific written note names come next.'] },
+      { type: 'text', phase: 'explain', paragraphs: ['The five horizontal lines are called a <strong>staff</strong>. A note placed higher sounds higher and moves right on this part of the keyboard. A note placed lower sounds lower and moves left. Notes at the same height repeat the same key.', 'This is a direction exercise on a staff without a clef. In the next lesson the clef will tell you which pitches the lines and spaces represent.'] },
       { type: 'notation', musicRefs: ['N001-A'], options: { readingChallenge: true, reveal: true, revealDirections: true, revealLabels: false, revealLabel: 'Reveal directions' } },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you trace the notes from left to right?', legacySelfCheck: true }
     ]
@@ -1221,7 +1221,7 @@ const session024Steps = [
     blocks: [
       { type: 'notation', musicRefs: ['P03'], options: { measureNumbers: true, showEntranceFingers: true, enlarge: true } },
       { type: 'audio-reference', title: 'Optional reference replay', collapsed: true, summary: 'Replay only if useful after previewing the score', tracks: [{ assetRef: 'p03-performance', label: 'Hear Across the Keys at 62 bpm' }], transcript: 'Four-count and the complete eight-measure piece with soft Measures 1–4, stronger Measures 5–8, and no simultaneous notes.' },
-      { type: 'practice', phase: 'try', instruction: 'Prepare, count four, and perform the piece with intentional contrast. Continue through small errors when comfortable.', hint: 'One four-measure section is enough. If the hand change needs work, revisit the Measures 6–7 mini-score in Session 021 after playing.' },
+      { type: 'practice', phase: 'try', instruction: 'Prepare, count four, and perform the piece with intentional contrast. Continue through small errors when comfortable.', hint: 'One four-measure section is enough. You can still complete the chapter. If the hand change needs work, revisit the Measures 6–7 mini-score in Session 021 after playing.' },
       { type: 'reflection', phase: 'reflect', prompt: 'What musical behavior can you demonstrate now, and what one skill will you revisit?', legacySelfCheck: true }
     ]
   },

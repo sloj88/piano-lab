@@ -91,3 +91,30 @@ test('P03 renders aligned eight-measure staves, approved entrances, dynamics, an
   assert.match(text, /Measure 7: RH quarter rest, one silent beat, quarter rest, one silent beat, C4 quarter, D4 quarter/);
   assert.match(text, /LH C3 quarter, quarter rest, one silent beat, quarter rest, one silent beat, quarter rest, one silent beat/);
 });
+
+test('paired scores reserve distinct hand, finger, pitch and dynamics lanes at both sizes', () => {
+  for (const id of ['P02', 'P03', 'C02-025']) {
+    for (const enlarged of [false, true]) {
+      const markup = pairedScoreMarkup(musicLibrary[id], { showEntranceFingers: true, showLabels: true, enlarged });
+      const anchors = (className) => [...markup.matchAll(new RegExp(`class="${className}" x="[\\d.]+" y="(\\d+)"`, 'g'))]
+        .map(([, y]) => Number(y));
+      const lanes = ['active-hand-label', 'finger-label', 'pitch-label', 'dynamic-label'].flatMap(anchors);
+      const rows = [...new Set(lanes)].sort((a, b) => a - b);
+      assert.ok(rows.slice(1).every((y, i) => y - rows[i] >= 14), id);
+      assert.ok(anchors('finger-label').every((y) => !anchors('active-hand-label').includes(y)), id);
+      assert.match(markup, /class="grand-staff-brace"/);
+      assert.match(markup, /aria-label="[^"]*finger [1-5]/);
+    }
+  }
+  const hidden = pairedScoreMarkup(musicLibrary.P03, { showEntranceFingers: true, readingChallenge: true });
+  assert.doesNotMatch(hidden, /class="finger-label"|finger [1-5]|[A-G][34] quarter/);
+  assert.match(hidden, /fourth space|second space/);
+});
+
+test('bass stems and a bass beam point down when the head furthest from the middle line is above it', () => {
+  const markup = scoreMarkup(musicLibrary['C02-P02']);
+  assert.match(markup, /data-pitch="F3"[^>]*>[\s\S]*?class="note-stem" x1="[^"]+" y1="40" x2="[^"]+" y2="69"/);
+  const beams = [...markup.matchAll(/class="eighth-beam"[^>]+y1="(\d+)"/g)].map(([, y]) => Number(y));
+  assert.deepEqual(beams, [81, 81]);
+  assert.match(scoreMarkup(musicLibrary["C02-040"]), /class="eighth-beam"[^>]+y1="23"/);
+});
