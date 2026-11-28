@@ -23,3 +23,13 @@ test('Session 007 gives each authored starting key beside the contour cards', ()
   assert.match(reinforcementCatalog['RF-READ-1'].repeat, /A and C on middle C or B on the E/);
   assert.match(render('007', 2), /Contour A[\s\S]+Contour B[\s\S]+Contour C/);
 });
+
+test('middle C setup distinguishes actual sounding register from keyboard geography', () => {
+  const setup = render('001', 1);
+  assert.match(setup, /88-key acoustic piano[\s\S]+fourth/);
+  assert.match(setup, /Short or travel keyboard[\s\S]+octave shift and transpose to 0[\s\S]+key-range diagram/);
+  assert.match(setup, /verified middle C[\s\S]+next C to its left, called C3/);
+  assert.match(render('002', 0), /changed instruments[\s\S]+Session 001/);
+  assert.match(render('011', 0), /confirm C4 again[\s\S]+keyboard has C3/);
+  assert.doesNotMatch(setup + render('002', 0) + render('011', 0) + reinforcementCatalog['RF-KG-1'].repeat, /C nearest/);
+});

@@ -16,7 +16,7 @@ All examples are original for Piano Lab. Before publication, a qualified piano t
 
 Scientific pitch notation is used in this specification so that implementers can identify an exact key. Learner-facing copy normally shows only the letter name once the position is established.
 
-- **Middle C is C4.** It is the C nearest the center of an 88-key piano and the fourth C from the left. On a shorter keyboard it may not be physically centered; the two-black-key rule remains dependable.
+- **Middle C is C4.** It is the fourth C from the left on a standard 88-key acoustic piano. The black-key group identifies the pitch class C. On shorter keyboards confirm C4 using the actual key range with octave shift and transpose neutral, or match to a verified reference. Recheck the register when changing instruments.
 - **Right-hand position:** C4–D4–E4–F4–G4 under fingers 1–2–3–4–5.
 - **Left-hand position:** C3–D3–E3–F3–G3 under fingers 5–4–3–2–1.
 - No exercise requires a key below C3 or above G4. A common 49-key portable keyboard can therefore support the chapter if it includes C3–G4.

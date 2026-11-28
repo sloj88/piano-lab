@@ -78,17 +78,19 @@ const publishedSteps = [
         type: 'text', phase: 'explain',
         paragraphs: [
           'Find any group of <strong>two black keys</strong>. The white key immediately to its left is <strong>C</strong>. Every C on the keyboard follows this rule.',
-          '<strong>Middle C</strong> is the C nearest the middle of a standard piano. On an 88-key piano it is the fourth C from the left. Smaller keyboards may place it a little off-center.'
+          '<strong>Middle C</strong> names one particular C sound, also called <strong>C4</strong> here. On a standard 88-key acoustic piano, count the Cs from the lowest end. Middle C is the fourth.',
+          '<strong>Short or travel keyboard:</strong> The middle of the case cannot tell you which C sounds as C4. Set octave shift and transpose to 0, if your keyboard has those controls. Octave shift moves the sound to a higher or lower register. Transpose can change which note a key sounds.',
+          'Check the manual’s key-range diagram or the labeled notes on your keyboard. If the manual gives the lowest note, count up from it using the repeating C groups. If its octave numbers differ or it gives no range, ask someone to help match your C to a verified middle C on an acoustic piano.'
         ]
       },
       { type: 'keyboard', labels: 'middle-c', highlights: ['C4'], assetRef: 'keyboard-c3-c5' },
       { type: 'text', phase: 'demonstrate', paragraphs: ['In the diagram, the green key is middle C. Notice that it sits directly to the left of a two-black-key group.'] },
       {
         type: 'practice', phase: 'try',
-        instruction: 'Find the C nearest the middle of your physical keyboard. Play it once with any right-hand finger and listen until the sound fades. Then find and play one other C.',
-        hint: 'First locate two black keys together. Move to the white key directly beside their left edge.'
+        instruction: 'Confirm middle C on your instrument, then play it once with any right-hand finger. Point to the next C to its left, called C3. Briefly touch each C with the nearer hand. Move your arm freely between them and release after each touch.',
+        hint: 'The black-key group finds a C. Your instrument check tells you which C it is. If you cannot yet confirm C4, practise finding any C and ask for help before choosing a register.'
       },
-      { type: 'reflection', phase: 'reflect', prompt: 'Look away, then try to find middle C again. You are learning a shape, not memorizing a distance.', legacySelfCheck: true }
+      { type: 'reflection', phase: 'reflect', prompt: 'Can you find your confirmed middle C again? Repeat the register check whenever you change instruments.', legacySelfCheck: true }
     ]
   },
   {
@@ -276,8 +278,8 @@ const session002Steps = [
     id: 'retrieve-landmarks', title: 'Find the landmarks again', kicker: 'Try before the hint',
     intro: 'A short memory attempt makes the keyboard pattern easier to retrieve next time.',
     blocks: [
-      { type: 'text', phase: 'explain', paragraphs: ['Without opening a diagram, look for a group of <strong>two black keys</strong>. The white key immediately to its left is C. Find two Cs, then choose the C nearest the middle of your instrument.'] },
-      { type: 'practice', phase: 'try', instruction: 'On your physical instrument, point to two groups of two black keys, find the C beside each one, and choose middle C. Try first; open the hint only if you need it.', hint: 'C is the white key immediately to the left of two black keys. On an 88-key piano, middle C is the fourth C from the left. It may be off-center on a smaller keyboard.', hintVisual: { type: 'keyboard', labels: 'middle-c', highlights: ['C4'], assetRef: 'keyboard-c3-c5' } },
+      { type: 'text', phase: 'explain', paragraphs: ['Without opening a diagram, look for a group of <strong>two black keys</strong>. The white key immediately to its left is C. Find two Cs, then return to the middle C you confirmed in Session 001.'] },
+      { type: 'practice', phase: 'try', instruction: 'On your physical instrument, point to two groups of two black keys, find the C beside each one, and return to your confirmed middle C. If you changed instruments, repeat the setup check in Session 001.', hint: 'C is the white key immediately to the left of two black keys. On a standard 88-key acoustic piano, use the fourth C from the left. On a travel keyboard, check the key range and octave/transpose settings in Session 001.', hintVisual: { type: 'keyboard', labels: 'middle-c', highlights: ['C4'], assetRef: 'keyboard-c3-c5' } },
       { type: 'reflection', phase: 'reflect', prompt: 'Could you use the black-key shape without counting white keys from one end?', legacySelfCheck: true }
     ]
   },
@@ -626,9 +628,9 @@ const session011Steps = [
     id: 'find-lower-c', title: 'Find the C below middle C', kicker: 'Orient the left hand',
     intro: 'Your left-hand home note is the next C to the left of middle C.',
     blocks: [
-      { type: 'text', phase: 'explain', paragraphs: ['Find middle C, then move left to the next group of two black keys. The white key immediately to its left is <strong>C3</strong>, the C one octave below middle C.', 'Smaller keyboards may place these keys away from the visual center. Use the repeating black-key landmark, not the case of the instrument.'] },
+      { type: 'text', phase: 'explain', paragraphs: ['Find middle C, then move left to the next group of two black keys. The white key immediately to its left is <strong>C3</strong>, the C one octave below middle C.', 'If you changed instruments, confirm C4 again using Session 001. Check that the keyboard has C3 and the next four white keys to its right (D, E, F, G). Together with the middle C area, these are the keys you will use.'] },
       { type: 'keyboard', labels: 'octave-c', highlights: ['C3', 'C4'], assetRef: 'keyboard-c3-c5' },
-      { type: 'practice', phase: 'try', instruction: 'Find middle C, play it once with the right hand, then find and play the next C to the left with left-hand finger 5.', hint: 'Locate two black keys, then use the white key immediately to their left.' },
+      { type: 'practice', phase: 'try', instruction: 'Find the confirmed middle C and play it once with your right hand. Release, move your left arm comfortably toward the next C to the left, and play it with your little finger (finger 5). If that key is missing, use a keyboard with the required range for this lesson.', hint: 'Locate two black keys, then use the white key immediately to their left.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you travel from middle C to the next C left without counting every white key?', legacySelfCheck: true }
     ]
   },
