@@ -10,6 +10,23 @@ This document supplies the learner-facing teaching sequence for every Chapter 01
 
 The learner uses a physical piano or keyboard. On-screen keys are diagrams, never playable substitutes. Each core is designed for 10–15 minutes; **Keep Playing** is optional and does not affect completion. A learner may repeat, remain, revisit, or continue. Completing a session, understanding it, playing it, and feeling ready are separate facts.
 
+### First attempts in Sessions 001–010
+
+| Session | Meaningful first practice | Build on it if useful |
+| --- | --- | --- |
+| 001 | Confirm middle C and play a small two- or three-key pattern and the melody opening. | Name all five keys or try the whole melody. |
+| 002 | Retrieve the opening and compare one listening pair. | Try the whole melody or the other pairs. |
+| 003 | Count and tap a group of four, then press one key once per beat. | Link more groups or lengthen the tap–pause–tap exercise. |
+| 004 | Give a count-in and play one small walk without a pause at the turn. | Expand to the five-key walk or repair one spot. |
+| 005 | Speak, tap, and play the first rhythm card. | Try other cards or transfer the rhythm to C–D–E. |
+| 006 | Hear, tap, and play the all-C echo. | Try a second echo or repair one long note. |
+| 007 | Trace one contour and play it from its given starting key. | Read others or match the listening example. |
+| 008 | Match written middle C and G to their keys and read the first pattern. | Change the order or reread without labels. |
+| 009 | Preview and play Card A. | Add one more card, starting with two notes if needed. |
+| 010 | Preview the score and count and play one bar. | Build to two bars, then the full piece or one focused repair. |
+
+Time budgets are planning estimates. Extra cards and repetitions can move to a revisit. Teach a *bar* as a group of beats between barlines, a *count-in* as steady counts before the first sound, a *staff* as five lines for reading music, a *clef* as the sign that tells what those lines and spaces mean, and a *ledger line* as a short extension of the staff. Observe real first attempts before treating the time estimates as dependable.
+
 ### Reusable session ending
 
 Unless a session specifies a more focused prompt, finish with these controls:
@@ -147,19 +164,19 @@ The learner should sit at a height and distance that allow the forearms to feel 
 
 **Instructional explanation**
 
-> A quarter note lasts for one beat. A half note lasts for two beats. During a half note, press once and let the sound continue while you count the second number. Do not press the key again. The pulse never waits for the note.
+> In 4/4 a quarter note lasts for one beat. A half note lasts for two beats. During a half note, press once and let the sound continue while you count the second number. Do not press the key again. The pulse never waits for the note.
 
 **Demonstration:** On C4, show and play R001’s first and fourth patterns with animated count blocks. Make the release at the end of the duration visible.
 
 **Core physical exercise**
 
 1. Count and tap four quarter-note beats.
-2. Press C4 once and hold through counts 1–2; release before count 3. Repeat on 3–4.
-3. Speak, tap, then play each R001 pattern on C4.
-4. Play the first pattern once more using C4, D4, E4 for its three sounds while preserving the durations.
+2. Press C4 once and hold through counts 1–2; lift and press again as count 3 arrives. Hold through count 4, then lift on the imagined next 1.
+3. Speak, tap, and play Pattern A on C4. Try another card if useful.
+4. As a transfer exercise, use C4, D4, and E4 for the three sounds in Pattern A while keeping the same durations.
 
 - **Visual/notation:** Large quarter and half note with one/two beat blocks; 4/4 measures; C4 keyboard highlight.
-- **Time budget:** explanation/model 3 min; isolated duration 2 min; four patterns 5 min; pitch transfer 2 min; reflection 1 min = **13 minutes**.
+- **Time budget:** explanation/model 3 min; isolated duration 2 min; first rhythm pattern and optional extra card 5 min; optional pitch transfer 2 min; reflection 1 min = **13 minutes**.
 - **Observable outcome:** Presses once for a half note and releases after two counted beats in at least two patterns.
 - **Reflection:** Understanding—“Can I explain the difference between one beat and two beats?” Playing—“Can I keep counting while a sound continues?”
 - **Practicing:** Alternate four C4 quarter notes with two C4 half notes.
@@ -181,13 +198,13 @@ The learner should sit at a height and distance that allow the forearms to feel 
 **Core physical exercise**
 
 1. Hear R002 A; tap and play it on C4.
-2. Repeat B and C, using C4/D4 as written.
-3. Choose the least secure pattern, reveal its count, and play it twice the same way.
+2. Optionally try B or C, using C4/D4 as written.
+3. If a repair would help, reveal the count and retry one longer note.
 4. Finish by explaining where the two-beat note occurred.
 
 - **Visual/notation:** Audio/replay controls, hidden-then-revealed score/count blocks, C4/D4 key diagram.
-- **Time budget:** model 2 min; three echoes 6 min; repair 3 min; reflection 1 min = **12 minutes**.
-- **Observable outcome:** Reproduces at least three patterns after no more than two listens each and can point to a half note.
+- **Time budget:** model 2 min; first echo and optional additional practice 6 min; optional repair 3 min; reflection 1 min = **12 minutes**.
+- **Observable outcome:** Copies one echo after replay as needed and can point to a half note.
 - **Reflection:** Understanding—“Can I hear which sound lasts two beats?” Playing—“Can I copy the rhythm without adding an extra press?”
 - **Practicing:** Loop one pattern as Listen → Tap → Play three times.
 - **Stuck:** Use R001’s all-C4 pattern with visible counts; use **RF-RHY-2** or revisit Session 005.
@@ -480,7 +497,7 @@ Point to the centered rest on the lower staff while the learner counts “1, 2, 
 
 **Instructional explanation**
 
-> A quarter rest means one beat with no note. Silence still occupies time. Keep counting through it so the next note arrives in the right place. Release the previous note before the rest; do not fill the silence with an accidental sound.
+> A quarter rest means one beat with no note. Silence still occupies time. Keep counting through it so the next note arrives in the right place. Release the previous note as the rest begins; do not fill the silence with an accidental sound.
 
 **Demonstration:** Speak “play, rest, play, play,” then count and perform R003 A. Animate the rest’s beat cell even though no key lights.
 
@@ -494,7 +511,7 @@ Point to the centered rest on the lower staff while the learner counts “1, 2, 
 - **Visual/notation:** Large quarter-rest symbol, four beat cells, R003 A–B, keyboard highlights only on sounding beats.
 - **Time budget:** explanation/model 3 min; silent tap 2 min; two patterns 4 min; independent repeat 2 min; reflection 1 min = **12 minutes**.
 - **Observable outcome:** Leaves one full silent beat and enters the following note without losing the measure.
-- **Reflection:** Understanding—“Can I explain why silence still receives a count?” Playing—“Can I release before the rest and enter afterward?”
+- **Reflection:** Understanding—“Can I explain why silence still receives a count?” Playing—“Can I release when the rest begins and enter on the next written note’s count?”
 - **Practicing:** Repeat “C4, rest, C4, rest” on four beats.
 - **Stuck:** Clap only beats 1/3 while saying all four numbers; use **RF-REST-1**.
 - **Keep Playing:** Insert one quarter rest into M001’s pitches, decide its exact beat, and repeat the result consistently.
@@ -592,15 +609,15 @@ Point to the centered rest on the lower staff while the learner counts “1, 2, 
 
 > Building a piece means solving small parts before asking for a full performance. Preview the score, tap its rhythm, prepare each hand, and practice the place where the hand changes. Repeating a whole piece is not always the quickest way to improve one difficult moment.
 
-**Demonstration:** Show P03’s two four-measure phrases and model its preparation plan. Demonstrate Measure 6→7 slowly with the temporary cue “left, hold; left, rest; right, right.” Do not perform the whole piece before the learner previews it.
+**Demonstration:** Show P03’s two four-measure phrases and model its preparation plan. Demonstrate Measure 6→7 slowly with the temporary cue “1 left C, 2 left E, 3 left G, 4 hold. New bar: 1 left C, 2 rest, 3 right C, 4 right D.” Do not perform the whole piece before the learner previews it.
 
 **Core physical exercise**
 
 1. Preview hand labels, starting notes, quarter/half/rest values, and `p`/`f` plan.
-2. Tap Measures 1–4, then 5–8 while counting.
-3. Play RH sections, then LH sections, as listed in P03’s preparation plan.
-4. Loop Measures 6–7 three calm times; stop and simplify if tension appears.
-5. Connect Measures 1–4 and, separately, Measures 5–8. No full run is required.
+2. Tap one section while counting. Add the other if time permits.
+3. Practice the right-hand opening and left-hand Measure 6 with their scores. Use the additional entrances as follow-up.
+4. Try Measures 6–7 with the mini-score. Stop and simplify if tension appears.
+5. Connect one four-measure section. Try the other on this visit or a later one.
 
 - **Visual/notation:** Full P03 score, section cards, hand labels, measure numbers, isolated M6–7 view, rhythm/count audio.
 - **Time budget:** preview 2 min; tapping 2 min; hands/sections 4 min; transition loop 3 min; two phrase attempts 2 min; reflection 1 min = **14 minutes**.
@@ -626,10 +643,10 @@ Point to the centered rest on the lower staff while the learner counts “1, 2, 
 **Core physical exercise**
 
 1. Check bench/keyboard stability, both hand positions, first notes, and chosen tempo.
-2. Count four and perform P03 from start to finish.
+2. With the score visible, count four and try P03 from start to finish, or start with one four-measure section.
 3. Reflect on continuity, comfort, pulse, notes/rhythm, and `p`/`f` contrast.
 4. Repair exactly one place for up to two minutes.
-5. Perform once more, accepting small errors while preserving the ending.
+5. If a replay would help, start from the preceding measure or try the whole piece again.
 
 - **Visual/notation:** Responsive full score with enlarged/scroll mode, optional beat cursor, local reference recordings at practice/performance speeds.
 - **Time budget:** setup/preview 2 min; first run 2 min; reflection/repair 4 min; second run 2 min; final reflection 2 min = **12 minutes**.
@@ -649,7 +666,7 @@ Point to the centered rest on the lower staff while the learner counts “1, 2, 
 
 > A no-hints challenge is a memory check, not an exam. Try first, then reveal the help. A missed item shows what to revisit; it does not erase completed work. Choose accuracy, pulse, and comfort over speed.
 
-**Demonstration:** Explain the six-card format and show how Reveal records “used a hint” without marking failure. Do not demonstrate the actual answers.
+**Demonstration:** Explain the optional after-attempt reveals. Keep the answers folded. One rhythm bar and one clef make a useful first pass.
 
 **Core physical exercise**
 
@@ -665,10 +682,12 @@ Point to the centered rest on the lower staff while the learner counts “1, 2, 
 - **Observable outcome:** Demonstrates retained foundations and names one specific reinforcement target with evidence.
 - **Reflection:** Understanding—select the least secure idea from landmarks, rhythm, reading, listening, or expression. Playing—select the least secure physical task.
 - **Practicing:** Use the linked reinforcement for the selected skill, not the whole challenge again.
-- **Stuck:** Reveal every answer, choose the earliest missing prerequisite in the reinforcement map, and revisit it without changing current position.
+- **Stuck:** Choose one difficulty and use its simpler action or revisit without changing current position.
 - **Keep Playing:** Shuffle the six cards and try a different order, or play P01 and P02 as a mini-review.
 
 ### 024 — Chapter 01 Milestone · Play
+
+Use 14 minutes as a planning estimate. Set one attempt per activity and pause at section changes. A small walk with each hand, one new clef line, one mixed-rhythm bar, one same/different choice, and one four-measure piece section keep the milestone representative. The remaining cards and longer performances can follow on a revisit. Proceed to reflection even if a part is unfinished. Sessions 021–023 likewise start with a section or one selected challenge. Session 022 offers the score on the first attempt and keeps replay after the first repair optional.
 
 - **Primary objective:** Demonstrate integrated beginner musicianship and make an evidence-based next-step choice.
 - **Prerequisites:** The learner chooses when to attempt; Session 023 is recommended, not a gate.
@@ -682,12 +701,12 @@ Point to the centered rest on the lower staff while the learner counts “1, 2, 
 
 **Core physical exercise**
 
-1. Find C4; play K001 and K002 with an approximately steady pulse.
-2. Identify C4/G4 and C3/F3 in notation; read one short C–E line in each clef.
-3. Tap and play one R004 rhythm containing a half note and quarter rest.
-4. Hear and reproduce or identify one E001 three-note pattern.
-5. Prepare and perform P03 with intended `p`/`f` contrast.
-6. Complete understanding, playing, and readiness reflections for each milestone area.
+1. Find your confirmed middle C and try a small walk with each hand.
+2. Read one new short clef line. Use landmark reminders if needed and try the other clef if time permits.
+3. Tap and play one bar of the mixed rhythm. Add the second bar if useful.
+4. Make one same/different choice with the E001 pair. Play a revealed pattern if useful.
+5. Prepare and try a section or all of P03 with the written dynamic in mind.
+6. Reflect on understanding, playing and one skill to revisit, even if some activities are unfinished.
 
 - **Visual/notation:** Milestone checklist with observable behaviors, independent hints, full P03 score, audio replay; no percentage grade or locked chapter gate.
 - **Time budget:** setup/patterns 2 min; landmarks/reading 3 min; rhythm 2 min; listening 2 min; P03 3 min; reflection/next step 2 min = **14 minutes**.

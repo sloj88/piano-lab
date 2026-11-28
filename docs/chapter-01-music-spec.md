@@ -254,7 +254,7 @@ Durations use `q` = quarter note, `h` = half note, and `qr` = quarter rest. A ve
 | 3 | C4 q, C4 q, D4 q, E4 q | 1, 1, 2, 3 |
 | 4 | D4 q, C4 q, C4 h | 2, 1, 1 |
 
-Typeset in treble clef. Show `RH` and the starting finger only. The final half note should sound like an ending, but no fermata is used. Reference audio is useful after the learner’s first independent attempt; provide 56 bpm practice and 64 bpm musical versions.
+Typeset in treble clef. Show `RH` and the starting finger only. The final half note should sound like an ending, but no fermata is used. Reference audio is useful after the learner’s first independent attempt; provide 56 bpm practice and 64 bpm faster references with the same notes and tone settings. Use the equal-tempo M001 pair in Session 020 to teach phrasing through changing sound levels.
 
 ### Piece P02 — “Hello, Down There”
 
@@ -307,7 +307,7 @@ Typeset on paired treble and bass staves. The inactive staff contains one center
 1. Tap the rhythm of Measures 1–4, then 5–8, counting every beat and rest.
 2. Play RH Measures 1–2 and 5, then RH beats 3–4 of Measure 7 through Measure 8.
 3. Play LH Measures 3–4 and 6, then beat 1 of Measure 7.
-4. Loop Measures 6–7 at 48–52 bpm using “LH, hold; LH, rest; RH, RH” as a temporary cue.
+4. Loop Measures 6–7 at 48–52 bpm using “1 LH C, 2 LH E, 3 LH G, 4 hold. New bar: 1 LH C, 2 rest, 3 RH C, 4 RH D” as a temporary cue.
 5. Connect Measures 1–4, then Measures 5–8. Finally play all eight after a four-count.
 6. Add soft/strong contrast only after the hand changes and durations are dependable.
 
@@ -382,4 +382,6 @@ No example listens to the learner. There is no microphone permission, MIDI conne
 
 ## Session 006 implementation decision (baseline unchanged)
 
-The approved outline describes the Session 006 echoes as “two-measure echo patterns.” The intended implementation is: R002 A–C are the one-measure core echoes, and R002 D is the optional two-measure Keep Playing echo. The outline phrase is interpreted as allowing the activity to develop to two measures, not requiring every core echo to span two measures. This specification records that content decision explicitly; no approved curriculum baseline document has been edited.
+The approved outline describes the Session 006 echoes as “two-measure echo patterns.” The intended implementation is: R002 A–C are one-measure echo cards. A is the first attempt, B and C are additional practice, and D is the optional two-measure Keep Playing echo. The outline phrase is interpreted as allowing the activity to develop to two measures, not requiring every core echo to span two measures. This specification records that content decision explicitly; no approved curriculum baseline document has been edited.
+
+Paired scores use a brace and share an opening barline. Hand labels sit above each staff. Paired fingering numbers occupy their own row below the staff, with a separate row for optional pitch names. In pitched examples, stems above the middle line point down. Stems on or below it point up unless grouped by a beam. Direction-only cards in Session 007 use an unpitched staff with no clef.

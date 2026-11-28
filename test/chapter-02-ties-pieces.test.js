@@ -19,7 +19,7 @@ const examples = [
   ['042-B', 'treble', 2, [52, 60, 56], 'D4q2 C4q1 | C4q1 D4q2'],
   ['043', 'bass', 3, [52, 60, 56], 'D3h4 C3q5~ | C3q5 D3h4'],
   ['044-T', 'treble', 2, [48, 58], 'E4q3 E4q3~ | E4q3 rq | D4e2 C4e1 D4q2 | C4h1'],
-  ['044-B', 'bass', 3, [48, 58], 'D3q4 D3q4 E3q3~ | E3q3 rh | D3q4 C3h5'],
+  ['044-B', 'bass', 3, [48, 58], 'D3q4 D3q4 E3q3~ | E3q3 rq rq | D3q4 C3h5'],
   ['P01', 'treble', 3, [52, 56, 60], 'E4q3 F4q4 G4q5 | F4q4 E4h3 | D4q2 E4q3 F4q4 | E4q3 D4h2 | C4q1 D4q2 E4q3 | F4q4 E4h3 | D4q2 E4q3 D4q2 | C4h1 rq'],
   ['P02', 'bass', 2, [48, 54, 56], 'C3q5 D3e4 E3e3 | D3q4 C3q5 | C3q5 rq | C3h5 | F3q2 E3e3 D3e4 | C3q5 D3q4 | E3q3 D3q4 | C3h5']
 ];

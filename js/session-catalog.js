@@ -104,7 +104,7 @@ const publishedSteps = [
       {
         type: 'text', phase: 'explain',
         paragraphs: [
-          'Moving one white key to the right gives you <strong>C, D, E, F, G</strong>. In music, moving right sounds higher; moving left sounds lower.',
+          'Starting on middle C and taking one white-key step at a time gives you <strong>C, D, E, F, G</strong>. In music, moving right sounds higher; moving left sounds lower.',
           '<strong>D</strong> sits between the two black keys. <strong>E</strong> is to their right. <strong>F</strong> is left of a three-black-key group, and <strong>G</strong> comes next.'
         ]
       },
@@ -115,7 +115,7 @@ const publishedSteps = [
         instruction: 'On your piano, find middle C. Play C, then move right one white key at a time through D, E, F, and G. Say each letter before you press the key.',
         hint: 'If you lose your place, return to the two-black-key group: C is left of it, D is between it, and E is right of it.'
       },
-      { type: 'reflection', phase: 'reflect', prompt: 'Mix the order: ask yourself for G, C, E, D, then F. Point to each key before playing it.', legacySelfCheck: true }
+      { type: 'reflection', phase: 'reflect', prompt: 'Could you find C, D, and E? If you want another try, find G and F out of order.', legacySelfCheck: true }
     ]
   },
   {
@@ -156,7 +156,7 @@ const publishedSteps = [
         ]
       },
       { type: 'keyboard', labels: 'five-notes', highlights: ['C4', 'D4', 'E4', 'G4'], assetRef: 'keyboard-c3-c5' },
-      { type: 'text', phase: 'demonstrate', paragraphs: ['Read left to right. The melody climbs C–D–E, skips over F to G, then walks back E–D–C.'] },
+      { type: 'text', phase: 'demonstrate', paragraphs: ['Read left to right. The melody steps up C–D–E, skips over F to G, then skips back over F to E. It ends by stepping down D–C.'] },
       { type: 'musical-pattern', musicRef: 'M001' },
       {
         type: 'practice', phase: 'try',
@@ -193,9 +193,9 @@ const sliceBSessions = () => [
     prerequisites: ['005'], duration: { min: 10, max: 15 }, steps: session006Steps,
     musicRefs: ['R002', 'R002-A', 'R002-B', 'R002-C'],
     assetRefs: ['r002-a-pattern', 'r002-a-counted', 'r002-b-pattern', 'r002-b-counted', 'r002-c-pattern', 'r002-c-counted', 'r002-d-pattern', 'r002-d-counted'],
-    outcome: 'Reproduces three one-measure echoes after optional replay and identifies where the two-beat sound occurs.',
+    outcome: 'Copies the timing of one echo with replay as needed and identifies where the two-beat sound occurs.',
     reflection: { understanding: 'I can hear where a sound lasts for two beats.', playing: 'I can hear, tap, and play a short rhythm without adding an extra press.' },
-    keepPlaying: ['Try the optional two-measure Echo D after the three core echoes.', 'Invent one four-beat echo with C and D, tap it, then play it.'],
+    keepPlaying: ['Try the optional two-measure Echo D after the shorter echoes.', 'Invent one four-beat echo with C and D, tap it, then play it.'],
     keepPlayingBlocks: [{ type: 'rhythm-echo', musicRefs: ['R002-D'] }],
     readiness: {
       ready: { label: 'Ready', guidance: 'Continue when you choose, or try optional Echo D.' },
@@ -297,7 +297,7 @@ const session002Steps = [
     intro: 'Recall the shape before you reveal the sequence.',
     blocks: [
       { type: 'text', phase: 'explain', paragraphs: ['Prepare the keys you used in Session 001. Try the opening of the melody or, if comfortable, the whole melody once from memory. A pause to think is useful; perfection is not required.'] },
-      { type: 'practice', phase: 'try', instruction: 'Play the melody once from memory. Then use the hint to check the sequence and make one calm correction if needed.', hint: 'C–D–E–G–E–D–C with right-hand fingers 1–2–3–5–3–2–1.' },
+      { type: 'practice', phase: 'try', instruction: 'Try just the opening from memory, then check the hint if you need it. Play the whole melody only if you want a longer try.', hint: 'C–D–E–G–E–D–C with right-hand fingers 1–2–3–5–3–2–1.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Which part returned first: the note names, the finger pattern, or the sound?', legacySelfCheck: true }
     ]
   },
@@ -306,9 +306,9 @@ const session002Steps = [
     intro: 'You can compare musical shapes before you can name every sound.',
     blocks: [
       { type: 'text', phase: 'explain', paragraphs: ['You will hear two groups of three notes. Choose <strong>Same</strong> if every sound arrives in the same order. Choose <strong>Different</strong> if at least one sound changes.', 'Replay as often as you need. Fewer replays are not better. The notes stay hidden until you choose to reveal them.'] },
-      { type: 'text', phase: 'demonstrate', paragraphs: ['First imagine C–D followed by C–D: that is Same. C–D followed by C–E is Different. The three recorded pairs below use only C–G.'] },
+      { type: 'text', phase: 'demonstrate', paragraphs: ['First imagine C–D followed by C–D: that is Same. C–D followed by C–E is Different. The recorded pairs below use only C–G. Try one pair first. The other two are extra practice.'] },
       { type: 'audio-listening', musicRef: 'E001', pairIds: ['A', 'B', 'C'] },
-      { type: 'reflection', phase: 'reflect', prompt: 'After each reveal, point to the notes on your piano and play both versions. Notice where any change occurs.', legacySelfCheck: true }
+      { type: 'reflection', phase: 'reflect', prompt: 'For the pair you tried, point to the revealed keys and play both versions once. Where did the sound stay the same or change?', legacySelfCheck: true }
     ]
   },
   {
@@ -331,20 +331,20 @@ const session003Steps = [
     ]
   },
   {
-    id: 'tap-sixteen', title: 'Tap four groups of four', kicker: 'Feel an even beat',
+    id: 'tap-sixteen', title: 'Tap an even group of four', kicker: 'Feel an even beat',
     intro: 'Use the guide, then let your own count carry the pulse.',
     blocks: [
       { type: 'text', phase: 'demonstrate', paragraphs: ['Start the guide and watch 16 evenly spaced beats grouped into four sets. Count 1–4 with each group. The guide is deliberately calm, not a speed target.'] },
       { type: 'pulse-guide', musicRef: 'P001' },
-      { type: 'practice', phase: 'try', instruction: 'Keep your hands away from the keys. Tap 16 beats on your leg or another safe, still surface while counting four groups of 1–4.', hint: 'Do not tap a fallboard or key cover that could close or move. Use your leg instead.' },
-      { type: 'reflection', phase: 'reflect', prompt: 'Did the final four taps take about as long as the first four?', legacySelfCheck: true }
+      { type: 'practice', phase: 'try', instruction: 'Keep your hands away from the keys. Tap one group of 1–4 on your leg or another safe, still surface. If that feels steady, try up to four groups.', hint: 'Do not tap a fallboard or key cover that could close or move. Use your leg instead.' },
+      { type: 'reflection', phase: 'reflect', prompt: 'Did the taps feel evenly spaced? If you tried several groups, did you keep about the same pace?', legacySelfCheck: true }
     ]
   },
   {
     id: 'pause-and-restart', title: 'Pause, then restart', kicker: 'Keep the speed in mind',
     intro: 'Silence can pass without changing the pulse you remember.',
     blocks: [
-      { type: 'practice', phase: 'try', instruction: 'Tap eight even beats. Rest for four silent counts, keeping the count moving in your mind or whispering it. Restart for eight beats at approximately the same speed.', hint: 'Use four beats instead of eight on each side of the rest, then build back up.' },
+      { type: 'practice', phase: 'try', instruction: 'Tap four even beats. Leave four silent counts, keeping time in your mind or whispering. Then tap four more at about the same pace.', hint: 'Try eight on each side only if the shorter version feels clear.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Did you restart without a conspicuous rush, long pause, or extra beat?', legacySelfCheck: true }
     ]
   },
@@ -353,7 +353,7 @@ const session003Steps = [
     intro: 'Now the steady beat guides a real piano action.',
     blocks: [
       { type: 'keyboard', labels: 'middle-c', highlights: ['C4'], assetRef: 'keyboard-c3-c5' },
-      { type: 'practice', phase: 'try', instruction: 'Find middle C. With right-hand finger 1, play C once on each of eight new beats. Count 1–4 twice and listen without trying to be fast.', hint: 'Tap four beats away from the keys first. Keep that same easy pace when you begin pressing C.' },
+      { type: 'practice', phase: 'try', instruction: 'Find middle C. With right-hand finger 1, play C once on each of four beats. Count 1–4 once and listen at an easy pace. Try a second round if useful.', hint: 'Tap four beats away from the keys first. Keep that same easy pace when you begin pressing C.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can one key press meet each beat while your hand and shoulder stay easy?', legacySelfCheck: true }
     ]
   }
@@ -385,7 +385,7 @@ const session004Steps = [
       { type: 'text', phase: 'explain', paragraphs: ['Count 1–4 again and again. G may arrive on a different count each time; that is fine. Do not add a pause at G. A slower, even pattern teaches more than a fast, uneven one.'] },
       { type: 'text', phase: 'demonstrate', paragraphs: ['Start the guide to see one beat move through C–D–E–F–G–F–E–D–C. The turn at G receives exactly one beat, just like every other note.'] },
       { type: 'pulse-guide', musicRef: 'K001' },
-      { type: 'practice', phase: 'try', instruction: 'Count four preparation beats. Then play C–D–E–F–G–F–E–D–C, one note per beat. If the smaller pattern suits your hand today, turn at D or E instead.', hint: 'Say the note names once without playing. Then try the pattern at a deliberately slower pulse.' },
+      { type: 'practice', phase: 'try', instruction: 'Say four even counts to get ready. On the next 1 start C–D–E–F–G–F–E–D–C, one note per beat. If the smaller pattern suits your hand today, turn at D or E instead.', hint: 'Say the note names once without playing. Then try the pattern at a deliberately slower pulse.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Did the count continue through G without an extra pause?', legacySelfCheck: true }
     ]
   },
@@ -393,8 +393,8 @@ const session004Steps = [
     id: 'target-one-repair', title: 'Repeat with one focus', kicker: 'Practice one useful change',
     intro: 'A focused repeat is more useful than asking everything to improve at once.',
     blocks: [
-      { type: 'practice', phase: 'try', instruction: 'Play the full nine-note walk twice more. Before each attempt, choose only one focus: steady pulse, correct keys, or physical comfort. Pause and reset between attempts.', hint: 'If the turn is uneven, repeat only E–F–G–F–E on five beats. If that is too much, return to eight C presses from Session 003.' },
-      { type: 'reflection', phase: 'reflect', prompt: 'Can you play the walk twice without an extra pause at G or a marked rush on the way down?', legacySelfCheck: true }
+      { type: 'practice', phase: 'try', instruction: 'If you want another go, choose one focus: steady counting, keys, or comfort. Repeat just the part you want to improve and release your hand afterward.', hint: 'If the turn is uneven, repeat only E–F–G–F–E on five beats. If that is too much, return to eight C presses from Session 003.' },
+      { type: 'reflection', phase: 'reflect', prompt: 'Did you keep counting at the same pace when you turned back down?', legacySelfCheck: true }
     ]
   }
 ];
@@ -404,8 +404,8 @@ const session005Steps = [
     id: 'one-or-two-beats', title: 'One beat or two beats', kicker: 'Meet two note lengths',
     intro: 'A note can begin once and continue while the pulse keeps moving.',
     blocks: [
-      { type: 'text', phase: 'explain', paragraphs: ['A <strong>quarter note</strong> lasts for one beat. A <strong>half note</strong> lasts for two beats. During a half note, press once and let the sound continue while you count the second number. Do not press the key again.', 'The pulse never waits for the note. In 4/4, every measure below contains four beats.'] },
-      { type: 'notation', musicRefs: ['R001-A', 'R001-D'], options: { showLabels: true, showBeatGrid: true, caption: 'Quarter notes begin on one beat. Half notes continue through two beats.' } },
+      { type: 'text', phase: 'explain', paragraphs: ['In 4/4, a <strong>quarter note</strong> lasts one beat and a <strong>half note</strong> lasts two. Press only once for a half note and keep the key down through the second count.', 'A <strong>measure</strong>, or bar, is a group of beats marked off by vertical lines called barlines. In 4/4 the top 4 means four beats per bar. The bottom 4 means a quarter note takes one beat.'] },
+      { type: 'notation', musicRefs: ['R001-A', 'R001-D'], options: { showLabels: true, showBeatGrid: true, caption: 'A quarter note fills one beat. A half note fills two beats with one press.' } },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you point to a one-beat note and a two-beat note?', legacySelfCheck: true }
     ]
   },
@@ -414,7 +414,8 @@ const session005Steps = [
     intro: 'The second beat belongs to the same sound—not another key press.',
     blocks: [
       { type: 'keyboard', labels: 'middle-c', highlights: ['C4'], assetRef: 'keyboard-c3-c5' },
-      { type: 'practice', phase: 'try', instruction: 'Count four even beats. Press middle C once on count 1, hold through count 2, and release before count 3. Press once again on count 3, hold through count 4, then release.', hint: 'Say “press, hold, press, hold.” Keep the pulse moving even if the piano sound fades.' },
+      { type: 'notation', musicRefs: ['R001-D'], options: { showBeatGrid: true } },
+      { type: 'practice', phase: 'try', instruction: 'Count four even beats. Press middle C once on count 1, hold through count 2, and lift and press again as count 3 arrives. Hold through count 4 and release as the next 1 would arrive.', hint: 'Say “press, hold, press, hold.” Keep the pulse moving even if the piano sound fades.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Did each two-beat sound use only one key press?', legacySelfCheck: true }
     ]
   },
@@ -423,15 +424,15 @@ const session005Steps = [
     intro: 'Prepare the timing away from the keys before you play it.',
     blocks: [
       { type: 'notation', musicRefs: ['R001-A', 'R001-B', 'R001-C', 'R001-D'], options: { showLabels: true, showBeatGrid: true } },
-      { type: 'practice', phase: 'try', instruction: 'For each pattern: speak the counts, tap the note beginnings, then play it on middle C. Hold each half note through its second beat without pressing again.', hint: 'Work with Pattern A only until “quarter, quarter, half” fills four even beats.' },
-      { type: 'reflection', phase: 'reflect', prompt: 'Can you keep counting through the held beats in at least two patterns?', legacySelfCheck: true }
+      { type: 'practice', phase: 'try', instruction: 'For Pattern A, speak the counts, tap when a sound begins, then play it on middle C. Try one more card only if you want more practice. Hold each half note through its second beat without pressing again.', hint: 'Work with Pattern A only until “quarter, quarter, half” fills four even beats.' },
+      { type: 'reflection', phase: 'reflect', prompt: 'Could you keep counting through the held beats in the pattern you tried?', legacySelfCheck: true }
     ]
   },
   {
     id: 'move-the-pitches', title: 'Keep the rhythm while notes move', kicker: 'Transfer the first pattern',
     intro: 'Changing the key does not change the written duration.',
     blocks: [
-      { type: 'practice', phase: 'try', instruction: 'Play Pattern A once more as C, D, E: C for one beat, D for one beat, then E for two beats. Count 1–4 and release E after count 4.', hint: 'Say “C on 1, D on 2, E on 3—hold 4” before playing.' },
+      { type: 'practice', phase: 'try', instruction: 'Play Pattern A once more as C, D, E: C for one beat, D for one beat, then E for two beats. Count 1–4 and release E as the next 1 would arrive.', hint: 'Say “C on 1, D on 2, E on 3—hold 4” before playing.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you explain one beat versus two beats, and keep counting while E continues?', legacySelfCheck: true }
     ]
   }
@@ -442,13 +443,13 @@ const session006Steps = [
     id: 'echo-method', title: 'Hear, tap, play', kicker: 'Copy timing by ear',
     intro: 'An echo waits for the whole pattern, then sends the same timing back.',
     blocks: [
-      { type: 'text', phase: 'explain', paragraphs: ['Listen to the whole rhythm before moving. Then tap it, count it, and finally play it. The note may change, but the timing is the part you are copying.', 'Replay is a practice tool, not a penalty. Each recording begins with a spoken four-count.'] },
+      { type: 'text', phase: 'explain', paragraphs: ['Listen to the whole rhythm before moving. Then tap it, count it, and finally play it. The note may change, but the timing is the part you are copying.', 'Replay is a practice tool, not a penalty. Each recording begins with a count-in: four even beats to set your pace before the first sound. The counted version also speaks through the pattern. Tap on new sounds only. Keep counting while a longer sound continues.'] },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you name the order: Hear, Tap, Play?', legacySelfCheck: true }
     ]
   },
   {
     id: 'echo-a', title: 'Echo A', kicker: 'Try before revealing',
-    intro: 'Listen once or twice, then tap and play the pattern on middle C.',
+    intro: 'Listen as often as you need, then tap and play one pattern on middle C.',
     blocks: [
       { type: 'rhythm-echo', musicRefs: ['R002-A'] },
       { type: 'practice', phase: 'try', instruction: 'Hear Echo A. Tap it, then play it on middle C. Reveal the score only after your first attempt.', hint: 'The spoken-count version is available after you try the pattern-only recording.' },
@@ -460,7 +461,7 @@ const session006Steps = [
     intro: 'These patterns use C and D, but each measure still contains four beats.',
     blocks: [
       { type: 'rhythm-echo', musicRefs: ['R002-B', 'R002-C'] },
-      { type: 'practice', phase: 'try', instruction: 'For Echoes B and C, listen, tap, and then play C and D as written. Use no more than two listens before each first attempt, then reveal and check.', hint: 'If the pitch change distracts you, tap the rhythm first and add C/D afterward.' },
+      { type: 'practice', phase: 'try', instruction: 'Echo A is enough for a first try. For extra practice, pick B or C. Listen and tap first, then use the revealed score to play the rhythm on C and D.', hint: 'If the pitch change distracts you, tap the rhythm first and add C/D afterward.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you hear which sound continues for two beats?', legacySelfCheck: true }
     ]
   },
@@ -468,7 +469,7 @@ const session006Steps = [
     id: 'repair-one-echo', title: 'Repair one echo', kicker: 'Repeat the least secure pattern',
     intro: 'Choose one small target instead of repeating everything.',
     blocks: [
-      { type: 'practice', phase: 'try', instruction: 'Choose the least secure echo. Reveal its score and count blocks, then play it twice the same way. Explain where its half note occurs.', hint: 'Return to the all-C Pattern A from Session 005 if hearing, pitch, and movement feel like too much at once.' },
+      { type: 'practice', phase: 'try', instruction: 'For a repair, pick one echo and open its score. Find the half note and replay that spot once if helpful.', hint: 'Return to the all-C Pattern A from Session 005 if hearing, pitch, and movement feel like too much at once.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you copy the rhythm without adding an extra press?', legacySelfCheck: true }
     ]
   }
@@ -483,7 +484,7 @@ const session007Steps = [
     id: 'meet-the-staff', title: 'Meet the five-line staff', kicker: 'See pitch shape',
     intro: 'Written music moves from left to right and places sounds higher or lower.',
     blocks: [
-      { type: 'text', phase: 'explain', paragraphs: ['The five horizontal lines are called a <strong>staff</strong>. A note placed higher sounds higher and moves right on this part of the keyboard. A note placed lower sounds lower and moves left. Notes at the same height repeat the same key.', 'Today, follow shape. Specific written note names come next.'] },
+      { type: 'text', phase: 'explain', paragraphs: ['The five horizontal lines are called a <strong>staff</strong>. A note placed higher sounds higher and moves right on this part of the keyboard. A note placed lower sounds lower and moves left. Notes at the same height repeat the same key.', 'This is a direction exercise on a staff without a clef. In the next lesson you’ll see a clef, the sign at the left that tells you which notes the lines and spaces stand for.'] },
       { type: 'notation', musicRefs: ['N001-A'], options: { readingChallenge: true, reveal: true, revealDirections: true, revealLabels: false, revealLabel: 'Reveal directions' } },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you trace the notes from left to right?', legacySelfCheck: true }
     ]
@@ -493,7 +494,7 @@ const session007Steps = [
     intro: 'Neighboring line and space positions represent neighboring steps.',
     blocks: [
       { type: 'notation', musicRefs: ['N001-A', 'N001-B', 'N001-C'], options: { readingChallenge: true, reveal: true, revealDirections: true, revealLabels: false, revealLabel: 'Reveal directions' } },
-      { type: 'practice', phase: 'try', instruction: 'Point left to right across each card. Between notes, say repeat, up, or down. Use the next step to try those shapes on the keys.', hint: 'Use only two notes first: same height means the same key; one step higher means move one white key right.' },
+      { type: 'practice', phase: 'try', instruction: 'Point left to right across one card. Between notes, say repeat, up, or down. Trace the other cards if useful, then play a shape on the next screen.', hint: 'Use only two notes first: same height means the same key; one step higher means move one white key right.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you connect higher/lower placement with right/left movement?', legacySelfCheck: true }
     ]
   },
@@ -503,7 +504,7 @@ const session007Steps = [
     blocks: [
       { type: 'keyboard', labels: 'five-notes', highlights: ['C4', 'D4', 'E4'], assetRef: 'keyboard-c3-c5' },
       { type: 'notation', musicRefs: ['N001-A', 'N001-B', 'N001-C'], options: { readingChallenge: true, reveal: true, revealDirections: true, revealLabels: false, revealLabel: 'Check directions after playing' } },
-      { type: 'practice', phase: 'try', instruction: 'Start Contour A on middle C (C4), Contour B on E just above middle C (E4), and Contour C on middle C (C4). These are practice starts. Read the rest of each shape on neighboring C–D–E keys.', hint: 'Use right-hand fingers 1–3 for C–D–E. From the given start, move one white key for a step and press the same key again for a repeat.' },
+      { type: 'practice', phase: 'try', instruction: 'Start Contour A on middle C (C4), Contour B on E just above middle C (E4), and Contour C on middle C (C4). These are practice starts. Try one shape on neighboring C–D–E keys before moving on. Keep the others for extra practice.', hint: 'Use right-hand fingers 1–3 for C–D–E. From the given start, move one white key for a step and press the same key again for a repeat.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you follow a four-note shape without letter labels?', legacySelfCheck: true }
     ]
   },
@@ -524,7 +525,7 @@ const session008Steps = [
     id: 'treble-c-and-g', title: 'Meet written C and G', kicker: 'Two treble landmarks',
     intro: 'Two dependable locations help you orient without memorizing a sentence.',
     blocks: [
-      { type: 'text', phase: 'explain', paragraphs: ['The <strong>treble clef</strong> marks the staff used for these right-hand notes. Middle C sits on one short <strong>ledger line</strong> below the staff. G sits on the second line up from the bottom.', 'Count the lines from the bottom for G once. After that, learn its visual location.'] },
+      { type: 'text', phase: 'explain', paragraphs: ['The <strong>treble clef</strong> marks the staff used for these right-hand notes. Middle C sits on a <strong>ledger line</strong>, a short line that extends the staff below its five lines. G sits on the second line up from the bottom.', 'Count the lines from the bottom for G once. After that, learn its visual location.'] },
       { type: 'notation', musicRefs: ['N002-A'], options: { showLabels: true, showAllFingers: true, showBeatGrid: true } },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you describe where middle C and treble G sit?', legacySelfCheck: true }
     ]
@@ -534,7 +535,7 @@ const session008Steps = [
     intro: 'Connect each staff position to the key under your prepared hand.',
     blocks: [
       { type: 'keyboard', labels: 'fingers', highlights: ['C4', 'G4'], assetRef: 'keyboard-c3-c5' },
-      { type: 'practice', phase: 'try', instruction: 'Point to written middle C, then play C with right-hand finger 1. Point to written G, then play G with finger 5. Mix the order four times.', hint: 'Middle C has the short line through it below the staff. G sits on the second full line from the bottom.' },
+      { type: 'practice', phase: 'try', instruction: 'Point to written middle C, then play C with right-hand finger 1. Point to written G, then play G with finger 5. Try each note once. Mix the order only if you want another go.', hint: 'Middle C has the short line through it below the staff. G sits on the second full line from the bottom.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you identify each landmark without a mnemonic?', legacySelfCheck: true }
     ]
   },
@@ -543,7 +544,7 @@ const session008Steps = [
     intro: 'Your hand remains in the familiar C–G position while the notation changes.',
     blocks: [
       independentScore(['N002-A', 'N002-B'], { cardTitles: ['Pattern A', 'Pattern B'], showBeatGrid: true }),
-      { type: 'practice', phase: 'try', instruction: 'Give a four-count, then play Pattern A. Reset and play Pattern B. Keep the half note sounding for two beats.', hint: 'Prepare fingers 1 and 5 over C and G before the count-in.' },
+      { type: 'practice', phase: 'try', instruction: 'Give a four-count, then play Pattern A. Keep the half note sounding for two beats. Pattern B is extra practice after a fresh count-in.', hint: 'Prepare fingers 1 and 5 over C and G before the count-in.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you move between C and G with an easy hand and wrist?', legacySelfCheck: true }
     ]
   },
@@ -563,7 +564,7 @@ const session009Steps = [
     id: 'map-c-d-e', title: 'Map C, D, and E', kicker: 'Read outward from middle C',
     intro: 'A known landmark plus step direction reveals nearby notes.',
     blocks: [
-      { type: 'text', phase: 'explain', paragraphs: ['Start from middle C on its ledger line. The next note up is D, in the space below the staff. The next step is E, on the bottom line.', 'Before playing, find the first note and trace whether the pattern repeats, steps up, or steps down.'] },
+      { type: 'text', phase: 'explain', paragraphs: ['Start from middle C on its ledger line. The next note up is D, in the space below the staff. The next step is E, on the bottom line.', 'Before playing, find the first note and trace whether the pattern repeats, steps up, or steps down. That quick look before you play is a preview.'] },
       { type: 'notation', musicRefs: ['N003-A'], options: { showStartingFinger: true, reveal: true, revealDirections: true, revealLabel: 'Reveal note names and directions' } },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you use middle C plus upward steps to find D and E?', legacySelfCheck: true }
     ]
@@ -582,7 +583,7 @@ const session009Steps = [
     intro: 'Let staff position and direction—not printed letters—lead the first attempt.',
     blocks: [
       independentScore(['N003-B', 'N003-C'], { revealDirections: true }),
-      { type: 'practice', phase: 'try', instruction: 'Preview and play Card B, then Card C, after separate four-counts. Reveal the names only after each attempt.', hint: 'If three notes are too much, read only C–D, D–C, or C–C.' },
+      { type: 'practice', phase: 'try', instruction: 'Choose B or C for one attempt after a four-count. Check the names only after playing. The other card is extra practice.', hint: 'If three notes are too much, read only C–D, D–C, or C–C.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you keep your right hand prepared while your eyes follow the staff?', legacySelfCheck: true }
     ]
   },
@@ -603,16 +604,16 @@ const session010Steps = [
     intro: 'A short preview turns the score into a practical plan.',
     blocks: [
       { type: 'text', phase: 'explain', paragraphs: ['A piece has a beginning, a journey, and an ending. Before playing, find the first note, trace the shape, notice one- and two-beat notes, and prepare your hand.', 'The score is primary. Reference audio stays closed until after your own attempt.'] },
-      { type: 'notation', musicRefs: ['P01'], options: { measureNumbers: true, showStartingFinger: true, enlarge: true, caption: 'RH only. Four measures in 4/4. Start on middle C with finger 1.' } },
+      { type: 'notation', musicRefs: ['P01'], options: { measureNumbers: true, showStartingFinger: true, enlarge: true, caption: 'Right hand only. Four measures in 4/4. Start on middle C with finger 1.' } },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you point out the first note, the direction changes, and every half note?', legacySelfCheck: true }
     ]
   },
   {
     id: 'prepare-two-sections', title: 'Prepare two sections', kicker: 'Measures 1–2, then 3–4',
-    intro: 'Tap and play each half before connecting the full piece.',
+    intro: 'Start with one measure. Add the two halves when you have room for a longer try.',
     blocks: [
       { type: 'notation', musicRefs: ['P01'], options: { measureNumbers: true, showStartingFinger: true, showBeatGrid: true } },
-      { type: 'practice', phase: 'try', instruction: 'Tap and count Measures 1–2, then play them. Reset, tap and count Measures 3–4, then play them. Hold every half note through its second beat.', hint: 'If needed, work with only Measure 1: C quarter, D quarter, E half.' },
+      { type: 'practice', phase: 'try', instruction: 'Count and tap Measure 1, then play it. If comfortable, add Measure 2, reset, and try Measures 3–4. Hold each half note through its second beat.', hint: 'If needed, work with only Measure 1: C quarter, D quarter, E half.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you prepare each two-measure section without hearing a model first?', legacySelfCheck: true }
     ]
   },
@@ -621,7 +622,7 @@ const session010Steps = [
     intro: 'Small errors do not have to stop the journey to the ending.',
     blocks: [
       { type: 'notation', musicRefs: ['P01'], options: { measureNumbers: true, showStartingFinger: true, enlarge: true } },
-      { type: 'practice', phase: 'try', instruction: 'Prepare right-hand fingers 1–3, count four, and play all four measures at a comfortable pulse. If a note is missed, keep moving when you can and reach the final C.', hint: 'A comfortable target is about 56 beats per minute, but an even self-count matters more than the number.' },
+      { type: 'practice', phase: 'try', instruction: 'Prepare right-hand fingers 1–3, count four, and try all four measures at a comfortable pulse. If you are still getting started, play just Measures 1–2. If a note is missed, keep moving when you can and reach the final C.', hint: 'A comfortable target is about 56 beats per minute, but an even self-count matters more than the number.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you reach the ending without restarting for every small error?', legacySelfCheck: true }
     ]
   },
@@ -629,8 +630,8 @@ const session010Steps = [
     id: 'repair-and-replay', title: 'Repair one measure and replay', kicker: 'Practice a specific place',
     intro: 'One named repair is more useful than judging the whole performance.',
     blocks: [
-      { type: 'practice', phase: 'try', instruction: 'Choose the least secure measure. Speak its count, play it twice, connect it once to the following measure when possible, then replay the complete piece.', hint: 'If the whole piece feels too large, prepare and play only Measures 1–2 today.' },
-      { type: 'audio-reference', title: 'Reference performances', collapsed: true, summary: 'Hear after my try', tracks: [{ assetRef: 'p01-practice', label: 'Play the practice version at 56 bpm' }, { assetRef: 'p01-musical', label: 'Play the musical version at 64 bpm' }], transcript: 'Spoken four-count, then the four written measures of Three-Step Walk.' },
+      { type: 'practice', phase: 'try', instruction: 'Choose one measure to revisit. Count it, play it slowly once, then add the next measure or replay the piece if useful.', hint: 'If the whole piece feels too large, prepare and play only Measures 1–2 today.' },
+      { type: 'audio-reference', title: 'Reference performances', collapsed: true, summary: 'Hear after my try', tracks: [{ assetRef: 'p01-practice', label: 'Play the practice version at 56 bpm' }, { assetRef: 'p01-musical', label: 'Play the faster reference at 64 bpm' }], transcript: 'Both recordings use the same notes and tone settings after a spoken four-count. The faster reference changes the pace. For a change in loudness within a phrase, compare the models in Session 020.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you show your preview method and complete the phrase with a recognizable ending?', legacySelfCheck: true }
     ]
   }
@@ -667,12 +668,12 @@ const session011Steps = [
     ]
   },
   {
-    id: 'left-five-note-walk', title: 'Play the left-hand walk', kicker: 'K002 on a calm pulse',
+    id: 'left-five-note-walk', title: 'Play the left-hand walk', kicker: 'Left-hand walk on a calm pulse',
     intro: 'Move up and down one neighboring key at a time, pausing after the ascent if useful.',
     blocks: [
       { type: 'pulse-guide', musicRef: 'K002' },
       { type: 'practice', phase: 'try', instruction: 'After four preparation counts, play C–D–E–F–G with left-hand fingers 5–4–3–2–1. Pause if needed, then return G–F–E–D–C with 1–2–3–4–5.', hint: 'Play only C–D–E and back if the five-note position feels tense. Stop if you feel pain.' },
-      { type: 'reflection', phase: 'reflect', prompt: 'Can you find the position and play K002 without forced stretching or held tension?', legacySelfCheck: true }
+      { type: 'reflection', phase: 'reflect', prompt: 'Can you find the position and play the left-hand walk without forced stretching or held tension?', legacySelfCheck: true }
     ]
   }
 ];
@@ -684,7 +685,7 @@ const session012Steps = [
     blocks: [
       { type: 'keyboard', labels: 'left-fingers', highlights: ['C3', 'D3', 'E3', 'F3', 'G3'], assetRef: 'keyboard-c3-c5' },
       { type: 'pulse-guide', musicRef: 'K002' },
-      { type: 'practice', phase: 'try', instruction: 'Count four, then play K002 one note per beat twice. Release the hand fully between attempts.', hint: 'Use a slower self-count if the return from G to C becomes uneven.' },
+      { type: 'practice', phase: 'try', instruction: 'Count four, then play the left-hand walk one note per beat. Repeat if useful. Release the hand fully between attempts.', hint: 'Use a slower self-count if the return from G to C becomes uneven.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can your left hand keep an easy shape while the pulse continues?', legacySelfCheck: true }
     ]
   },
@@ -710,7 +711,7 @@ const session012Steps = [
     id: 'release-and-repeat', title: 'Repeat one useful item', kicker: 'Target the least secure movement',
     intro: 'A full release helps the repeat become easier instead of tighter.',
     blocks: [
-      { type: 'practice', phase: 'try', instruction: 'Choose K002 or one E002 echo. Release the hand, prepare C3–E3 or C3–G3, and repeat that item once with a calm count.', hint: 'Return to Session 011 if locating or placing the left hand is still uncertain.' },
+      { type: 'practice', phase: 'try', instruction: 'Choose the left-hand walk or one listening echo. Release the hand, prepare C3–E3 or C3–G3, and repeat that item once with a calm count.', hint: 'Return to Session 011 if locating or placing the left hand is still uncertain.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you keep clear releases and an easy hand through two short patterns?', legacySelfCheck: true }
     ]
   }
@@ -779,7 +780,7 @@ const session014Steps = [
     intro: 'Let the bass staff and contour lead the first attempt.',
     blocks: [
       independentScore(['N005-B', 'N005-C'], { revealDirections: true }),
-      { type: 'practice', phase: 'try', instruction: 'Preview and play Card B, then Card C, after separate four-counts. Reveal the names only after each attempt.', hint: 'If needed, read only C3–D3, D3–C3, or C3–C3.' },
+      { type: 'practice', phase: 'try', instruction: 'Choose B or C for one attempt after a four-count. Check the names only after playing. The other card is extra practice.', hint: 'If needed, read only C3–D3, D3–C3, or C3–C3.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can the hand stay easy while the eyes follow the bass staff?', legacySelfCheck: true }
     ]
   },
@@ -867,7 +868,7 @@ const session016Steps = [
     intro: 'Practice each hand change, then keep the musical thread through all four measures.',
     blocks: [
       { type: 'practice', phase: 'try', instruction: 'Practice the Measure 1→2 and Measure 3→4 changes. Then count four and play all of Hello, Down There at a comfortable 52–60 bpm. Repair one transition and replay.', hint: 'If needed, play Measure 1, count one full silent four-beat measure with both hands prepared, then play Measure 2.' },
-      { type: 'audio-reference', title: 'Reference performances', collapsed: true, summary: 'Hear after my try', tracks: [{ assetRef: 'p02-practice', label: 'Play the practice version at 52 bpm' }, { assetRef: 'p02-musical', label: 'Play the reference version at 60 bpm' }], transcript: 'Four-count, then RH Measure 1, LH Measure 2, RH Measure 3, and LH Measure 4. No notes sound simultaneously.' },
+      { type: 'audio-reference', title: 'Reference performances', collapsed: true, summary: 'Hear after my try', tracks: [{ assetRef: 'p02-practice', label: 'Play the practice version at 52 bpm' }, { assetRef: 'p02-musical', label: 'Play the faster reference at 60 bpm' }], transcript: 'Four-count, then RH Measure 1, LH Measure 2, RH Measure 3, and LH Measure 4. No notes sound simultaneously.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you follow top/right and bottom/left staves and change hands while the count continues?', legacySelfCheck: true }
     ]
   }
@@ -878,7 +879,7 @@ const session017Steps = [
     id: 'quarter-rest-meaning', title: 'Silence still has a beat', kicker: 'One counted quarter rest',
     intro: 'A quarter rest is one beat with no note, but musical time keeps moving.',
     blocks: [
-      { type: 'text', phase: 'explain', paragraphs: ['A <strong>quarter rest</strong> means one beat of intentional silence. Keep counting so the next note arrives in the right place.', 'Release the previous note before the rest. The silent beat is not a pause button, and the pulse does not reset.'] },
+      { type: 'text', phase: 'explain', paragraphs: ['In 4/4, a quarter note fills one beat with sound. A <strong>quarter rest</strong> fills one beat with silence. Keep the count at the same pace.', 'In this bar, lift C as beat 2 begins. Keep that beat silent and press D as beat 3 begins.'] },
       { type: 'notation', musicRefs: ['R003-A'], options: { showLabels: true, showBeatGrid: true, enlarge: true, caption: 'Count 1: C. Count 2: quarter rest—silent. Count 3: D. Count 4: E.' } },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you explain why the silent beat still receives a count?', legacySelfCheck: true }
     ]
@@ -898,8 +899,8 @@ const session017Steps = [
     intro: 'Use the same three-part routine for two different rest placements.',
     blocks: [
       { type: 'notation', musicRefs: ['R003-A', 'R003-B'], options: { showBeatGrid: true, showStartingFinger: true, reveal: true, revealLabel: 'Reveal note names and count guide' } },
-      { type: 'practice', phase: 'try', instruction: 'Speak and tap Pattern A, then play it on C–D–E. Reset. Speak, tap, and play Pattern B, holding C for two beats before its silent beat.', hint: 'For Pattern A say “C, rest, D, E.” For Pattern B say “C—hold, rest, C.”' },
-      { type: 'reflection', phase: 'reflect', prompt: 'Can you release before each rest and enter afterward without shortening the measure?', legacySelfCheck: true }
+      { type: 'practice', phase: 'try', instruction: 'Speak and tap Pattern A, then play it on C–D–E. Reset. Speak, tap, and play Pattern B, holding C through 2, lifting on 3 and pressing C again on 4.', hint: 'For Pattern A say “C, rest, D, E.” For Pattern B say “C—hold, rest, C.”' },
+      { type: 'reflection', phase: 'reflect', prompt: 'Can you lift as each rest begins and play on the next written note’s count?', legacySelfCheck: true }
     ]
   },
   {
@@ -975,7 +976,7 @@ const session019Steps = [
     id: 'play-dynamic-groups', title: 'Make two easy sound levels', kicker: 'Reset between groups',
     intro: 'One comfortable note is enough for this movement experiment.',
     blocks: [
-      { type: 'practice', phase: 'try', instruction: 'On C4, play four relaxed p quarter notes. Release your hand and reset. Then play four comfortably stronger f notes without raising the shoulder or locking the wrist. Alternate only once more.', hint: 'If your keyboard is not touch-sensitive, practice the free motion without demanding a volume change. Stop for pain, numbness, or persistent tension.' },
+      { type: 'practice', phase: 'try', instruction: 'On C4, play four relaxed p quarter notes. Release your hand and reset. Then play four comfortably stronger f notes without raising the shoulder or locking the wrist. Alternate only once more.', hint: 'If pressing differently gives you the same volume, listen to the model and point to p or f. Play at your keyboard’s usual volume and release easily after each note. Stop for pain, numbness, or persistent tension.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can the sound change while your shoulder, jaw, and wrist remain easy?', legacySelfCheck: true }
     ]
   },
@@ -984,7 +985,7 @@ const session019Steps = [
     intro: 'Keep the notes and pulse the same while the relative sound level changes.',
     blocks: [
       { type: 'musical-pattern', musicRef: 'M001' },
-      { type: 'practice', phase: 'try', instruction: 'Play M001 once at p. Fully reset, then play it at a comfortable f. Do not chase maximum loudness.', hint: 'If tension appears, stop the playing task and use listening only. Persistent discomfort deserves qualified guidance.' },
+      { type: 'practice', phase: 'try', instruction: 'Play M001 once at p. Fully reset, then play it at a comfortable f. Do not chase maximum loudness.', hint: 'If your keys always sound at one volume, listen and name which version sounds soft and which sounds strong. Keep your own playing comfortable. If tension persists, stop playing.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you make or identify two levels without strain or force?', legacySelfCheck: true }
     ]
   }
@@ -1007,7 +1008,7 @@ const session020Steps = [
     blocks: [
       { type: 'notation', musicRefs: ['M001-METERED'], options: { showStartingFinger: true } },
       { type: 'audio-reference', title: 'Compare the phrase', tracks: [{ assetRef: 'm001-even', label: 'Hear flat, even playing' }, { assetRef: 'm001-shaped', label: 'Hear a subtle destination and return' }], transcript: 'Both recordings use C4 quarter, D4 quarter, E4 half; then G4, E4, D4, C4 as quarter notes. The shaped version gently leads to G4 and settles on C4 without changing rhythm.' },
-      { type: 'practice', phase: 'try', instruction: 'Play the phrase evenly once. Then play it again with a subtle lead toward G and a relaxed return to C.', hint: 'Do not add pauses or change note lengths. The shape can be small.' },
+      { type: 'practice', phase: 'try', instruction: 'Play the phrase evenly once. Then play it again with a subtle lead toward G and a relaxed return to C.', hint: 'Keep the pulse and note lengths the same. If your keyboard plays at one volume, keep your own sound steady and listen for where the model grows and eases.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you hear and make a destination without changing the written rhythm?', legacySelfCheck: true }
     ]
   },
@@ -1032,6 +1033,12 @@ const session020Steps = [
   }
 ];
 
+const p03JoinCue = 'Measure 6: 1 left C, 2 left E, 3 left G, 4 hold. Measure 7: 1 left C, 2 rest, 3 right C, 4 right D.';
+const p03JoinScore = (options = {}) => ({
+  type: 'notation', musicRefs: ['P03'],
+  options: { measureIndexes: [5, 6], sectionTitle: 'Across the Keys · Measures 6–7', showEntranceFingers: true, enlarge: true, ...options }
+});
+
 const session021Steps = [
   {
     id: 'preview-across-keys', title: 'Preview Across the Keys', kicker: 'Eight measures, two four-measure sections',
@@ -1048,12 +1055,12 @@ const session021Steps = [
   },
   {
     id: 'tap-piece-rhythm', title: 'Count the two sections', kicker: 'Rhythm before pitch',
-    intro: 'Tap Measures 1–4, reset, then tap Measures 5–8 while every sounding and silent beat keeps its place.',
+    intro: 'Start with one four-measure section. Count through the sounded and silent beats.',
     blocks: [
       { type: 'notation', musicRefs: ['P03'], options: { measureIndexes: [0, 1, 2, 3], sectionTitle: 'Across the Keys · Measures 1–4', measureNumbers: true, showEntranceFingers: true } },
       { type: 'notation', musicRefs: ['P03'], options: { measureIndexes: [4, 5, 6, 7], sectionTitle: 'Across the Keys · Measures 5–8', measureNumbers: true, showEntranceFingers: true } },
       { type: 'audio-reference', title: 'Rhythm and count at 52 bpm', tracks: [{ assetRef: 'p03-rhythm-count', label: 'Hear four-count plus every piece count' }], transcript: 'Four preparatory counts, then all eight measures at 52 bpm. Counts continue through held notes, inactive-hand waits, and the silent beat 2 in Measure 7.' },
-      { type: 'practice', phase: 'try', instruction: 'Tap the first section while counting all beats. Reset, then tap the second. Say “rest” on Measure 7 beat 2 without stopping the pulse.', hint: 'Keep the temporary Measure 7 cue: left, rest, right, right.' },
+      { type: 'practice', phase: 'try', instruction: 'Count and tap one section. If you have time, reset and try the other. In Measure 7, keep saying the count through the silence on beat 2.', hint: 'In Measure 7, play left C on 1, rest on 2, play right C on 3 and right D on 4.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can both sections keep four beats in every measure?', legacySelfCheck: true }
     ]
   },
@@ -1063,7 +1070,8 @@ const session021Steps = [
     blocks: [
       { type: 'notation', musicRefs: ['P03'], options: { measureIndexes: [5], sectionTitle: 'Across the Keys · left-hand start of the join', measureNumbers: true, caption: 'Measure 6 uses lower C, E and bass G.' } },
       { type: 'practice', phase: 'try', instruction: 'Try measure 6 by itself. Play lower C with finger 5, skip one white key to E with 3, then skip one to G with 1. Hold G for beats 3 and 4. Release G as the next 1 arrives and play lower C with finger 5. Let your hand move back freely. You can pause between tries.', hint: 'Try just releasing G and returning to lower C slowly first. Let your unused fingers rest easily.' },
-      { type: 'practice', phase: 'try', instruction: 'Play RH Measures 1–2 and 5. Then play RH beats 3–4 of Measure 7 through Measure 8. Reset and play LH Measures 3–4 and 6, then only beat 1 of Measure 7.', hint: 'Use the visible entrance fingers. The waiting hand stays easy near its keys and never joins.' },
+      { type: 'notation', musicRefs: ['P03'], options: { measureIndexes: [0, 1], sectionTitle: 'Across the Keys · right-hand opening', showEntranceFingers: true } },
+      { type: 'practice', phase: 'try', instruction: 'Try Measures 1–2 with your right hand and Measure 6 with your left. If you want more practice, try the other entrances one hand at a time.', hint: 'Use the visible entrance fingers. The waiting hand stays easy near its keys and never joins.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can each hand find all of its notes without the other hand sounding?', legacySelfCheck: true }
     ]
   },
@@ -1071,17 +1079,18 @@ const session021Steps = [
     id: 'isolate-six-seven', title: 'Isolate Measures 6–7', kicker: 'The chapter’s key hand change',
     intro: 'Move slowly enough that the rest and the new right-hand entrance remain separate events.',
     blocks: [
-      { type: 'notation', musicRefs: ['P03'], options: { measureIndexes: [5, 6], sectionTitle: 'Across the Keys · Measures 6–7', measureNumbers: true, showEntranceFingers: true, enlarge: true, caption: 'Measure 6: LH C–E–G. Measure 7: LH C on beat 1, silence on beat 2, RH C and D on beats 3 and 4.' } },
+      p03JoinScore({ caption: p03JoinCue }),
       { type: 'hand-lanes', musicRef: 'P03', measureIndexes: [5, 6], animated: true, bpm: 50 },
-      { type: 'practice', phase: 'try', instruction: 'Loop Measures 6–7 three calm times around 48–52 bpm. Say “left, hold; left, rest; right, right.” Stop and simplify if tension appears.', hint: 'Remove pitch first: tap the hand labels. Then play only C3 on Measure 7 beat 1 and C4/D4 on beats 3/4.' },
+      { type: 'practice', phase: 'try', instruction: 'Say the eight cues alongside the mini-score. Tap only where a note starts. Then play the join slowly. Hold G through beat 4, then play lower C on the next 1. Release C as beat 2 arrives. Let the right hand enter on 3.', hint: 'Remove pitch first: tap the hand labels. Then play only C3 on Measure 7 beat 1 and C4/D4 on beats 3/4.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can beat 2 remain silent while the right hand prepares for beat 3?', legacySelfCheck: true }
     ]
   },
   {
     id: 'connect-piece-sections', title: 'Connect each four-measure section', kicker: 'No full run required',
-    intro: 'Complete the first section, reset, then complete the second and name one specific place to revisit.',
+    intro: 'Try one section and choose one place to revisit. Add the other section if you have time.',
     blocks: [
-      { type: 'practice', phase: 'try', instruction: 'Count four and play Measures 1–4 at p. Reset. Count four and play Measures 5–8 at a comfortable f. Add contrast only if the hand changes and durations remain dependable.', hint: 'Practice starting from Measure 5 and from Measure 7 so the piece does not depend on always starting at the beginning.' },
+      { type: 'notation', musicRefs: ['P03'], options: { showEntranceFingers: true, enlarge: true } },
+      { type: 'practice', phase: 'try', instruction: 'Choose Measures 1–4 at p or Measures 5–8 at a comfortable f. Give a fresh four-count before each section you try. Pause after a section or stop here and return later.', hint: 'Practice starting from Measure 5 and from Measure 7 so the piece does not depend on always starting at the beginning.' },
       { type: 'audio-reference', title: 'Separate phrase references at 52 bpm', collapsed: true, summary: 'Hear after preparing both sections', tracks: [{ assetRef: 'p03-sections', label: 'Hear Measures 1–4, reset, then 5–8' }], transcript: 'A four-count and Measures 1–4 are followed by a short reset, another four-count, and Measures 5–8. The second section includes the Measure 7 LH-to-RH change.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Which measure is ready, practicing, or stuck, and why?', legacySelfCheck: true }
     ]
@@ -1093,7 +1102,7 @@ const session022Steps = [
     id: 'performance-preview', title: 'Prepare a complete attempt', kicker: 'Score first, reference by choice',
     intro: 'Set up silently, preview the complete score, and choose a comfortable pulse before listening or playing.',
     blocks: [
-      { type: 'text', phase: 'explain', paragraphs: ['A performance attempt keeps the musical thread from beginning to end. If a small error happens, continue when you can.', 'The goal is recognizable continuity, hand order, and an intentional p/f contrast—not flawless playing.'] },
+      { type: 'text', phase: 'explain', paragraphs: ['A performance attempt keeps the musical thread from beginning to end. If a small error happens, continue when you can.', 'Aim for continuity, correct hand order, and a comfortable soft-to-strong contrast. If key touch does not change volume, keep an even sound and point to the change you hear in the reference.'] },
       { type: 'notation', musicRefs: ['P03'], options: { measureNumbers: true, showEntranceFingers: true, enlarge: true } },
       { type: 'audio-reference', title: 'Reference performance at 62 bpm', collapsed: true, summary: 'Hear after previewing the notation—before or after my first run', tracks: [{ assetRef: 'p03-performance', label: 'Hear the complete reference performance' }], transcript: 'Four-count, then all eight measures. Measures 1–4 are soft; Measures 5–8 are stronger but unforced. Measure 7 changes from LH on beat 1 to RH on beats 3 and 4 after a silent beat 2.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you point to the first notes, hand changes, rest, and dynamic plan before starting?', legacySelfCheck: true }
@@ -1103,7 +1112,8 @@ const session022Steps = [
     id: 'first-complete-run', title: 'Play from beginning to end', kicker: 'Keep the musical thread',
     intro: 'One complete attempt gives useful information that isolated practice cannot.',
     blocks: [
-      { type: 'practice', phase: 'try', instruction: 'Check bench and keyboard stability, prepare both five-note positions, count four, and perform all eight measures. Continue through a small error when possible.', hint: 'Choose 52–56 bpm if the hand change needs space. The performance range is guidance, not a gate.' },
+      { type: 'notation', musicRefs: ['P03'], options: { measureNumbers: true, showEntranceFingers: true, enlarge: true } },
+      { type: 'practice', phase: 'try', instruction: 'Check bench and keyboard stability, prepare both five-note positions, count four, and try the eight measures once, or choose one four-measure section. Continue through a small error when possible.', hint: 'Choose 52–56 bpm if the hand change needs space. The performance range is guidance, not a gate.' },
       { type: 'reflection', phase: 'reflect', prompt: 'What happened with continuity, comfort, pulse, notes/rhythm, and the p/f plan?', legacySelfCheck: true }
     ]
   },
@@ -1111,7 +1121,8 @@ const session022Steps = [
     id: 'one-targeted-repair', title: 'Repair exactly one place', kicker: 'Specific beats beat general judgment',
     intro: 'Choose one measure, transition, rhythm, or sound level rather than judging the whole run.',
     blocks: [
-      { type: 'practice', phase: 'try', instruction: 'Name one precise target. Work on it for no more than two minutes: twice alone, then once with one neighboring measure.', hint: 'If Measure 7 is the target, return to “LH, rest, RH, RH.” If the whole piece felt crowded, repair only one four-measure section.' },
+      p03JoinScore({ hiddenUntilReveal: true, revealLabel: 'Open the Measures 6–7 repair score', caption: p03JoinCue }),
+      { type: 'practice', phase: 'try', instruction: 'Name one precise target. Work on it for no more than two minutes: twice alone, then once with one neighboring measure.', hint: 'If the hand change is the target, open the repair score. For Measure 7 alone, play left C, rest, right C, right D on successive beats.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Did the chosen place become clearer, easier, or more dependable?', legacySelfCheck: true }
     ]
   },
@@ -1120,7 +1131,7 @@ const session022Steps = [
     intro: 'Carry the one repair back into the full musical context.',
     blocks: [
       { type: 'notation', musicRefs: ['P03'], options: { measureNumbers: true, showEntranceFingers: true, enlarge: true } },
-      { type: 'practice', phase: 'try', instruction: 'Count four and perform once more. Keep moving toward the final C even if one detail is imperfect, and stop if discomfort appears.', hint: 'A partial piece can remain completed-in-progress. Return to Session 021’s sections without losing history.' },
+      { type: 'practice', phase: 'try', instruction: 'If another try would help, count four and replay from the previous measure or from the beginning. Keep going through small slips when comfortable.', hint: 'A partial piece can remain completed-in-progress. Return to Session 021’s sections without losing history.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you finish with recognizable hand order, ending, and intentional soft/strong contrast?', legacySelfCheck: true }
     ]
   }
@@ -1139,12 +1150,12 @@ const session023Steps = [
   },
   {
     id: 'rhythm-reading-challenges', title: 'Retrieve rhythm and reading', kicker: 'R003 C, N003 D, N005 D',
-    intro: 'Preview each score silently, attempt it, and open its reading help only afterward.',
+    intro: 'Preview each score you choose silently, then open its reading help only after trying. One rhythm bar and one clef make a useful first pass.',
     blocks: [
       independentScore(['R003-C'], { cardTitles: ['Rhythm card'], showBeatGrid: true }),
       { type: 'practice', phase: 'try', instruction: 'Speak, tap, and play the rhythm card. Find where the silence belongs before opening the count guide.', hint: 'Point to the rest sign and count the beats before it. Then keep counting while the piano is silent.' },
       independentScore(['N003-D', 'N005-D'], { cardTitles: ['Treble challenge', 'Bass challenge'], revealDirections: true }),
-      { type: 'practice', phase: 'try', instruction: 'After a silent preview, read the treble and bass challenges with separate four-counts.', hint: 'Find the first staff note and follow contour before naming every letter.' },
+      { type: 'practice', phase: 'try', instruction: 'After a silent preview, try one clef after a four-count. Try the other if you have time, with a fresh four-count.', hint: 'Find the first staff note and follow contour before naming every letter.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Which was least secure: the rest, treble steps, or bass steps?', legacySelfCheck: true }
     ]
   },
@@ -1164,7 +1175,7 @@ const session023Steps = [
       { type: 'practice', phase: 'try', instruction: 'Play M001 from memory. Only after the attempt, open its metered score below.', hint: 'The pitch sequence begins C–D–E and reaches G before returning to C.' },
       { type: 'notation', musicRefs: ['M001-METERED'], options: { hiddenUntilReveal: true, revealLabel: 'Reveal M001 after my memory attempt', showStartingFinger: true } },
       independentScore(['P03'], { measureIndexes: [4, 5, 6, 7], sectionTitle: 'Across the Keys · challenge excerpt', measureNumbers: true, showEntranceFingers: true, enlarge: true }),
-      { type: 'practice', phase: 'try', instruction: 'Play Measures 5–8 from the score, or choose the full piece if desired. Keep f comfortable and preserve the Measure 7 silence.', hint: 'Use Session 021’s section support only after this first attempt.' },
+      { type: 'practice', phase: 'try', instruction: 'Play Measures 5–8 from the score, or choose the full piece if desired. Keep f comfortable and count through any written silence.', hint: 'After your first attempt, use Session 021’s Measures 6–7 mini-score and eight-beat cue if the hand change needs work.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Name one understanding target and one physical playing target for later reinforcement.', legacySelfCheck: true }
     ]
   }
@@ -1173,10 +1184,10 @@ const session023Steps = [
 const session024Steps = [
   {
     id: 'milestone-setup-patterns', title: 'Find landmarks and play both patterns', kicker: 'Part 1 of 6',
-    intro: 'Begin independently at a comfortable pace; help remains optional after the first attempt.',
+    intro: 'Begin independently at a comfortable pace. Plan on about 14 minutes. Pause between parts, and use Next to reach reflection if you run out of time.',
     blocks: [
-      { type: 'text', phase: 'explain', paragraphs: ['This milestone asks, “What can I do now?” It is not a perfect-performance test.', 'You may complete the chapter and still name one skill to revisit. No percentage, streak, calendar rule, or forced threshold controls completion.'] },
-      { type: 'practice', phase: 'try', instruction: 'Find C4 from the black-key landmark. Prepare RH and play K001, then prepare LH and play K002 with an approximately steady pulse.', hint: 'If needed after trying, find C beside two black keys and reopen the finger diagrams from Sessions 001 and 011.' },
+      { type: 'text', phase: 'explain', paragraphs: ['This milestone asks, “What can I do now?” No percentage, streak, calendar rule, or forced threshold controls completion.', 'One attempt per activity is enough. You can leave a part unfinished, reflect on what you tried, and come back to it later.'] },
+      { type: 'practice', phase: 'try', instruction: 'Find your confirmed middle C using the black-key landmark. Try the right-hand walk from middle C and the left-hand walk from low C. A two- or three-key walk with each hand is enough for this check.', hint: 'If needed after trying, find C beside two black keys and reopen the finger diagrams from Sessions 001 and 011.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you find the positions and keep each five-note walk moving comfortably?', legacySelfCheck: true }
     ]
   },
@@ -1186,7 +1197,7 @@ const session024Steps = [
     blocks: [
       independentScore(['N002-A', 'N004-A'], { cardTitles: ['Treble landmark review', 'Bass landmark review'] }),
       independentScore(['N003-E', 'N005-E'], { cardTitles: ['New treble line', 'New bass line'] }),
-      { type: 'practice', phase: 'try', instruction: 'Name the notes on the two familiar landmark cards. Then give separate four-counts and play each new line from the staff. Check the notes after each try.', hint: 'Use the landmark plus repeat/up/down movement; do not label every note in advance.' },
+      { type: 'practice', phase: 'try', instruction: 'Use the landmark cards only if you need a reminder. Try one new line after a four-count, then check it. If you have time, give a new four-count and try the other clef.', hint: 'Use the landmark plus repeat/up/down movement; do not label every note in advance.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Which clef can you read with less help, and which one deserves a later revisit?', legacySelfCheck: true }
     ]
   },
@@ -1195,7 +1206,7 @@ const session024Steps = [
     intro: 'This two-measure card includes quarters, a half note, and a quarter rest.',
     blocks: [
       independentScore(['R004-E'], { cardTitles: ['Mixed rhythm review'], showBeatGrid: true }),
-      { type: 'practice', phase: 'try', instruction: 'Speak and tap both measures, then play them after a four-count. Keep the rest silent without resetting the pulse.', hint: 'Keep counting during any hold or rest. Check the beat guide after your attempt.' },
+      { type: 'practice', phase: 'try', instruction: 'Speak and tap one measure, then play it after a four-count while keeping time through silence. Add the second measure if there is time.', hint: 'Keep counting during any hold or rest. Check the beat guide after your attempt.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you distinguish continuing sound, silence, and a new note inside the pulse?', legacySelfCheck: true }
     ]
   },
@@ -1204,7 +1215,7 @@ const session024Steps = [
     intro: 'Review the listening pair from Session 023. Use a replay if useful, then reconnect the sound to the keys.',
     blocks: [
       { type: 'audio-listening', musicRef: 'E001', pairIds: ['D'] },
-      { type: 'practice', phase: 'try', instruction: 'Choose Same or Different, reveal after choosing, and reproduce either three-note group with LH.', hint: 'Listen for the order of C3, D3, and E3 rather than trying to name the notes during playback.' },
+      { type: 'practice', phase: 'try', instruction: 'Choose Same or Different and reveal after choosing. If useful, play one of the revealed patterns with your left hand.', hint: 'Listen for the order of C3, D3, and E3 rather than trying to name the notes during playback.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you respond by ear and then connect the result to keys or contour?', legacySelfCheck: true }
     ]
   },
@@ -1214,7 +1225,7 @@ const session024Steps = [
     blocks: [
       { type: 'notation', musicRefs: ['P03'], options: { measureNumbers: true, showEntranceFingers: true, enlarge: true } },
       { type: 'audio-reference', title: 'Optional reference replay', collapsed: true, summary: 'Replay only if useful after previewing the score', tracks: [{ assetRef: 'p03-performance', label: 'Hear Across the Keys at 62 bpm' }], transcript: 'Four-count and the complete eight-measure piece with soft Measures 1–4, stronger Measures 5–8, and no simultaneous notes.' },
-      { type: 'practice', phase: 'try', instruction: 'Prepare, count four, and perform the piece with intentional contrast. Continue through small errors when comfortable.', hint: 'If the full piece is not ready, perform one four-measure section and name the exact skill to revisit. You can still complete the chapter.' },
+      { type: 'practice', phase: 'try', instruction: 'Prepare, count four, and try the full piece or one four-measure section. Aim for the written sound in the section you play and keep going through small slips when comfortable.', hint: 'One four-measure section is enough. You can still complete the chapter. If the hand change needs work, revisit the Measures 6–7 mini-score in Session 021 after playing.' },
       { type: 'reflection', phase: 'reflect', prompt: 'What musical behavior can you demonstrate now, and what one skill will you revisit?', legacySelfCheck: true }
     ]
   },
@@ -1222,7 +1233,7 @@ const session024Steps = [
     id: 'milestone-reflection', title: 'Choose the next useful focus', kicker: 'Understanding, playing, and readiness stay separate',
     intro: 'Finish with evidence rather than a grade.',
     blocks: [
-      { type: 'text', phase: 'explain', paragraphs: ['Name one idea you can explain without help and one musical behavior you can demonstrate consistently.', 'Choose Ready, Practicing, or Stuck separately from chapter completion. Completing Chapter 01 never removes your option to revisit a specific skill.'] },
+      { type: 'text', phase: 'explain', paragraphs: ['Name one idea you understand better and one thing you tried on the keys. A place where you paused or asked for help can tell you what to revisit.', 'Choose Ready, Practicing, or Stuck separately from chapter completion. Completing Chapter 01 never removes your option to revisit a specific skill.'] },
       { type: 'practice', phase: 'try', instruction: 'Choose exactly one revisit target: landmarks, RH/LH patterns, treble/bass reading, mixed rhythm, listening, or expressive piece performance.', hint: 'Choose the earliest missing prerequisite if several tasks felt uncertain.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you finish the milestone while naming a specific, kind, useful next step?', legacySelfCheck: true }
     ]
@@ -1279,7 +1290,7 @@ const sliceDSessions = () => [
     id: '017', title: 'A Beat of Silence', summary: 'Count a quarter rest as one silent beat while the pulse continues.', type: 'Learn', chapter: 1,
     objective: 'Count and perform a quarter rest as one beat of intentional silence.', prerequisites: ['003', '005'], duration: { min: 10, max: 15 }, steps: session017Steps,
     musicRefs: ['R003', 'R003-A', 'R003-B'], assetRefs: [], outcome: 'Leaves one full silent beat and enters the following note without losing the measure.',
-    reflection: { understanding: 'I can explain why silence still receives a count.', playing: 'I can release before the rest and enter afterward.' }, keepPlaying: ['Insert one quarter rest into M001’s pitches, choose its exact beat, and repeat the result consistently.'],
+    reflection: { understanding: 'I can explain why silence still receives a count.', playing: 'I can lift when the rest begins and play again on the next written note’s count.' }, keepPlaying: ['Insert one quarter rest into M001’s pitches, choose its exact beat, and repeat the result consistently.'],
     readiness: { ready: { label: 'Ready', guidance: 'Continue when you choose, or repeat Pattern A once without the guide.' }, practicing: { label: 'Practicing', guidance: 'Repeat C4, rest, C4, rest on four counted beats.', reinforcementRefs: ['RF-REST-1'] }, stuck: { label: 'Stuck', guidance: 'Clap only beats 1 and 3 while saying all four numbers.', reinforcementRefs: ['RF-REST-1'], earlierSessionId: '003' } },
     reinforcementRefs: ['RF-PULSE-1', 'RF-REST-1'], pedagogicalReview: ['Quarter-rest engraving, silent-beat pacing, and release guidance require qualified piano-teacher review.']
   },
@@ -1313,11 +1324,11 @@ const sliceDSessions = () => [
 const sliceCSessions = () => [
   {
     id: '011', title: 'Meet the Left Hand', summary: 'Find the lower C and establish a comfortable left-hand five-note position.', type: 'Learn', chapter: 1,
-    objective: 'Find C3, understand left-hand finger numbers, and play K002 without forced stretching.', prerequisites: ['001'], duration: { min: 10, max: 15 }, steps: session011Steps,
-    musicRefs: ['K002'], assetRefs: ['keyboard-c3-c5', 'left-hand-fingers'], outcome: 'Finds C3, names left-hand fingers, and plays K002 with a comfortable, mobile wrist.',
+    objective: 'Find C3, understand left-hand finger numbers, and play the left-hand walk without forced stretching.', prerequisites: ['001'], duration: { min: 10, max: 15 }, steps: session011Steps,
+    musicRefs: ['K002'], assetRefs: ['keyboard-c3-c5', 'left-hand-fingers'], outcome: 'Finds C3, names left-hand fingers, and plays the left-hand walk with a comfortable, mobile wrist.',
     reflection: { understanding: 'I know why the left little finger is 5.', playing: 'I can place and move the left hand without pain or held tension.' },
-    keepPlaying: ['Play K002 softly and listen for an even, unforced tone.'],
-    readiness: { ready: { label: 'Ready', guidance: 'Continue when you choose, or enjoy one soft K002 repeat.' }, practicing: { label: 'Practicing', guidance: 'Play only C3–D3–E3 and back with fingers 5–4–3.', reinforcementRefs: ['RF-LH-1'] }, stuck: { label: 'Stuck', guidance: 'Locate C3 and play it four relaxed times with finger 5.', reinforcementRefs: ['RF-LH-1'], earlierSessionId: '001' } },
+    keepPlaying: ['Play the left-hand walk softly and listen for an even, unforced tone.'],
+    readiness: { ready: { label: 'Ready', guidance: 'Continue when you choose, or enjoy one soft repeat of the left-hand walk.' }, practicing: { label: 'Practicing', guidance: 'Play only C3–D3–E3 and back with fingers 5–4–3.', reinforcementRefs: ['RF-LH-1'] }, stuck: { label: 'Stuck', guidance: 'Locate C3 and play it four relaxed times with finger 5.', reinforcementRefs: ['RF-LH-1'], earlierSessionId: '001' } },
     reinforcementRefs: ['RF-LH-1'], pedagogicalReview: ['Session 011 left-hand placement, wrist guidance, and fingering require qualified piano-teacher review.']
   },
   {

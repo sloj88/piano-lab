@@ -281,7 +281,8 @@ test('Session 019 provides local dynamic audio and a safe reduced-motion-aware m
   assert.match(html, /d001-soft-strong\.wav/);
   assert.match(html, />p<\/strong><span>soft/);
   assert.match(html, />f<\/strong><span>strong, never forced/);
-  assert.match(html, /Easy, free descent/);
+  assert.match(html, /Easy press and release/);
+  assert.match(html, /Press:.*Release:.*key rises/);
   assert.match(html, /Stop for pain, numbness, or persistent tension/);
 });
 

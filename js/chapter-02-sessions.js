@@ -5,10 +5,14 @@ const demonstrate = (...paragraphs) => ({ type: 'text', phase: 'demonstrate', pa
 const score = (musicRefs, options = {}) => ({
   type: 'notation', musicRefs, options: { measureNumbers: true, enlarge: true, ...options }
 });
+const pieceScore = (musicRefs, options = {}) => score(musicRefs, {
+  readingChallenge: true, shortRows: true, ...options
+});
 const reading = (musicRefs) => score(musicRefs, { readingChallenge: true, reveal: true });
 const firstBar = (musicRef, sectionTitle, options = {}) => score([musicRef], {
   measureIndexes: [0], sectionTitle, ...options
 });
+const fixedVolumeOption = 'If your keys always sound at one volume, keep a steady pulse. Listen to a reference when you want to hear the contrast, then name the sound you intend.';
 const tryIt = (instruction, hint) => ({ type: 'practice', phase: 'try', instruction, hint });
 const model = (id, counts, transcript, bpm = 56) => ({
   type: 'audio-reference', title: `Hear the example at ${bpm} bpm`,
@@ -134,7 +138,7 @@ export const chapterTwoSessions = [
       firstBar('C02-030', 'One bar in 2/4', { showBeatGrid: true }),
       tryIt('Point to the top 2. Say an even “1, 2” to get ready. Then tap your leg once for each of the two notes, saying “1, 2” again.', 'The two boxes below the staff show the two beats before the barline.')],
     demonstration: [score(['C02-030'], { showBeatGrid: true }), demonstrate('Say “1, 2” for one whole bar before you play. On the score, say “1, 2” again for every bar. One half note fills both counts with one press.')],
-    practice: [score(['C02-030'], { showBeatGrid: true }), tryIt('Speak the counts, tap the attacks, then play at a comfortable pulse. Hold the half notes through beat 2. Listen to the model and retry with the same two-beat count-in.', 'Practice the first two bars alone. Tap twice in bar 1, then tap once and keep the count going in bar 2.'),
+    practice: [score(['C02-030'], { showBeatGrid: true }), tryIt('Speak the counts, tap the attacks, then play at a comfortable pulse. In bar 2 hold E through beat 2. Lift and press E again as the next 1 arrives. In the last bar hold C through 2 and lift as another 1 would arrive. Listen to the model and retry with the same two-beat count-in.', 'Practice the first two bars alone. Tap twice in bar 1, then tap once and keep the count going in bar 2.'),
       model('c02-030-model', 'two', 'Spoken “1, 2,” then C4 and D4 as quarters, E4 held for two beats, E4 and D4 as quarters, and C4 held for two beats.')],
     outcome: 'Did every bar take two beats, including each half-note bar?',
     understanding: 'I can tell from 2/4 how many beats to count before entering.',
@@ -145,12 +149,12 @@ export const chapterTwoSessions = [
     id: '031', title: 'Two Beats in the Left Hand', type: 'Practice',
     objective: 'Keep counting in bass-clef 2/4 through a quarter rest.',
     prerequisites: ['005', '017', '030'], musicRefs: ['C02-031'], card: 'RF02-TWO', revisit: '030',
-    preview: [explain('A quarter rest takes one silent beat. In 2/4, keep counting to two even when a beat is silent.'),
+    preview: [explain('In 2/4 a quarter note takes one beat. A quarter rest takes one silent beat. Keep counting to two even when a beat is silent.'),
       firstBar('C02-031', 'One sounding beat and one silent beat', { showBeatGrid: true }),
       tryIt('Point to the quarter rest in the score. Say “1, 2,” tapping your leg only on 1. Say 2 at the same pace even though your hand stays quiet.', 'Find the rest immediately to the right of the first note. The beat guide marks it as silent.')],
     demonstration: [score(['C02-031'], { showBeatGrid: true, reveal: true, readingChallenge: true }),
       demonstrate('Trace bars 1 and 3. Point to the note on 1 and the rest on 2. The next bar begins on the next 1 without an extra wait.')],
-    practice: [score(['C02-031'], { showBeatGrid: true, reveal: true, readingChallenge: true }), tryIt('Find the first bass note and give a two-count. Speak and tap only the attacks while saying beat 2 through each rest. Then play the line with LH, releasing before the silent beats.', 'Try bars 1–2 at a slower pulse. After playing on 1, lift off for 2 while you keep counting.')],
+    practice: [score(['C02-031'], { showBeatGrid: true, reveal: true, readingChallenge: true }), tryIt('Find the first bass note and give a two-count. Speak and tap only the attacks while saying beat 2 through each rest. Then play with your left hand. In bars 1 and 3, lift as beat 2 begins and play the next note on the next 1.', 'Try bars 1–2 at a slower pulse. After playing on 1, lift off for 2 while you keep counting.')],
     outcome: 'Did the note after each silent beat arrive on time?',
     understanding: 'I can point to a quarter rest and identify which count stays silent.',
     playing: 'I can release on time and enter on the next downbeat with my left hand.',
@@ -160,11 +164,11 @@ export const chapterTwoSessions = [
     id: '032', title: 'Three Beats to a Bar', type: 'Learn',
     objective: 'Count in and read 3/4, holding a half note through beats 1 and 2 before playing beat 3.',
     prerequisites: ['005', '030', '031'], musicRefs: ['C02-032', 'C02-030'], assetRefs: ['c02-032-model'], card: 'RF02-THREE', revisit: '030',
-    preview: [explain('The quarter note lasts one beat in 2/4, 3/4, and 4/4. The top number tells you how many beats fit before the next barline. Compare the two bars below.'),
+    preview: [explain('The bottom 4 in 2/4, 3/4, and 4/4 means a quarter note takes one beat. The top number tells you how many beats fit before the next barline. Compare the two bars below.'),
       firstBar('C02-030', 'Two beats before the barline', { showBeatGrid: true }),
       firstBar('C02-032', 'Three beats before the barline', { showBeatGrid: true }),
       tryIt('Point to each top number. Say “1, 2” for the first score and “1, 2, 3” for the second, keeping the same pace. Say the three-count once more as if you were about to start playing.', 'In the 3/4 guide, the first note fills beats 1 and 2. The next note begins on 3.')],
-    demonstration: [score(['C02-032'], { showBeatGrid: true }), demonstrate('Follow bar 1: press on 1, keep holding through 2, then play the next note on 3. In bar 2 there is a new sound on every beat.'),
+    demonstration: [score(['C02-032'], { showBeatGrid: true }), demonstrate('Follow bar 1: press on 1, keep C down through 2, then lift C as you play D on 3. In bar 2 there is a new sound on every beat.'),
       model('c02-032-model', 'three', 'Spoken “1, 2, 3,” then C4 held across beats 1 and 2, D4 on beat 3, and E4, D4, C4 as quarters in bar 2.')],
     practice: [score(['C02-032'], { showBeatGrid: true }), tryIt('Speak the three counts, tap the attacks, then play both bars. Give a fresh three-count and replay from bar 2.', 'If beat 3 rushes, speak three evenly spaced numbers and play only the first bar once.')],
     outcome: 'Could you keep three evenly spaced beats in both bars?',
@@ -178,9 +182,9 @@ export const chapterTwoSessions = [
     prerequisites: ['016', '026', '032'], musicRefs: ['C02-033', 'C02-025'], assetRefs: ['c02-033-model'],
     card: 'RF02-WHOLE', revisit: '005',
     preview: [
-      explain('A whole note is an open oval without a stem. In 4/4 it fills one bar with one sound, even if the sound fades while you hold the key.'),
+      explain('A whole note is an open oval without a stem. In 4/4 the quarter note is one beat and the whole note fills all four beats with one press, even if the sound fades.'),
       firstBar('C02-033', 'One press across four counts', { showBeatGrid: true }),
-      tryIt('Find lower C. Point to the oval, press once with your left little finger, and say “1, 2, 3, 4” before releasing.', 'Keep your hand easy as the sound fades.')
+      tryIt('Find lower C. Point to the oval, press once with your left little finger, and say “1, 2, 3, 4.” Keep the key down for all of beat 4. Lift as the next 1 would arrive.', 'Keep your hand easy as the sound fades.')
     ],
     demonstration: [
       demonstrate('Compare the whole note with the stemmed half note in bar 2. The rectangle in the paired score is a whole-measure rest. Point to a note that sounds and to the sign that tells the other hand to wait.'),
@@ -190,7 +194,7 @@ export const chapterTwoSessions = [
     ],
     practice: [
       score(['C02-033']),
-      tryIt('Give a four-count, then play all three bars with your left hand. Aim for a comfortable 52–60 bpm. Count aloud during both whole notes and release after each fourth beat.', 'Rehearse bars 1 and 2 together. Bar 2 begins on a fresh 1.')
+      tryIt('Give a four-count, then play all three bars with your left hand. Aim for a comfortable 52–60 bpm. In bar 1 keep C down through 4, then lift C as you play D on the next 1. At the end of bar 3 lift C as another 1 would arrive.', 'Rehearse bars 1 and 2 together. Bar 2 begins on a fresh 1.')
     ],
     outcome: 'Did one press last through all four counts in each whole-note bar?',
     understanding: 'I can tell a whole note, a half note, and a waiting sign apart.',
@@ -251,21 +255,21 @@ export const chapterTwoSessions = [
   session({
     id: '036', title: 'Two Beats of Quiet', type: 'Learn',
     objective: 'Read a half rest and keep counting through two silent beats.',
-    prerequisites: ['017', '033', '035'], musicRefs: ['C02-036'], assetRefs: ['c02-036-model'],
+    prerequisites: ['017', '033', '035'], musicRefs: ['C02-036-DEMO', 'C02-036'], assetRefs: ['c02-036-model'],
     card: 'RF02-REST', revisit: '017',
     preview: [
-      explain('A half rest is a small rectangle that sits on the middle line. It uses two beats of silence. A half note uses the same two beats with the key held down.'),
-      firstBar('C02-036', 'Keep counting through silence', { showBeatGrid: true }),
-      tryIt('Point to the rectangle, then say “1, 2, 3, 4.” Tap on 1 and 4 only. Keep saying 2 and 3 evenly.', 'Look at the two silent beat cells.')
+      explain('A half rest is a small rectangle that sits on the middle line. In this 4/4 bar it covers beats 3 and 4. Keep counting while the key is up.'),
+      score(['C02-036-DEMO'], { showBeatGrid: true }),
+      tryIt('Point to the rectangle. Count “1, 2, 3, 4” and tap on 1 and 2 only. Keep saying 3 and 4 evenly.', 'Look at the two silent beat cells. On the piano, release D as beat 3 arrives and stay silent through 4.')
     ],
     demonstration: [
-      demonstrate('Find the half rest in bar 1 and the half note in bar 2. Listen while pointing to the counts and notice when the key is released.'),
+      demonstrate('In the recording’s first bar, two quarter rests show silence on beats 2 and 3 separately. Two signs keep the middle of the bar clear. In bar 2, keep E down through beat 2 and lift it as you play D on beat 3.'),
       score(['C02-036'], { showBeatGrid: true }),
       model('c02-036-model', 'four', 'Four spoken counts, then lower C on 1, silence on 2 and 3, and D on 4. Bar 2 holds E through 2, then plays D and C.')
     ],
     practice: [
-      score(['C02-036']),
-      tryIt('Speak the counts, tap 1 and 4 in bar 1, then play both bars with your left hand around 52–60 bpm. Release the key when the rest starts.', 'Replay the first bar more slowly and let your hand stay easy during the silence.')
+      score(['C02-036-DEMO', 'C02-036']),
+      tryIt('Count and play the half-rest card first. Then tap 1 and 4 in the two-bar score’s first bar and play that score. Release C as beat 2 arrives and play D on 4.', 'Replay the first bar more slowly and let your hand stay easy during the silence.')
     ],
     outcome: 'Did you leave two complete silent beats and resume on 4?',
     understanding: 'I can explain how a half rest differs from a half note.',
@@ -280,7 +284,7 @@ export const chapterTwoSessions = [
     preview: [
       explain('Both scores use the same key and contain two silent beats. The rest placement changes when you hear the second attack.'),
       score(['C02-037-A', 'C02-037-B'], { readingChallenge: true }),
-      tryIt('Point to the half rest in each card. Count four evenly and tap each card’s two attacks.', 'Look for the rectangle sitting on the middle line.')
+      tryIt('Point to the rests in both cards. Count four evenly and tap only where each score shows a note.', 'A pair of quarter rests and one half rest can each show two silent beats. Look at where the silence falls.')
     ],
     demonstration: [
       demonstrate('Listen after the four spoken counts. Point to the matching card and say which beats were silent before opening the answer.'),
@@ -288,7 +292,7 @@ export const chapterTwoSessions = [
       { type: 'audio-reference', title: 'Which card matches?', tracks: [{ assetRef: 'c02-037-b', label: 'Play the mystery rhythm' }], transcript: 'Four spoken beats introduce a one-bar rhythm. The answer describes its attacks and silent beats after your choice.' },
       { type: 'audio-reference', title: 'Compare both cards at 56 bpm', collapsed: true, summary: 'Reveal the answer after choosing',
         tracks: [{ assetRef: 'c02-037-a', label: 'Play Card A' }, { assetRef: 'c02-037-b', label: 'Play Card B' }],
-        transcript: 'The mystery recording is Card B. It sounds on 1 and 2 and is silent on 3 and 4. Card A sounds on 1 and 4 and is silent on 2 and 3.' }
+        transcript: 'The mystery recording is Card B. It sounds on 1 and 2 and is silent on 3 and 4. Card A sounds on 1 and 4 and shows a separate quarter rest on each of beats 2 and 3. Card B shows one half rest on beats 3 and 4.' }
     ],
     practice: [
       score(['C02-037-A', 'C02-037-B'], { readingChallenge: true }),
@@ -416,7 +420,7 @@ export const chapterTwoSessions = [
     ],
     practice: [
       score(['C02-042-A', 'C02-042-B']),
-      tryIt('Count through both versions and play them separately. In the tied score, hold C through bar 2 beat 1 and play D on beat 2.', 'Trace both C noteheads before you play. Think “press, hold” on 2 and the next 1.')
+      tryIt('Count through both versions and play them separately. In the tied score, hold C through bar 2 beat 1. Lift it as you play D on beat 2. In the untied score, lift and press C again as the new 1 arrives.', 'Trace both C noteheads before you play. Think “press, hold” on 2 and the next 1.')
     ],
     outcome: 'Did you hear one C attack in the tied version and two in the repeat?',
     understanding: 'I can explain why the tie has two noteheads and one attack.',
@@ -434,7 +438,7 @@ export const chapterTwoSessions = [
       tryIt('Point to the tie on beat 3 and follow it to the next 1. Say “3, 1, 2” and tap only 3 and 2.', 'Keep your tapping finger down across the middle count.')
     ],
     demonstration: [
-      demonstrate('Follow both count guides. The tied C3 continues as the second bar begins. The next attack is D3 on beat 2.'),
+      demonstrate('Follow both count guides. The tied C3 continues as the second bar begins. Lift C3 as you press D3 on beat 2. Hold D3 through beat 3 and lift as another 1 would arrive.'),
       score(['C02-043'], { showBeatGrid: true })
     ],
     practice: [
@@ -488,12 +492,12 @@ export const chapterTwoSessions = [
       tryIt('Point to 3/4 and p. Find E4 with right-hand finger 3 and tap a three-count before sounding the first bar gently.', 'E4 is on the bottom line of the treble staff.')
     ],
     demonstration: [
-      score(['C02-P01'], { measureIndexes: [0, 1, 2, 3], sectionTitle: 'Window Lights · bars 1–4', readingChallenge: true }),
-      demonstrate('Tap the first four bars and notice which notes last two beats. Then count in and read those four bars by themselves.')
+      pieceScore(['C02-P01'], { measureIndexes: [0, 1, 2, 3], sectionTitle: 'Window Lights · bars 1–4' }),
+      demonstrate('Tap one bar and notice which notes last two beats. Then count in and try bars 1–4. Pause at the section end.')
     ],
     practice: [
-      score(['C02-P01'], { measureIndexes: [4, 5, 6, 7], sectionTitle: 'Window Lights · bars 5–8', readingChallenge: true }),
-      tryIt('Find the start of bar 5. Give a new three-count and read bars 5–8. Practice both sections separately around 52–56 bpm before joining them. Repair the join or the last rest.', 'For bar 5, start on middle C with right-hand finger 1. Count the last silent beat before ending.')
+      pieceScore(['C02-P01'], { measureIndexes: [4, 5, 6, 7], sectionTitle: 'Window Lights · bars 5–8' }),
+      tryIt('Find the start of bar 5. Give a new three-count and read bars 5–8. Practice a section at a pace you can keep. If the last rest or the join needs work, choose just one before trying to connect the sections.', 'For bar 5, start on middle C with right-hand finger 1. Count the last silent beat before ending.')
     ],
     outcome: 'Can you start both sections from the score and finish each with a steady pulse?',
     understanding: 'I can find the section starts and anticipate the longer notes.',
@@ -505,19 +509,19 @@ export const chapterTwoSessions = [
     objective: 'Play all eight bars with a steady three-beat pulse and a gentle ending.',
     prerequisites: ['045'], musicRefs: ['C02-P01'], assetRefs: ['c02-p01-reference'], card: 'RF02-PIECE-T', revisit: '045',
     preview: [
-      explain('Use the complete score to plan your start and finish. A double barline separates the two sections.'),
-      score(['C02-P01'], { readingChallenge: true }),
-      tryIt('Find the first note, point to the start of bar 5, and scroll to the last rest. Say the three-count and decide how softly you want to begin.', 'Follow the measure numbers to bar 8. The rest lasts through the final beat.')
+      explain('Use the complete score to plan your start and finish. A double barline separates the two sections.', fixedVolumeOption),
+      pieceScore(['C02-P01']),
+      tryIt('Find the first note, point to the start of bar 5, and find the last rest. Use the score in short rows if the full line is awkward to view. Say the three-count and decide how softly you want to begin.', 'Follow the measure numbers to bar 8. The rest lasts through the final beat.')
     ],
     demonstration: [
-      score(['C02-P01'], { readingChallenge: true }),
-      demonstrate('Preview your starting position and the last bar. Count three, then give the whole score a first trial without stopping for small slips.'),
+      pieceScore(['C02-P01']),
+      demonstrate('Preview your starting position and the last bar. Count three, then try the whole score once. If that feels too long, choose one four-bar section. Keep going through small slips when comfortable.'),
       { ...model('c02-p01-reference', 'three', 'A spoken three-count precedes eight soft bars. The final C holds for two beats, followed by one silent beat.', 60),
         collapsed: true, summary: 'Hear the reference after previewing the score or trying it' }
     ],
     practice: [
-      score(['C02-P01'], { readingChallenge: true }),
-      tryIt('Play all eight bars at a comfortable pace. Pick one bar or join to repair slowly. Play again from the beginning and keep counting through the last silent beat.', 'For the ending, practice bar 8 alone and breathe out as the final beat passes.')
+      pieceScore(['C02-P01']),
+      tryIt('Pick one bar or join from your attempt and repair it slowly. Replay from the previous bar if helpful. Count the last silent beat whenever you play to the end.', 'For the ending, practice bar 8 alone and breathe out as the final beat passes.')
     ],
     outcome: 'Where did your repair help, and did the ending stay gentle?',
     understanding: 'I can name one useful repair and the sound I wanted at the end.',
@@ -534,12 +538,12 @@ export const chapterTwoSessions = [
       tryIt('Point to 2/4, f, and the beam on beat 2. Find lower C with finger 5 and tap “1, 2-and, 1” without speeding up.', 'Keep the two numbered beats evenly spaced.')
     ],
     demonstration: [
-      score(['C02-P02'], { measureIndexes: [0, 1, 2, 3], sectionTitle: 'Footpath · bars 1–4', readingChallenge: true }),
-      demonstrate('Tap from the pair in bar 1 into the first beat of bar 2. Then count the silence in bar 3 and read the whole section after a two-count.')
+      pieceScore(['C02-P02'], { measureIndexes: [0, 1, 2, 3], sectionTitle: 'Footpath · bars 1–4' }),
+      demonstrate('Tap from the pair in bar 1 into the first beat of bar 2. Then give a two-count and read the first section. If you need a smaller attempt, play just bars 1–2 and return to the silence in bar 3 later.')
     ],
     practice: [
-      score(['C02-P02'], { measureIndexes: [4, 5, 6, 7], sectionTitle: 'Footpath · bars 5–8', readingChallenge: true }),
-      tryIt('Give a fresh two-count and read bars 5–8 at 48–54 bpm. Loop the pair in bar 5 into the next bar, then try joining the two sections after each feels comfortable.', 'For bar 5, start on F3 with left-hand finger 2. Let the fingers stay close to the keys.')
+      pieceScore(['C02-P02'], { measureIndexes: [4, 5, 6, 7], sectionTitle: 'Footpath · bars 5–8' }),
+      tryIt('Give a fresh two-count and read bars 5–8 at 48–54 bpm. If needed, try just bars 5–6 first. Add a join between the sections only once you can read each section comfortably.', 'For bar 5, start on F3 with left-hand finger 2. Let the fingers stay close to the keys.')
     ],
     outcome: 'Could you land the next 1 after each pair and keep the rest silent?',
     understanding: 'I can find the two pairs and the rest before playing.',
@@ -551,19 +555,19 @@ export const chapterTwoSessions = [
     objective: 'Play all eight bars with a steady walking pulse and a comfortable strong sound.',
     prerequisites: ['047'], musicRefs: ['C02-P02'], assetRefs: ['c02-p02-reference'], card: 'RF02-PIECE-B', revisit: '047',
     preview: [
-      explain('Use the complete score to plan the two places where a pair leads into a new bar. Keep the strong sound comfortable and the pulse even.'),
-      score(['C02-P02'], { readingChallenge: true }),
+      explain('Use the complete score to plan the two places where a pair leads into a new bar. Keep the strong sound comfortable and the pulse even.', fixedVolumeOption),
+      pieceScore(['C02-P02']),
       tryIt('Find the pairs in bars 1 and 5 and the rest in bar 3. Tap each pair into the following downbeat before you play.', 'Slow your count until the next 1 arrives without a rush.')
     ],
     demonstration: [
-      score(['C02-P02'], { readingChallenge: true }),
-      demonstrate('Give a two-count and make a first trial from start to finish. Notice one place that needs a steadier pulse.'),
+      pieceScore(['C02-P02']),
+      demonstrate('Give a two-count and try the piece once, or choose one four-bar section. Notice one place where the pulse changed.'),
       { ...model('c02-p02-reference', 'two', 'A spoken two-count precedes eight bars with a full sound. Pairs divide beat 2 in bars 1 and 5. Bar 3 ends with one silent beat.', 56),
         collapsed: true, summary: 'Hear the reference after previewing the score or trying it' }
     ],
     practice: [
-      score(['C02-P02'], { readingChallenge: true }),
-      tryIt('Choose one pair, rest, or join to repair. Say the count and play just that spot slowly, then give a fresh two-count and replay the complete piece.', 'Use a tempo where your left hand stays relaxed. Count through the rest even when there is no sound.')
+      pieceScore(['C02-P02']),
+      tryIt('Choose one pair, rest, or join to repair. Say the count and play just that spot slowly, then give a fresh two-count and replay from the preceding bar if helpful.', 'Use a tempo where your left hand stays relaxed. Count through the rest even when there is no sound.')
     ],
     outcome: 'Did your repair help you finish with a steady pulse and easy left hand?',
     understanding: 'I can name the repair that kept the pulse moving.',
@@ -602,8 +606,8 @@ export const chapterTwoSessions = [
     repeat: 'For Window Lights, count three and reconnect one join softly. For Footpath, tap one pair into the next 1, then play the join with an easy left hand.',
     stuckChoices: pieceRecoveryChoices,
     preview: [
-      explain('The two pieces have different characters. Recall the gentle p and comfortable f from Session 019.'),
-      score(['C02-P01', 'C02-P02'], { readingChallenge: true }),
+      explain('The two pieces have different characters. Recall the gentle p and comfortable f from Session 019.', fixedVolumeOption),
+      pieceScore(['C02-P01', 'C02-P02']),
       tryIt('Point to the clef, meter, and dynamic in each score. Say which piece you want to play first and tap its count-in.', 'Window Lights has a right-hand three-count and a gentle p. Footpath has a left-hand two-count and a comfortable f.')
     ],
     demonstration: [
@@ -612,8 +616,8 @@ export const chapterTwoSessions = [
       firstBar('C02-P02', 'Footpath · opening bar', { readingChallenge: true })
     ],
     practice: [
-      tryIt('Play both pieces from their scores in your chosen order. Between pieces, release your hand, pause, prepare the other hand, and give a new count-in. Name one change in sound or pulse you want to make, then replay just that section.', 'For Window Lights, try a gentler finish while counting the last rest. For Footpath, check that the pair and the next downbeat keep the walking pulse.'),
-      score(['C02-P01', 'C02-P02'], { readingChallenge: true }),
+      tryIt('Try both pieces from their scores in your chosen order. One four-bar section of each is enough if the full pieces need more time. Between pieces, release your hand, pause, prepare the other hand, and give a new count-in. Name one change in sound or pulse and replay just that section if useful.', 'For Window Lights, try a gentler finish while counting the last rest. For Footpath, check that the pair and the next downbeat keep the walking pulse.'),
+      pieceScore(['C02-P01', 'C02-P02']),
       { type: 'audio-reference', title: 'Compare the two performances', collapsed: true,
         summary: 'Hear the references after playing both pieces',
         tracks: [{ assetRef: 'c02-p01-reference', label: 'Hear Window Lights' }, { assetRef: 'c02-p02-reference', label: 'Hear Footpath' }],
@@ -662,23 +666,23 @@ export const chapterTwoSessions = [
       ...pieceRecoveryChoices
     ],
     preview: [
-      explain('Use the reading routine you have built through the chapter. Give yourself one comfortable attempt at each task and choose one thing to revisit afterward.'),
+      explain('Use the reading routine you have built through the chapter. Plan one attempt at the rhythm, one new reading line and one attempt at each familiar piece. After any task, you can pause or move on and reflect on what you tried.'),
       firstBar('C02-026', 'Warm-up · a familiar bar', { readingChallenge: true }),
       tryIt('Using this familiar bar, say your preview steps from memory. Point to the first note, prepare its key silently, then look back at the page and count in without playing.', 'Recall the clef, meter, first note, and one change. Give yourself a moment to place your hand comfortably.')
     ],
     demonstration: [
-      demonstrate('Read the new rhythm silently. Find its meter and choose a pulse you can keep. Give a two-beat count-in, then clap the three bars from the page. A clap marks an attack. Keep counting through held and silent beats. After your attempt, you can listen once and follow the score.'),
+      demonstrate('Read the new rhythm silently. Find its meter and choose a pulse you can keep. Give a two-beat count-in, then clap the three bars from the page once. A clap marks an attack. Keep counting through held and silent beats. After your attempt, you can listen once and follow the score.'),
       score(['C02-052-R'], { readingChallenge: true }),
       { ...model('c02-052-rhythm', 'two', 'After “1, 2,” bar 1 sounds on beat 1 and rests on 2. Bar 2 splits beat 1 into two attacks and sounds again on 2. One sound holds through both beats of bar 3.', 52),
         collapsed: true, summary: 'Hear the rhythm reference after clapping' }
     ],
     practice: [
-      tryIt('Choose one new line, treble or bass. Preview it silently, find your first key, and give its count-in. Play the four bars once at a comfortable pulse. If you lose your place, release and find a barline before starting again.', 'Scan the clef and meter, find a landmark, and trace to the start. Keep your hand easy and use brief glances as needed.'),
+      tryIt('Choose one new line, treble or bass. For either choice, find the first key from a staff landmark, give a three-beat count-in and read once at a pace you can keep. Try four bars, or stop after one bar and reflect if you need more time. If you lose your place, release and find a barline before starting again.', 'Scan the clef and meter, find a landmark, and trace to the start. Keep your hand easy and use brief glances as needed.'),
       score(['C02-052-T', 'C02-052-B'], { readingChallenge: true }),
-      tryIt('After the new line, perform Window Lights and Footpath from their scores. Reset your hands and pulse between pieces. Settle into a gentle three-beat pulse for Window Lights and a comfortably strong two-beat walk for Footpath. Count through the rests.', 'Point to the meter and dynamic before each piece. Pause if your hand tightens, and stop if you feel pain, numbness, or persistent tension.'),
-      score(['C02-P01', 'C02-P02'], { readingChallenge: true })
+      tryIt('After the new line, try Window Lights and Footpath from their familiar scores. If needed, perform one four-bar section of each instead of trying both whole pieces. Reset your hands and pulse between pieces. Settle into a gentle three-beat pulse for Window Lights and a comfortably strong two-beat walk for Footpath. Count through the rests.', `${fixedVolumeOption} Pause if your hand tightens, and stop if you feel pain, numbness, or persistent tension.`),
+      pieceScore(['C02-P01', 'C02-P02'])
     ],
-    outcome: 'What did you understand from the score? What could you play at a comfortable pulse? Which one skill or session would you revisit?',
+    outcome: 'What did you understand from the score? What could you play at a comfortable pulse? Which one skill or session would you revisit? Pick one even if you did only part of the milestone.',
     understanding: 'I can explain what I read in the score and how I prepared to start.',
     playing: 'I can keep a comfortable pulse through the rhythm, a new line, and both pieces.',
     extension: 'Try the other sight-reading line from the piano step on another pass, or keep playing Window Lights and Footpath from their scores.'

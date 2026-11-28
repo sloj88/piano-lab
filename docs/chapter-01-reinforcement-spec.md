@@ -72,7 +72,7 @@ Completing a reinforcement card may be recorded as a helpful event, but it must 
 ### RF-RHY-1 — One- and two-beat durations
 
 - **Relevant sessions:** Seed 005; return 006, 009–010, 014, 018, 021–024.
-- **Short repeat:** On C4, play `quarter, quarter, half` while counting 1–4. Press once for the half note and release after its second count. Repeat `half, half`.
+- **Short repeat:** On C4, play `quarter, quarter, half` while counting 1–4. Press once for the half note and release as the next count would arrive.
 - **Simpler prerequisite:** Use four beat boxes. Tap once in each box; then join boxes 1–2 and hold one tap gesture across them before joining 3–4.
 - **Readiness indicator:** Performs at least two R001 patterns with one press per written note and the correct four-beat total.
 - **Later review:** R002 in 006, P01 in 010, mixed R004 in 018, and P03 in 021–024.
@@ -185,7 +185,7 @@ Completing a reinforcement card may be recorded as a helpful event, but it must 
 
 - **Relevant sessions:** Seed 019; apply 020–024.
 - **Short repeat:** Listen to D001, play four comfortable soft C4 notes, fully reset, then four comfortably stronger notes. Stop after one contrast to avoid forceful repetition.
-- **Simpler prerequisite:** Listening only: identify the soft and strong recording. On a non-touch-sensitive keyboard, imitate free motion without demanding a volume change.
+- **Simpler prerequisite:** Listening only: identify the soft and strong recording. If the keys give only one volume, name the soft and strong sounds from the model and practice a comfortable press and release at that usual volume.
 - **Readiness indicator:** Produces or identifies two clear levels while shoulder, jaw, fingers, and wrist remain comfortable; stronger playing is not harsh or painful.
 - **Later review:** M001 shaping 020, P03 dynamics 021–022, and performance in 024.
 
