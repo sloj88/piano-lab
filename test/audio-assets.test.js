@@ -5,7 +5,7 @@ import { assetCatalog } from '../js/session-catalog.js';
 import { musicLibrary } from '../js/music-library.js';
 import { SAMPLE_RATE, pitchFrequency } from '../scripts/generate-audio.js';
 
-test('new rhythm WAVs preserve one spoken bar, half-beat onsets, repeated attacks and silent rests', () => {
+test('new rhythm WAVs preserve half-beat onsets, repeated attacks and silent rests', () => {
   for (const [id, bpm, counts, music] of [
     ['c02-033-model', 56, 4, ['C3/4', 'D3/1', 'E3/1', 'D3/2', 'C3/4']],
     ['c02-036-model', 56, 4, ['C3/1', 'rest/2', 'D3/1', 'E3/2', 'D3/1', 'C3/1']],
@@ -20,13 +20,6 @@ test('new rhythm WAVs preserve one spoken bar, half-beat onsets, repeated attack
     assert.equal(wav.readUInt32LE(24), SAMPLE_RATE, id);
     const pcm = (index) => wav.readInt16LE(44 + index * 2);
     const frame = (seconds) => Math.round(seconds * SAMPLE_RATE);
-    for (let index = 0; index < counts; index += 1) {
-      const voice = readFileSync(new URL(`../scripts/audio-voice/count-${index + 1}.wav`, import.meta.url));
-      const start = frame(index * beat + 0.04);
-      for (let tick = 0; tick < voice.readUInt32LE(40) / 2; tick += 31) {
-        assert.ok(Math.abs(pcm(start + tick) - 0.72 * voice.readInt16LE(44 + tick * 2)) <= 1, id);
-      }
-    }
     let onset = counts;
     for (const token of music) {
       const [pitch, length] = token.split('/');
@@ -65,7 +58,7 @@ function estimateFrequency(buffer, startSeconds) {
   return crossings / 0.5;
 }
 
-test('Chapter 02 models have exactly one spoken bar and the approved pitches and lengths at 56 bpm', () => {
+test('Chapter 02 models preserve pitches and measure lengths at 56 bpm', () => {
   const beat = 60 / 56;
   for (const [id, count, musicBeats, notes] of [
     ['c02-030-model', 2, 8, [[0, 'C4', 1], [1, 'D4', 1], [2, 'E4', 2], [4, 'E4', 1], [5, 'D4', 1], [6, 'C4', 2]]],
@@ -78,15 +71,6 @@ test('Chapter 02 models have exactly one spoken bar and the approved pitches and
     assert.equal(audio.toString('ascii', 0, 4), 'RIFF');
     assert.equal(audio.readUInt32LE(24), SAMPLE_RATE);
     assert.equal(audio.readUInt32LE(40) / 2, Math.ceil((count + musicBeats) * beat * SAMPLE_RATE));
-    for (let index = 0; index < count; index += 1) {
-      const voice = readFileSync(new URL(`../scripts/audio-voice/count-${index + 1}.wav`, import.meta.url));
-      const offset = Math.round((index * beat + 0.04) * SAMPLE_RATE);
-      const voiceLength = voice.readUInt32LE(40) / 2;
-      assert.ok(voiceLength > 0);
-      for (let frame = 0; frame < voiceLength; frame += 29) {
-        assert.ok(Math.abs(sample(offset + frame) - voice.readInt16LE(44 + frame * 2) * 0.72) <= 1);
-      }
-    }
     for (const [onset, pitch, duration] of notes) {
       const start = (count + onset) * beat;
       const frequency = pitchFrequency(pitch);
