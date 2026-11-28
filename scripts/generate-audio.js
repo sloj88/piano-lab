@@ -31,11 +31,47 @@ function addTone(samples, startSeconds, pitch, toneSeconds = TONE_SECONDS, gain 
   }
 }
 
-function wavSamples(path) {
-  const wav = readFileSync(path);
-  if (wav.toString('ascii', 0, 4) !== 'RIFF' || wav.readUInt32LE(24) !== SAMPLE_RATE || wav.readUInt16LE(22) !== 1 || wav.readUInt16LE(34) !== 16) throw new Error(`Unsupported count sample: ${path}`);
-  const samples = new Float32Array(wav.readUInt32LE(40) / 2);
-  for (let index = 0; index < samples.length; index += 1) samples[index] = wav.readInt16LE(44 + index * 2) / 32768;
+export function decodeCountWav(wav, source = 'WAV buffer') {
+  const invalid = (reason) => new Error(`Invalid count sample ${source}: ${reason}`);
+  if (wav.length < 12 || wav.toString('ascii', 0, 4) !== 'RIFF' || wav.toString('ascii', 8, 12) !== 'WAVE') {
+    throw invalid('expected a RIFF/WAVE header');
+  }
+  const riffEnd = wav.readUInt32LE(4) + 8;
+  if (riffEnd !== wav.length) throw invalid('RIFF size does not match the file length');
+
+  const chunks = new Map();
+  for (let offset = 12; offset < riffEnd;) {
+    if (riffEnd - offset < 8) throw invalid('truncated chunk header');
+    const id = wav.toString('ascii', offset, offset + 4);
+    const size = wav.readUInt32LE(offset + 4);
+    const start = offset + 8;
+    const end = start + size;
+    offset = end + (size % 2);
+    if (offset > riffEnd) throw invalid(`truncated "${id}" chunk or missing padding`);
+    if (id !== 'fmt ' && id !== 'data') continue;
+    if (chunks.has(id)) throw invalid(`duplicate "${id}" chunk`);
+    chunks.set(id, wav.subarray(start, end));
+  }
+
+  const format = chunks.get('fmt ');
+  const data = chunks.get('data');
+  if (!format || !data) throw invalid('expected both "fmt " and "data" chunks');
+  if (format.length !== 16 && (format.length < 18 || format.readUInt16LE(16) + 18 !== format.length)) {
+    throw invalid('malformed PCM format chunk');
+  }
+  const bytesPerSample = 2;
+  if (format.readUInt16LE(0) !== 1 || format.readUInt16LE(2) !== 1 ||
+      format.readUInt32LE(4) !== SAMPLE_RATE || format.readUInt16LE(14) !== 16) {
+    throw invalid(`expected mono 16-bit PCM at ${SAMPLE_RATE} Hz`);
+  }
+  if (format.readUInt16LE(12) !== bytesPerSample || format.readUInt32LE(8) !== SAMPLE_RATE * bytesPerSample) {
+    throw invalid('incorrect PCM block alignment or byte rate');
+  }
+  if (data.length === 0 || data.length % bytesPerSample !== 0) throw invalid('empty or incomplete PCM data');
+  const samples = new Float32Array(data.length / bytesPerSample);
+  for (let index = 0; index < samples.length; index += 1) {
+    samples[index] = data.readInt16LE(index * bytesPerSample) / 32768;
+  }
   return samples;
 }
 
@@ -150,12 +186,15 @@ export function encodeWav(samples) {
 }
 
 export function generateListeningAudio(outputDirectory, voiceDirectory = resolve(dirname(fileURLToPath(import.meta.url)), 'audio-voice')) {
+  const counts = [1, 2, 3, 4].map((number) => {
+    const path = resolve(voiceDirectory, `count-${number}.wav`);
+    return decodeCountWav(readFileSync(path), path);
+  });
   mkdirSync(outputDirectory, { recursive: true });
   for (const pair of musicLibrary.E001.pairs) {
     const filename = `e001-pair-${pair.id.toLowerCase()}.wav`;
     writeFileSync(resolve(outputDirectory, filename), encodeWav(synthesizePair(pair)));
   }
-  const counts = [1, 2, 3, 4].map((number) => wavSamples(resolve(voiceDirectory, `count-${number}.wav`)));
   for (const suffix of ['A', 'B', 'C', 'D']) {
     const example = musicLibrary[`R002-${suffix}`];
     writeFileSync(resolve(outputDirectory, `r002-${suffix.toLowerCase()}-pattern.wav`), encodeWav(synthesizeMetered(example, 60, counts, false)));

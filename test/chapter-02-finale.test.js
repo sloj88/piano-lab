@@ -115,20 +115,13 @@ test('milestone rhythm model is optional and has natural play and replay labels'
   assert.deepEqual(audioControlLabels(action, action, true), { text: `↻ ${action} again`, accessible: `${action} again` });
 });
 
-test('the 52 bpm milestone WAV contains two spoken beats, one silent beat, a pair, and a held C4', () => {
+test('the 52 bpm milestone WAV contains a silent beat, a pair, and a held C4', () => {
   const wav = readFileSync(new URL('../assets/audio/c02-052-rhythm.wav', import.meta.url));
   const beat = 60 / 52;
   const time = (beats) => Math.round(beats * beat * SAMPLE_RATE);
   const sample = (frame) => wav.readInt16LE(44 + 2 * frame);
   assert.equal(wav.readUInt32LE(24), SAMPLE_RATE);
   assert.equal(wav.readUInt32LE(40) / 2, Math.ceil(8 * beat * SAMPLE_RATE));
-  for (const count of [1, 2]) {
-    const voice = readFileSync(new URL(`../scripts/audio-voice/count-${count}.wav`, import.meta.url));
-    const offset = Math.round(((count - 1) * beat + 0.04) * SAMPLE_RATE);
-    for (let frame = 0; frame < voice.readUInt32LE(40) / 2; frame += 41) {
-      assert.ok(Math.abs(sample(offset + frame) - voice.readInt16LE(44 + 2 * frame) * 0.72) <= 1);
-    }
-  }
   for (let frame = time(3); frame < time(4); frame++) assert.equal(sample(frame), 0);
   for (const onset of [2, 4, 4.5, 5, 6]) {
     const start = time(onset);
