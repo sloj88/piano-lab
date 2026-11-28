@@ -7,16 +7,33 @@ import { assetCatalog, sessionCatalog } from './session-catalog.js';
 import { continueTarget, createNavigation, nextSessionId, revisitSession } from './session-navigation.js';
 import { nextPulseFrame, pulseIntervalMs } from './pulse-guide.js';
 import { continueSession, finishSession } from './session-actions.js';
-import { calculateAssessmentProgress, createSessionProgressStore } from './session-progress.js';
+import { createProgressRepository, PROGRESS_DATABASE } from './progress-database.js';
+import { calculateAssessmentProgress, createSessionProgressStore, PREVIOUS_SESSION_PROGRESS_KEY } from './session-progress.js';
 import { audioControlLabels, renderReadinessGuidance, renderSessionNavigation, renderSessionStep, renderStepNavigation } from './session-renderer.js';
 
 const validation = assertValidCurriculum({ sessions: sessionCatalog, reinforcements: reinforcementCatalog, music: musicLibrary, assets: assetCatalog });
 for (const warning of validation.warnings) console.warn(`[${warning.category}] ${warning.message}`);
 
-let browserStorage = null;
-try { browserStorage = window.localStorage; } catch { /* Access can be blocked by browser privacy settings. */ }
-const store = createSessionProgressStore(browserStorage, sessionCatalog);
-let progress = store.load();
+let browserStorage;
+let repository;
+let updates;
+try {
+  browserStorage = window.localStorage;
+} catch { /* Browser privacy settings may block access. */ }
+try { repository = createProgressRepository(window.indexedDB); } catch { /* Fall back to this tab. */ }
+try { updates = new BroadcastChannel(PROGRESS_DATABASE); } catch { /* Focus and the next edit still refresh. */ }
+
+const saveStatus = document.querySelector('#progress-save-status');
+function showSaveStatus(message) {
+  saveStatus.hidden = false;
+  saveStatus.textContent = message;
+}
+const store = createSessionProgressStore(browserStorage, sessionCatalog, {
+  repository,
+  onCommit: ({ resetGeneration }) => updates?.postMessage({ resetGeneration }),
+  onUnavailable: () => showSaveStatus('Progress can only be kept in this tab. It may be lost when you reload or close it.')
+});
+let progress = await store.load();
 let navigation = createNavigation(progress);
 let pulseTimer = null;
 let activeAudio = null;
@@ -40,6 +57,48 @@ function showToast(message) {
   elements.toast.classList.add('is-visible');
   window.setTimeout(() => elements.toast.classList.remove('is-visible'), 4200);
 }
+
+function handleExternalReset(next) {
+  progress = next;
+  navigation = createNavigation(progress);
+  renderHomeView({ focus: true });
+  showToast('Progress was reset in another tab. Start again from Home.');
+}
+
+async function saveProgress(action) {
+  const generation = progress.resetGeneration;
+  const next = await action();
+  if (next.resetGeneration !== generation) {
+    handleExternalReset(next);
+    return false;
+  }
+  progress = next;
+  return true;
+}
+
+async function refreshProgress() {
+  const next = await store.refresh();
+  if (next.resetGeneration !== progress.resetGeneration) {
+    handleExternalReset(next);
+  } else if (JSON.stringify(next) !== JSON.stringify(progress)) {
+    progress = next;
+    if (elements.learning.hidden) renderHomeView();
+    else render();
+  }
+}
+
+window.addEventListener('focus', refreshProgress);
+window.addEventListener('pageshow', refreshProgress);
+window.addEventListener('storage', (event) => {
+  if (event.storageArea !== browserStorage) return;
+  if (event.key === PREVIOUS_SESSION_PROGRESS_KEY && !saveStatus.textContent) {
+    showSaveStatus('An older Piano Lab tab saved to the previous record. Reload that tab to use your current progress.');
+  }
+});
+updates?.addEventListener('message', ({ data }) => {
+  // An ordinary edit in another tab leaves the active exercise and audio alone.
+  if (elements.learning.hidden || data?.resetGeneration > progress.resetGeneration) refreshProgress();
+});
 
 function updateMetadata(session) {
   document.title = `Piano Lab — Session ${session.id}: ${session.title}`;
@@ -162,11 +221,10 @@ document.addEventListener('click', (event) => {
   renderHomeView({ focus: true });
 });
 
-function goToStep(index) {
+async function goToStep(index) {
   const session = viewedSession();
   const bounded = Math.max(0, Math.min(index, session.steps.length - 1));
-  progress = store.setStepIndex(session.id, bounded);
-  render({ focus: true });
+  if (await saveProgress(() => store.setStepIndex(session.id, bounded)) && viewedSession().id === session.id && !elements.learning.hidden) render({ focus: true });
 }
 
 elements.chapterNavigation.addEventListener('click', (event) => {
@@ -180,25 +238,42 @@ elements.stepList.addEventListener('click', (event) => {
   const button = event.target.closest('[data-step]');
   if (button) goToStep(Number(button.dataset.step));
 });
-elements.step.addEventListener('change', (event) => {
+elements.step.addEventListener('change', async (event) => {
   const session = viewedSession();
   const state = progress.sessions[session.id];
   const step = session.steps[state.stepIndex];
   const stepAssessment = event.target.closest('[data-step-assessment]');
-  if (stepAssessment) progress = store.setStepAssessment(session.id, step.id, stepAssessment.dataset.stepAssessment, stepAssessment.checked);
   const sessionAssessment = event.target.closest('[data-session-assessment]');
-  if (sessionAssessment) progress = store.setSessionAssessment(session.id, sessionAssessment.dataset.sessionAssessment, sessionAssessment.checked);
   const readiness = event.target.closest('input[name="readiness"]');
-  if (readiness) progress = store.setReadiness(session.id, readiness.value);
-  renderNavigation(session, progress.sessions[session.id]);
-  updateProgress(session, progress.sessions[session.id]);
-  if (readiness) {
+  let action;
+  if (stepAssessment) action = () => store.setStepAssessment(session.id, step.id, stepAssessment.dataset.stepAssessment, stepAssessment.checked);
+  if (sessionAssessment) action = () => store.setSessionAssessment(session.id, sessionAssessment.dataset.sessionAssessment, sessionAssessment.checked);
+  if (readiness) action = () => store.setReadiness(session.id, readiness.value);
+  if (!action || !await saveProgress(action) || viewedSession().id !== session.id || elements.learning.hidden) return;
+  if (progress.sessions[session.id].stepIndex !== state.stepIndex) {
+    render({ focus: true });
+    return;
+  }
+  const saved = progress.sessions[session.id];
+  for (const input of elements.step.querySelectorAll('[data-step-assessment]')) {
+    input.checked = saved.stepAssessments[step.id][input.dataset.stepAssessment];
+  }
+  for (const input of elements.step.querySelectorAll('[data-session-assessment]')) {
+    input.checked = saved[input.dataset.sessionAssessment];
+  }
+  if (readiness || saved.readiness !== state.readiness) {
+    for (const input of elements.step.querySelectorAll('input[name="readiness"]')) input.checked = input.value === saved.readiness;
+  }
+  renderNavigation(session, saved);
+  updateProgress(session, saved);
+  configureEnding(session, saved);
+  if (readiness || saved.readiness !== state.readiness) {
     stopActiveMedia();
     $('[data-readiness-guidance]').innerHTML = renderReadinessGuidance(session, progress.sessions[session.id], reinforcementCatalog,
       { music: musicLibrary, assets: assetCatalog });
   }
 });
-elements.step.addEventListener('click', (event) => {
+elements.step.addEventListener('click', async (event) => {
   if (event.target.closest('[data-ask-chatgpt]')) {
     openHelpDialog();
     return;
@@ -297,8 +372,9 @@ elements.step.addEventListener('click', (event) => {
   }
   const reinforcement = event.target.closest('[data-reinforcement]');
   if (reinforcement) {
-    progress = store.recordReinforcement(reinforcement.dataset.reinforcement, reinforcement.dataset.reinforcementKind);
-    showToast('Support activity recorded. Your session progress is unchanged.');
+    if (await saveProgress(() => store.recordReinforcement(reinforcement.dataset.reinforcement, reinforcement.dataset.reinforcementKind))) {
+      showToast('Support activity recorded.');
+    }
     return;
   }
   const revisit = event.target.closest('[data-revisit-session]');
@@ -317,7 +393,7 @@ elements.step.addEventListener('click', (event) => {
   }
   if (event.target.closest('[data-finish-session]')) {
     const session = viewedSession();
-    progress = finishSession(store, session.id);
+    if (!await saveProgress(() => finishSession(store, session.id)) || viewedSession().id !== session.id || elements.learning.hidden) return;
     render();
     const conclusion = $('#catalog-completion-heading');
     if (conclusion) conclusion.focus({ preventScroll: true });
@@ -329,9 +405,10 @@ elements.step.addEventListener('click', (event) => {
     const session = viewedSession();
     const target = continueButton.dataset.targetSession;
     if (!target) return;
-    progress = continueSession(store, session.id, target, continueButton.dataset.advancesCurrent === 'true');
-    navigation = { viewingSessionId: target };
-    render({ focus: true });
+    const advances = continueButton.dataset.advancesCurrent === 'true';
+    if (!await saveProgress(() => continueSession(store, session.id, target, advances)) ||
+        viewedSession().id !== session.id || elements.learning.hidden) return;
+    openSession(target);
   }
 });
 elements.previous.addEventListener('click', () => goToStep(progress.sessions[viewedSession().id].stepIndex - 1));
@@ -374,17 +451,18 @@ elements.helpCopy.addEventListener('click', async () => {
   elements.helpPrompt.setSelectionRange(0, elements.helpPrompt.value.length);
   elements.helpStatus.textContent = 'Automatic copying was blocked. The prompt is selected—use your device’s Copy command, then paste it into ChatGPT.';
 });
-elements.repeat.addEventListener('click', () => {
+elements.repeat.addEventListener('click', async () => {
   const session = viewedSession();
-  progress = store.setStepIndex(session.id, 0);
-  render({ focus: true });
-  showToast('Session restarted. Your completion and reflections are still saved.');
+  if (await saveProgress(() => store.setStepIndex(session.id, 0)) && viewedSession().id === session.id && !elements.learning.hidden) {
+    render({ focus: true });
+    showToast('Session restarted. Your completion and reflections were kept.');
+  }
 });
-elements.reset.addEventListener('click', () => {
+elements.reset.addEventListener('click', async () => {
   if (window.confirm('Reset Piano Lab progress on this browser? Your original v0.1 progress record will be kept.')) {
-    progress = store.reset();
+    progress = await store.reset();
     navigation = createNavigation(progress);
-    render();
+    renderHomeView({ focus: true });
   }
 });
 

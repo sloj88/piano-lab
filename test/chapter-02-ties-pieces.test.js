@@ -1,3 +1,4 @@
+import { testProgressStore } from '../test-support/progress-store.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -7,7 +8,7 @@ import { reinforcementCatalog } from '../js/reinforcements.js';
 import { validateCurriculum } from '../js/content-validator.js';
 import { beatGridMarkup, scoreMarkup } from '../js/notation.js';
 import { audioControlLabels, renderSessionNavigation, renderSessionStep } from '../js/session-renderer.js';
-import { createEmptySessionProgress, createSessionProgressStore } from '../js/session-progress.js';
+import { createEmptySessionProgress } from '../js/session-progress.js';
 import { continueTarget, createNavigation, revisitSession } from '../js/session-navigation.js';
 import { continueSession } from '../js/session-actions.js';
 import { pitchFrequency, SAMPLE_RATE } from '../scripts/generate-audio.js';
@@ -137,19 +138,19 @@ test('each new lesson has an actionable opening, complete phases, and optional a
   for (const step of [0, 1, 2]) assert.doesNotMatch(visible(render('044', step)), /pitch-label|finger-label|[A-G][34] quarter/);
 });
 
-test('a 40-session save can advance to Session 041 and revisit Chapter 01 with its history intact', () => {
+test('a 40-session save can advance to Session 041 and revisit Chapter 01 with its history intact', async () => {
   const records = new Map();
   const storage = { getItem: (key) => records.get(key), setItem: (key, value) => records.set(key, value) };
-  const old = createSessionProgressStore(storage, sessionCatalog.slice(0, 40));
-  old.setCurrentSession('040');
-  old.setStepIndex('040', 2);
-  old.setSessionAssessment('040', 'playing', true);
-  old.setReadiness('040', 'practicing');
-  const prior = old.load().sessions['040'];
-  const store = createSessionProgressStore(storage, sessionCatalog);
-  const target = continueTarget('040', sessionCatalog, store.load());
+  const old = testProgressStore(storage, sessionCatalog.slice(0, 40));
+  await old.setCurrentSession('040');
+  await old.setStepIndex('040', 2);
+  await old.setSessionAssessment('040', 'playing', true);
+  await old.setReadiness('040', 'practicing');
+  const prior = (await old.load()).sessions['040'];
+  const store = testProgressStore(storage, sessionCatalog);
+  const target = continueTarget('040', sessionCatalog, await store.load());
   assert.deepEqual(target, { sessionId: '041', advancesCurrent: true });
-  const after = continueSession(store, '040', '041', true);
+  const after = await continueSession(store, '040', '041', true);
   assert.deepEqual(after.sessions['040'], { ...prior, completed: true });
   const sidebar = renderSessionNavigation(sessionCatalog, after, '041');
   assert.match(sidebar, /Chapter 02 · Available Sessions/);
@@ -157,7 +158,7 @@ test('a 40-session save can advance to Session 041 and revisit Chapter 01 with i
   assert.doesNotMatch(sidebar, /data-session="042"/);
   const priorView = revisitSession('024', sessionCatalog, after, createNavigation(after));
   assert.match(renderSessionNavigation(sessionCatalog, after, priorView.viewingSessionId), /Chapter 01 · Available Sessions/);
-  assert.deepEqual(store.load(), after);
+  assert.deepEqual(await store.load(), after);
 });
 
 test('the seven WAVs match the pitches, attacks, rests and relative dynamics', () => {

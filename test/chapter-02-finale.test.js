@@ -1,3 +1,4 @@
+import { testProgressStore } from '../test-support/progress-store.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -6,7 +7,6 @@ import { musicLibrary } from '../js/music-library.js';
 import { reinforcementCatalog } from '../js/reinforcements.js';
 import { renderHome } from '../js/home-renderer.js';
 import { audioControlLabels, renderReadinessGuidance, renderSessionNavigation, renderSessionStep } from '../js/session-renderer.js';
-import { createSessionProgressStore } from '../js/session-progress.js';
 import { continueTarget, createNavigation, revisitSession } from '../js/session-navigation.js';
 import { continueSession, finishSession } from '../js/session-actions.js';
 import { SAMPLE_RATE } from '../scripts/generate-audio.js';
@@ -156,32 +156,32 @@ test('RF02-READ shows labeled treble, bass and routine revisits for Stuck', () =
     [['003', 'Revisit Session 003']]);
 });
 
-test('a saved 48-session catalog can finish Chapter 02 and revisit without losing history', () => {
+test('a saved 48-session catalog can finish Chapter 02 and revisit without losing history', async () => {
   const records = new Map();
   const storage = { getItem: (key) => records.get(key), setItem: (key, value) => records.set(key, value) };
-  const old = createSessionProgressStore(storage, sessionCatalog.slice(0, 48));
-  old.setCurrentSession('048');
-  old.completeSession('024');
-  old.setStepIndex('024', 2);
-  old.setSessionAssessment('024', 'playing', true);
-  old.setReadiness('024', 'ready');
-  const previous = old.load();
+  const old = testProgressStore(storage, sessionCatalog.slice(0, 48));
+  await old.setCurrentSession('048');
+  await old.completeSession('024');
+  await old.setStepIndex('024', 2);
+  await old.setSessionAssessment('024', 'playing', true);
+  await old.setReadiness('024', 'ready');
+  const previous = await old.load();
 
-  const store = createSessionProgressStore(storage, sessionCatalog);
+  const store = testProgressStore(storage, sessionCatalog);
   for (const id of ['049', '050', '051', '052']) {
-    const before = store.load();
+    const before = await store.load();
     assert.deepEqual(continueTarget(before.currentSessionId, sessionCatalog, before), { sessionId: id, advancesCurrent: true });
-    continueSession(store, before.currentSessionId, id, true);
+    await continueSession(store, before.currentSessionId, id, true);
   }
-  store.setStepIndex('052', 2);
-  store.setSessionAssessment('052', 'understanding', true);
-  store.setReadiness('052', 'stuck');
-  const before = store.load();
+  await store.setStepIndex('052', 2);
+  await store.setSessionAssessment('052', 'understanding', true);
+  await store.setReadiness('052', 'stuck');
+  const before = await store.load();
   const pending = renderSessionStep(session('052'), 2, before.sessions['052'], { ...context, endOfCatalog: true });
   assert.match(pending, /Finish the milestone/);
   assert.doesNotMatch(pending, /data-continue-session|Chapter 02 complete/);
 
-  const after = finishSession(store, '052');
+  const after = await finishSession(store, '052');
   const ending = renderSessionStep(session('052'), 2, after.sessions['052'], { ...context, endOfCatalog: true });
   assert.match(ending, /Chapter 02 complete[\s\S]+learning history is saved[\s\S]+data-return-home/);
   assert.doesNotMatch(ending, /data-continue-session|Session 053/);
@@ -198,5 +198,5 @@ test('a saved 48-session catalog can finish Chapter 02 and revisit without losin
     assert.equal(support.viewingSessionId, id);
     assert.equal(revisitSession('052', sessionCatalog, after, support).viewingSessionId, '052');
   }
-  assert.deepEqual(createSessionProgressStore(storage, sessionCatalog).load(), after);
+  assert.deepEqual(await testProgressStore(storage, sessionCatalog).load(), after);
 });

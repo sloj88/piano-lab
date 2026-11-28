@@ -1,7 +1,7 @@
 import { PROGRESS_KEY as LEGACY_PROGRESS_KEY } from './progress.js';
 
-export const SESSION_PROGRESS_KEY = 'piano-lab.progress.v2';
-export const SESSION_PROGRESS_VERSION = 2;
+export const PREVIOUS_SESSION_PROGRESS_KEY = 'piano-lab.progress.v2';
+export const SESSION_PROGRESS_VERSION = 3;
 export const READINESS_STATES = ['ready', 'practicing', 'stuck'];
 
 function defaultSessionState(session) {
@@ -18,6 +18,7 @@ function defaultSessionState(session) {
 export function createEmptySessionProgress(sessions) {
   return {
     schemaVersion: SESSION_PROGRESS_VERSION,
+    resetGeneration: 0,
     currentSessionId: sessions[0]?.id ?? null,
     sessions: Object.fromEntries(sessions.map((session) => [session.id, defaultSessionState(session)])),
     reinforcementHistory: []
@@ -44,7 +45,7 @@ function normalizeSessionState(value, session) {
 
 export function normalizeSessionProgress(value, sessions) {
   const empty = createEmptySessionProgress(sessions);
-  const safe = value && typeof value === 'object' && value.schemaVersion === SESSION_PROGRESS_VERSION ? value : {};
+  const safe = value && [2, SESSION_PROGRESS_VERSION].includes(value.schemaVersion) ? value : {};
   const sessionIds = sessions.map(({ id }) => id);
   const currentSessionId = sessionIds.includes(safe.currentSessionId) ? safe.currentSessionId : empty.currentSessionId;
   const reinforcementHistory = Array.isArray(safe.reinforcementHistory)
@@ -56,6 +57,7 @@ export function normalizeSessionProgress(value, sessions) {
     : [];
   return {
     schemaVersion: SESSION_PROGRESS_VERSION,
+    resetGeneration: Number.isSafeInteger(safe.resetGeneration) && safe.resetGeneration >= 0 ? safe.resetGeneration : 0,
     currentSessionId,
     sessions: Object.fromEntries(sessions.map((session) => [session.id, normalizeSessionState(safe.sessions?.[session.id], session)])),
     reinforcementHistory
@@ -81,46 +83,95 @@ export function migrateLegacyProgress(legacy, sessions) {
   return migrated;
 }
 
-export function createSessionProgressStore(storage, sessions) {
+export function createSessionProgressStore(legacyStorage, sessions, {
+  repository, onUnavailable = () => {}, onCommit = () => {}
+} = {}) {
   let memory = createEmptySessionProgress(sessions);
-  let storageAvailable = Boolean(storage);
+  let persistent = Boolean(repository);
+  let loading;
   let initialized = false;
+  let warned = false;
 
-  const read = () => {
-    if (initialized || !storageAvailable) return memory;
-    initialized = true;
+  function useMemory() {
+    persistent = false;
+    if (!warned) {
+      warned = true;
+      onUnavailable();
+    }
+  }
+
+  function readLegacy() {
+    const previous = legacyStorage?.getItem(PREVIOUS_SESSION_PROGRESS_KEY);
+    if (previous != null) {
+      const saved = JSON.parse(previous);
+      if (saved?.schemaVersion !== 2) throw new Error('Unsupported previous progress version.');
+      return normalizeSessionProgress(saved, sessions);
+    }
+    const original = legacyStorage?.getItem(LEGACY_PROGRESS_KEY);
+    return original == null ? createEmptySessionProgress(sessions) : migrateLegacyProgress(JSON.parse(original), sessions);
+  }
+
+  function readRecord(saved) {
+    if (saved === undefined) return readLegacy();
+    if (saved?.schemaVersion !== SESSION_PROGRESS_VERSION) throw new Error('Unsupported progress version.');
+    return normalizeSessionProgress(saved, sessions);
+  }
+
+  async function initialize() {
     try {
-      const current = storage.getItem(SESSION_PROGRESS_KEY);
-      if (current) {
-        const parsed = JSON.parse(current);
-        if (Number(parsed.schemaVersion) > SESSION_PROGRESS_VERSION) storageAvailable = false;
-        else memory = normalizeSessionProgress(parsed, sessions);
-      }
-      else {
-        const legacy = storage.getItem(LEGACY_PROGRESS_KEY);
-        if (legacy) memory = migrateLegacyProgress(JSON.parse(legacy), sessions);
-      }
+      memory = persistent ? readRecord(await repository.read()) : readLegacy();
     } catch {
-      storageAvailable = false;
+      useMemory();
+      try { memory = readLegacy(); } catch { /* Leave unavailable records intact. */ }
     }
-    return memory;
-  };
-  const write = (next) => {
+    if (!persistent) useMemory();
     initialized = true;
-    memory = normalizeSessionProgress(next, sessions);
-    if (storageAvailable) {
-      try { storage.setItem(SESSION_PROGRESS_KEY, JSON.stringify(memory)); } catch { storageAvailable = false; }
+  }
+
+  async function load() {
+    loading ??= initialize();
+    await loading;
+    return memory;
+  }
+
+  async function refresh() {
+    await load();
+    if (persistent) {
+      try { memory = readRecord(await repository.read()); } catch { useMemory(); }
     }
     return memory;
-  };
-  const update = (mutate) => {
-    const next = JSON.parse(JSON.stringify(read()));
-    mutate(next);
-    return write(next);
-  };
+  }
+
+  async function update(mutate, { reset = false } = {}) {
+    const generation = initialized ? memory.resetGeneration : (await load()).resetGeneration;
+    let changed;
+    function apply(latest) {
+      // An action from a view of the old record cannot recreate data after Reset.
+      if (latest.resetGeneration !== generation) return undefined;
+      const next = reset ? createEmptySessionProgress(sessions) : JSON.parse(JSON.stringify(latest));
+      if (reset) next.resetGeneration = latest.resetGeneration + 1;
+      else mutate(next);
+      changed = normalizeSessionProgress(next, sessions);
+      return changed;
+    }
+
+    if (persistent) {
+      try {
+        const saved = await repository.update((current) => apply(readRecord(current)));
+        memory = readRecord(saved);
+        if (changed) onCommit(memory);
+        return memory;
+      } catch {
+        useMemory();
+      }
+    }
+    memory = changed ?? apply(memory) ?? memory;
+    return memory;
+  }
 
   return {
-    load: read,
+    load,
+    refresh,
     setCurrentSession(sessionId) {
       return update((next) => { if (next.sessions[sessionId]) next.currentSessionId = sessionId; });
     },
@@ -142,8 +193,14 @@ export function createSessionProgressStore(storage, sessions) {
     setReadiness(sessionId, readiness) {
       return update((next) => { if (next.sessions[sessionId] && READINESS_STATES.includes(readiness)) next.sessions[sessionId].readiness = readiness; });
     },
-    completeSession(sessionId) {
-      return update((next) => { if (next.sessions[sessionId]) next.sessions[sessionId].completed = true; });
+    completeSession(sessionId, advanceTo) {
+      return update((next) => {
+        const index = sessions.findIndex((session) => session.id === sessionId);
+        const current = sessions.findIndex((session) => session.id === next.currentSessionId);
+        if (index < 0 || index > current) return;
+        next.sessions[sessionId].completed = true;
+        if (index === current && advanceTo && sessions[index + 1]?.id === advanceTo) next.currentSessionId = advanceTo;
+      });
     },
     recordReinforcement(reinforcementId, kind) {
       return update((next) => {
@@ -152,7 +209,7 @@ export function createSessionProgressStore(storage, sessions) {
         else next.reinforcementHistory.push({ reinforcementId, kind, count: 1 });
       });
     },
-    reset() { return write(createEmptySessionProgress(sessions)); }
+    reset() { return update(null, { reset: true }); }
   };
 }
 

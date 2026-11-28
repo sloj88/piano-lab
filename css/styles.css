@@ -54,3 +54,5 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:30px max(28px
 
 .score-short-rows{margin-top:12px}
 .score-short-rows .score-scroll{min-width:0}
+
+.progress-save-status{margin:12px auto;padding:12px 16px;max-width:720px;background:#fff4d8;color:#453510;border-radius:8px}

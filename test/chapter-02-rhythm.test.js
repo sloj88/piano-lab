@@ -1,3 +1,4 @@
+import { testProgressStore } from '../test-support/progress-store.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { assetCatalog, sessionCatalog } from '../js/session-catalog.js';
@@ -6,7 +7,7 @@ import { reinforcementCatalog } from '../js/reinforcements.js';
 import { validateCurriculum } from '../js/content-validator.js';
 import { beatGridMarkup, scoreMarkup } from '../js/notation.js';
 import { renderSessionNavigation, renderSessionStep } from '../js/session-renderer.js';
-import { createEmptySessionProgress, createSessionProgressStore } from '../js/session-progress.js';
+import { createEmptySessionProgress } from '../js/session-progress.js';
 import { continueTarget, createNavigation, revisitSession } from '../js/session-navigation.js';
 import { continueSession } from '../js/session-actions.js';
 
@@ -119,24 +120,24 @@ test('all eight sessions open with an action and visual and use four complete ph
   assert.match(html, /<details class="audio-details"><summary>Reveal the answer after choosing<\/summary>[^]*The mystery recording is Card B/);
 });
 
-test('a 32-session save expands and a Chapter 01 revisit leaves new rhythm-session progress intact', () => {
+test('a 32-session save expands and a Chapter 01 revisit leaves new rhythm-session progress intact', async () => {
   const records = new Map();
   const storage = { getItem: (key) => records.get(key), setItem: (key, value) => records.set(key, value) };
-  const old = createSessionProgressStore(storage, sessionCatalog.slice(0, 32));
-  old.setCurrentSession('032');
-  old.setStepIndex('032', 2);
-  old.setReadiness('032', 'practicing');
-  old.setSessionAssessment('032', 'understanding', true);
-  const oldState = old.load().sessions['032'];
-  const store = createSessionProgressStore(storage, sessionCatalog);
-  const target = continueTarget('032', sessionCatalog, store.load());
+  const old = testProgressStore(storage, sessionCatalog.slice(0, 32));
+  await old.setCurrentSession('032');
+  await old.setStepIndex('032', 2);
+  await old.setReadiness('032', 'practicing');
+  await old.setSessionAssessment('032', 'understanding', true);
+  const oldState = (await old.load()).sessions['032'];
+  const store = testProgressStore(storage, sessionCatalog);
+  const target = continueTarget('032', sessionCatalog, await store.load());
   assert.deepEqual(target, { sessionId: '033', advancesCurrent: true });
-  const progress = continueSession(store, '032', target.sessionId, target.advancesCurrent);
+  const progress = await continueSession(store, '032', target.sessionId, target.advancesCurrent);
   assert.deepEqual(progress.sessions['032'], { ...oldState, completed: true });
   assert.match(renderSessionNavigation(sessionCatalog, progress, '033'), /data-session="033" aria-current="page"/);
   const earlier = revisitSession('024', sessionCatalog, progress, createNavigation(progress));
   assert.match(renderSessionNavigation(sessionCatalog, progress, earlier.viewingSessionId), /Chapter 01 · Available Sessions/);
-  assert.deepEqual(store.load(), progress);
+  assert.deepEqual(await store.load(), progress);
 });
 
 test('conventional rest grouping preserves each silent beat and rejects a broken grouping', () => {
