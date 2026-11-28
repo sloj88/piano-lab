@@ -73,3 +73,22 @@ test('beat-boundary instructions match the written attacks, rests and tie contin
     assert.match(JSON.stringify(step(id, key)), words, id);
   }
 });
+
+test('early practice names a small first attempt and useful optional work in all ten lessons', () => {
+  const examples = [
+    ['001', 'first-melody', /opening C–D or C–D–E.*enough for a first try/],
+    ['002', 'same-or-different', /Try one pair first.*other two are extra practice/],
+    ['003', 'tap-sixteen', /Tap one group of 1–4.*try up to four groups/],
+    ['004', 'walk-with-the-beat', /On the next 1 start.*turn at D or E instead/],
+    ['005', 'four-duration-patterns', /For Pattern A.*Try one more card only if/],
+    ['006', 'echo-b-c', /Echo A is enough.*For extra practice, pick B or C/],
+    ['007', 'play-the-shapes', /Try one shape.*others for extra practice/],
+    ['008', 'play-landmark-patterns', /play Pattern A.*Pattern B is extra practice/],
+    ['009', 'read-card-b-c', /one attempt.*only after playing.*other card is extra practice/],
+    ['010', 'prepare-two-sections', /Count and tap Measure 1.*If comfortable, add Measure 2/]
+  ];
+  for (const [id, key, words] of examples) assert.match(render(id, key), words, id);
+  assert.match(render('005', 'one-or-two-beats'), /vertical lines called barlines/);
+  assert.match(render('006', 'echo-method'), /count-in: four even beats/);
+  assert.match(render('008', lesson('008').steps[0].id), /ledger line.*short line/);
+});

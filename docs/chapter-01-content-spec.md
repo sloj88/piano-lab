@@ -10,6 +10,23 @@ This document supplies the learner-facing teaching sequence for every Chapter 01
 
 The learner uses a physical piano or keyboard. On-screen keys are diagrams, never playable substitutes. Each core is designed for 10–15 minutes; **Keep Playing** is optional and does not affect completion. A learner may repeat, remain, revisit, or continue. Completing a session, understanding it, playing it, and feeling ready are separate facts.
 
+### First attempts in Sessions 001–010
+
+| Session | Meaningful first practice | Build on it if useful |
+| --- | --- | --- |
+| 001 | Confirm middle C and play a small two- or three-key pattern and the melody opening. | Name all five keys or try the whole melody. |
+| 002 | Retrieve the opening and compare one listening pair. | Try the whole melody or the other pairs. |
+| 003 | Count and tap a group of four, then press one key once per beat. | Link more groups or lengthen the tap–pause–tap exercise. |
+| 004 | Give a count-in and play one small walk without a pause at the turn. | Expand to the five-key walk or repair one spot. |
+| 005 | Speak, tap, and play the first rhythm card. | Try other cards or transfer the rhythm to C–D–E. |
+| 006 | Hear, tap, and play the all-C echo. | Try a second echo or repair one long note. |
+| 007 | Trace one contour and play it from its given starting key. | Read others or match the listening example. |
+| 008 | Match written middle C and G to their keys and read the first pattern. | Change the order or reread without labels. |
+| 009 | Preview and play Card A. | Add one more card, starting with two notes if needed. |
+| 010 | Preview the score and count and play one bar. | Build to two bars, then the full piece or one focused repair. |
+
+Time budgets are planning estimates. Extra cards and repetitions can move to a revisit. Teach a *bar* as a group of beats between barlines, a *count-in* as steady counts before the first sound, a *staff* as five lines for reading music, a *clef* as the sign that tells what those lines and spaces mean, and a *ledger line* as a short extension of the staff. Observe real first attempts before treating the time estimates as dependable.
+
 ### Reusable session ending
 
 Unless a session specifies a more focused prompt, finish with these controls:
@@ -181,13 +198,13 @@ The learner should sit at a height and distance that allow the forearms to feel 
 **Core physical exercise**
 
 1. Hear R002 A; tap and play it on C4.
-2. Repeat B and C, using C4/D4 as written.
+2. Optionally try B or C, using C4/D4 as written.
 3. Choose the least secure pattern, reveal its count, and play it twice the same way.
 4. Finish by explaining where the two-beat note occurred.
 
 - **Visual/notation:** Audio/replay controls, hidden-then-revealed score/count blocks, C4/D4 key diagram.
 - **Time budget:** model 2 min; three echoes 6 min; repair 3 min; reflection 1 min = **12 minutes**.
-- **Observable outcome:** Reproduces at least three patterns after no more than two listens each and can point to a half note.
+- **Observable outcome:** Copies one echo after replay as needed and can point to a half note.
 - **Reflection:** Understanding—“Can I hear which sound lasts two beats?” Playing—“Can I copy the rhythm without adding an extra press?”
 - **Practicing:** Loop one pattern as Listen → Tap → Play three times.
 - **Stuck:** Use R001’s all-C4 pattern with visible counts; use **RF-RHY-2** or revisit Session 005.

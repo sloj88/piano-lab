@@ -44,9 +44,9 @@ export const reinforcementCatalog = {
   },
   'RF-RHY-2': {
     id: 'RF-RHY-2', title: 'Hear, tap, and play rhythm echoes', sessions: ['006'],
-    repeat: 'Choose one R002 pattern. Hear it once or twice, tap it, reveal the count blocks, and play it twice identically on C and D.',
+    repeat: 'Choose one rhythm echo. Listen as often as needed and tap just the new sounds. After your attempt, open the count guide and try playing it once.',
     prerequisite: 'Use R001 quarter, quarter, half entirely on middle C with spoken count visible; remove audio-comparison pressure.',
-    readiness: 'You can reproduce three one-measure echoes after no more than two listens each and identify where the two-beat sound occurs.',
+    readiness: 'You can tap one echo and find where the two-beat sound occurs.',
     earlierSessionId: '005'
   },
   'RF-READ-1': {
