@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { validateCurriculum } from '../js/content-validator.js';
 import { assetCatalog, sessionCatalog } from '../js/session-catalog.js';
+import { pairedScoreMarkup } from '../js/notation.js';
 import { musicLibrary } from '../js/music-library.js';
 import { reinforcementCatalog } from '../js/reinforcements.js';
 import { renderReadinessGuidance, renderSessionStep } from '../js/session-renderer.js';
@@ -93,4 +94,27 @@ test('Practicing never renders a redundant same-session visit and real Stuck rou
   const support = renderReadinessGuidance(session('052'), { readiness: 'stuck' }, reinforcementCatalog, context);
   assert.match(support, /data-revisit-session="027"/);
   assert.match(support, /data-revisit-session="028"/);
+});
+
+test('paired score fingering respects authored entrances and protects independent attempts', () => {
+  const expected = [];
+  for (const measure of musicLibrary.P03.measures) {
+    for (const clef of ['treble', 'bass']) {
+      for (const event of measure.staves[clef].events) if (event.showFinger) expected.push([event.pitch, String(event.finger)]);
+    }
+  }
+  assert.equal(expected.length, 6);
+  for (const enlarged of [false, true]) {
+    const guided = pairedScoreMarkup(musicLibrary.P03, { showEntranceFingers: true, enlarged });
+    const printed = [...guided.matchAll(/class="score-note" data-pitch="([^"]+)"[^>]*>([\s\S]+?)<\/g>/g)].flatMap(([, pitch, note]) => {
+      const finger = note.match(/class="finger-label"[^>]*>(\d)<\/text>/)?.[1];
+      return finger ? [[pitch, finger]] : [];
+    });
+    assert.deepEqual(printed, expected);
+    const label = guided.match(/role="img" aria-label="([^"]+)"/)[1];
+    assert.equal([...label.matchAll(/, finger \d/g)].length, 6);
+    const challenge = pairedScoreMarkup(musicLibrary.P03, { showEntranceFingers: true, enlarged, readingChallenge: true });
+    assert.doesNotMatch(challenge, /class="finger-label"|, finger \d/);
+  }
+  assert.equal([...pairedScoreMarkup(musicLibrary.P02, { showEntranceFingers: true }).matchAll(/class="finger-label"/g)].length, 4);
 });

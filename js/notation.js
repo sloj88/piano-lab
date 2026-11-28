@@ -209,12 +209,13 @@ function pairedPitchY(pitch, clef, bottom) {
   return bottom - (pitchIndex(pitch) - reference) * (STAFF_GAP / 2);
 }
 
-function pairedFinger(event, index, options) {
-  return !options.readingChallenge && (event.showFinger || (options.showEntranceFingers && index === 0))
+function pairedFinger(event, index, options, handEntrances) {
+  const firstNoteFallback = !Array.isArray(handEntrances) && options.showEntranceFingers && index === 0;
+  return !options.readingChallenge && (event.showFinger || firstNoteFallback)
     ? event.finger : null;
 }
 
-function pairedStaffEvents(events, clef, startX, measureWidth, meter, top, options) {
+function pairedStaffEvents(events, clef, startX, measureWidth, meter, top, options, handEntrances) {
   if (events.length === 1 && events[0].kind === 'rest') {
     const x = startX + measureWidth / 2;
     return `<g class="whole-measure-rest" data-rhythm="whole-measure-rest" aria-label="wait for all four beats"><rect x="${x - 7}" y="${top + STAFF_GAP}" width="14" height="5"/></g>`;
@@ -230,7 +231,7 @@ function pairedStaffEvents(events, clef, startX, measureWidth, meter, top, optio
     const y = pairedPitchY(event.pitch, clef, bottom);
     onset += event.beats;
     return noteMarkup(event, x, y, {
-      label: options.showLabels, finger: pairedFinger(event, index, options),
+      label: options.showLabels, finger: pairedFinger(event, index, options, handEntrances),
       ledger: clef === 'treble' && event.pitch === 'C4', stemDown: y < top + STAFF_GAP * 2,
       fingerY: bottom + 34, labelY: bottom + 48
     });
@@ -261,8 +262,8 @@ export function pairedScoreMarkup(example, options = {}) {
     const dynamic = measure.dynamic ? `<text class="dynamic-label" x="${startX + 18}" y="${dynamicY}">${measure.dynamic}</text>` : '';
     return `<text class="measure-number" x="${startX + 5}" y="15">${measure.displayNumber ?? index + 1}</text>
       ${labels}${dynamic}
-      ${pairedStaffEvents(measure.staves.treble.events, 'treble', startX, measureWidth, example.meter, trebleTop, options)}
-      ${pairedStaffEvents(measure.staves.bass.events, 'bass', startX, measureWidth, example.meter, bassTop, options)}
+      ${pairedStaffEvents(measure.staves.treble.events, 'treble', startX, measureWidth, example.meter, trebleTop, options, measure.handEntrances)}
+      ${pairedStaffEvents(measure.staves.bass.events, 'bass', startX, measureWidth, example.meter, bassTop, options, measure.handEntrances)}
       <line class="barline paired-barline" x1="${startX + measureWidth}" y1="${trebleTop}" x2="${startX + measureWidth}" y2="${bassBottom}"/>`;
   }).join('');
   const dynamicKey = example.dynamics ? '<p class="dynamic-key"><em>p</em> = soft; <em>f</em> = strong, never forced.</p>' : '';
@@ -272,7 +273,7 @@ export function pairedScoreMarkup(example, options = {}) {
     const staves = ['treble', 'bass'].map((clef) => {
       const events = measure.staves[clef].events.map((event, eventIndex) => {
         if (options.readingChallenge) return readingEventText(event, clef);
-        const finger = event.kind === 'note' ? pairedFinger(event, eventIndex, options) : null;
+        const finger = event.kind === 'note' ? pairedFinger(event, eventIndex, options, measure.handEntrances) : null;
         return eventText(event) + (finger ? `, finger ${finger}` : '');
       });
       const hand = clef === 'treble' ? 'RH' : 'LH';
