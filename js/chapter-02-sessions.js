@@ -251,21 +251,21 @@ export const chapterTwoSessions = [
   session({
     id: '036', title: 'Two Beats of Quiet', type: 'Learn',
     objective: 'Read a half rest and keep counting through two silent beats.',
-    prerequisites: ['017', '033', '035'], musicRefs: ['C02-036'], assetRefs: ['c02-036-model'],
+    prerequisites: ['017', '033', '035'], musicRefs: ['C02-036-DEMO', 'C02-036'], assetRefs: ['c02-036-model'],
     card: 'RF02-REST', revisit: '017',
     preview: [
-      explain('A half rest is a small rectangle that sits on the middle line. It uses two beats of silence. A half note uses the same two beats with the key held down.'),
-      firstBar('C02-036', 'Keep counting through silence', { showBeatGrid: true }),
-      tryIt('Point to the rectangle, then say “1, 2, 3, 4.” Tap on 1 and 4 only. Keep saying 2 and 3 evenly.', 'Look at the two silent beat cells.')
+      explain('A half rest is a small rectangle that sits on the middle line. In this 4/4 bar it covers beats 3 and 4. Keep counting while the key is up.'),
+      score(['C02-036-DEMO'], { showBeatGrid: true }),
+      tryIt('Point to the rectangle. Count “1, 2, 3, 4” and tap on 1 and 2 only. Keep saying 3 and 4 evenly.', 'Look at the two silent beat cells.')
     ],
     demonstration: [
-      demonstrate('Find the half rest in bar 1 and the half note in bar 2. Listen while pointing to the counts and notice when the key is released.'),
+      demonstrate('In the recording’s first bar, two quarter rests show silence on beats 2 and 3 separately. Two signs keep the middle of the bar clear. Compare those beats with the held E on beats 1 and 2 of bar 2.'),
       score(['C02-036'], { showBeatGrid: true }),
       model('c02-036-model', 'four', 'Four spoken counts, then lower C on 1, silence on 2 and 3, and D on 4. Bar 2 holds E through 2, then plays D and C.')
     ],
     practice: [
       score(['C02-036']),
-      tryIt('Speak the counts, tap 1 and 4 in bar 1, then play both bars with your left hand around 52–60 bpm. Release the key when the rest starts.', 'Replay the first bar more slowly and let your hand stay easy during the silence.')
+      tryIt('Count and play the half-rest card first. Then tap 1 and 4 in the two-bar score’s first bar and play that score. Release C as beat 2 arrives and play D on 4.', 'Replay the first bar more slowly and let your hand stay easy during the silence.')
     ],
     outcome: 'Did you leave two complete silent beats and resume on 4?',
     understanding: 'I can explain how a half rest differs from a half note.',
@@ -280,7 +280,7 @@ export const chapterTwoSessions = [
     preview: [
       explain('Both scores use the same key and contain two silent beats. The rest placement changes when you hear the second attack.'),
       score(['C02-037-A', 'C02-037-B'], { readingChallenge: true }),
-      tryIt('Point to the half rest in each card. Count four evenly and tap each card’s two attacks.', 'Look for the rectangle sitting on the middle line.')
+      tryIt('Point to the rests in both cards. Count four evenly and tap only where each score shows a note.', 'A pair of quarter rests and one half rest can each show two silent beats. Look at where the silence falls.')
     ],
     demonstration: [
       demonstrate('Listen after the four spoken counts. Point to the matching card and say which beats were silent before opening the answer.'),
@@ -288,7 +288,7 @@ export const chapterTwoSessions = [
       { type: 'audio-reference', title: 'Which card matches?', tracks: [{ assetRef: 'c02-037-b', label: 'Play the mystery rhythm' }], transcript: 'Four spoken beats introduce a one-bar rhythm. The answer describes its attacks and silent beats after your choice.' },
       { type: 'audio-reference', title: 'Compare both cards at 56 bpm', collapsed: true, summary: 'Reveal the answer after choosing',
         tracks: [{ assetRef: 'c02-037-a', label: 'Play Card A' }, { assetRef: 'c02-037-b', label: 'Play Card B' }],
-        transcript: 'The mystery recording is Card B. It sounds on 1 and 2 and is silent on 3 and 4. Card A sounds on 1 and 4 and is silent on 2 and 3.' }
+        transcript: 'The mystery recording is Card B. It sounds on 1 and 2 and is silent on 3 and 4. Card A sounds on 1 and 4 and shows a separate quarter rest on each of beats 2 and 3. Card B shows one half rest on beats 3 and 4.' }
     ],
     practice: [
       score(['C02-037-A', 'C02-037-B'], { readingChallenge: true }),

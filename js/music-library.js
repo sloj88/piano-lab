@@ -228,10 +228,13 @@ export const musicLibrary = {
     ['F3q', 'E3h'], ['D3q', 'C3h'], ['C3q', 'D3q', 'E3q'], ['F3h', 'E3q']
   ], undefined, { min: 52, max: 62 }),
   'C02-036': chapterTwoExample('C02-036', 'Two beats of silence', 'bass', 4, [
-    ['C3q', 'rh', 'D3q'], ['E3h', 'D3q', 'C3q']
+    ['C3q', 'rq', 'rq', 'D3q'], ['E3h', 'D3q', 'C3q']
   ], 'c02-036-model'),
+  'C02-036-DEMO': chapterTwoExample('C02-036-DEMO', 'Half rest on beats 3 and 4', 'bass', 4, [
+    ['C3q', 'D3q', 'rh']
+  ]),
   'C02-037-A': chapterTwoExample('C02-037-A', 'Card A', 'treble', 4, [
-    ['C4q', 'rh', 'C4q']
+    ['C4q', 'rq', 'rq', 'C4q']
   ], 'c02-037-a', { min: 56, max: 56, model: 56 }),
   'C02-037-B': chapterTwoExample('C02-037-B', 'Card B', 'treble', 4, [
     ['C4q', 'C4q', 'rh']
@@ -264,7 +267,7 @@ export const musicLibrary = {
     ['E4q', 'E4q~'], ['E4q', 'rq'], ['D4e', 'C4e', 'D4q'], ['C4h']
   ], undefined, { min: 48, max: 58 }),
   'C02-044-B': chapterTwoExample('C02-044-B', 'Bass review card', 'bass', 3, [
-    ['D3q', 'D3q', 'E3q~'], ['E3q', 'rh'], ['D3q', 'C3h']
+    ['D3q', 'D3q', 'E3q~'], ['E3q', 'rq', 'rq'], ['D3q', 'C3h']
   ], undefined, { min: 48, max: 58 }),
   'C02-P01': chapterTwoExample('C02-P01', 'Window Lights', 'treble', 3, [
     ['E4q', 'F4q', 'G4q'], ['F4q', 'E4h'], ['D4q', 'E4q', 'F4q'], ['E4q', 'D4h'],

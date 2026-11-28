@@ -205,7 +205,7 @@ export const reinforcementCatalog = {
   },
   'RF02-REST': {
     id: 'RF02-REST', title: 'Count through two silent beats', sessions: ['036', '037'], earlierSessionId: '017',
-    repeat: 'Count all of C02-036 bar 1 aloud. Tap and then play only on 1 and 4.',
+    repeat: 'Choose one card from Session 036. Count and tap 1 and 2 for the half-rest card, or 1 and 4 for the card with two quarter rests. Keep counting during both silent beats.',
     prerequisite: 'Return to R003 A and keep counting through its single silent beat.',
     readiness: 'Releases on time, keeps two beats silent, and resumes on 4.'
   },

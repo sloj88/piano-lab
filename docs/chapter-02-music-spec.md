@@ -28,8 +28,9 @@ Status: exact draft examples for review before implementation
 | C02-034-B3 · 034 | B · 3/4 · 3 | D3q E3h \| D3q C3h | 52–60 · — |
 | C02-034-T4 · 034 | T · 4/4 · 4 | C4w \| D4h C4h | 52–60 · — |
 | C02-035 · 035 | B · 3/4 · 3 | F3q E3h \| D3q C3h \| C3q D3q E3q \| F3h E3q | 52–62 · — |
-| C02-036 · 036 | B · 4/4 · 4 | C3q rh D3q \| E3h D3q C3q | 52–60 · model at 56. Seat half-rest rectangle on middle line |
-| C02-037-A · 037 | T · 4/4 · 4 | C4q rh C4q | 56 · model A |
+| C02-036 · 036 | B · 4/4 · 4 | C3q rq rq D3q \| E3h D3q C3q | 52–60 · model at 56. Two quarter rests preserve the 4/4 midpoint |
+| C02-036-DEMO · 036 | B · 4/4 · 4 | C3q D3q rh | 52–60 · —. Show the half rest on the middle line on beats 3–4 |
+| C02-037-A · 037 | T · 4/4 · 4 | C4q rq rq C4q | 56 · model A |
 | C02-037-B · 037 | T · 4/4 · 4 | C4q C4q rh | 56 · model B. Compare A and B before revealing B as the version with attacks on 1 and 2 |
 | C02-038 · 038 | T · 2/4 · 2 | C4e D4e E4q \| D4q C4q | 48–56 · model at 52. Beam C4/D4 on beat 1 |
 | C02-039 · 039 | T · 2/4 · 2 | E4q D4e C4e \| D4q E4q \| F4q E4e D4e \| C4h | 48–58 · —. Pairs on beat 2 |
@@ -40,7 +41,7 @@ Status: exact draft examples for review before implementation
 | C02-042-B · 042 | T · 2/4 · 2 | D4q C4q \| C4q D4q | 52–60 · model at 56. Reattack C4 at the beginning of bar 2 |
 | C02-043 · 043 | B · 3/4 · 3 | D3h C3q~ \| C3q D3h | 52–60 · model at 56. Tie joins the two C3s |
 | C02-044-T · 044 | T · 2/4 · 2 | E4q E4q~ \| E4q rq \| D4e C4e D4q \| C4h | 48–58 · —. Two E4 attacks, then sustain through first beat of bar 2 |
-| C02-044-B · 044 | B · 3/4 · 3 | D3q D3q E3q~ \| E3q rh \| D3q C3h | 48–58 · —. Two silent beats starting on bar 2 beat 2 |
+| C02-044-B · 044 | B · 3/4 · 3 | D3q D3q E3q~ \| E3q rq rq \| D3q C3h | 48–58 · —. Separate quarter rests on beats 2 and 3 of bar 2 |
 | C02-049-T · 049 | T · 3/4 · 3 | G4q F4q E4q \| E4h D4q \| C4q D4q E4q \| D4q C4h | 52–60 · — |
 | C02-049-B · 049 | B · 2/4 · 2 | F3q G3q \| F3e E3e D3q \| C3q rq \| C3h | 48–58 · — |
 | C02-051-T · 051 | T · 2/4 · 2 | E4q F4q \| G4q F4q \| E4q D4q \| C4h | 52–60 · — |

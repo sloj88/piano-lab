@@ -264,6 +264,10 @@ function validateMusic(music, assets, errors) {
           let onset = 0;
           for (let index = 0; index < measure.events.length; index += 1) {
             const event = measure.events[index];
+            if (event.rhythm === 'half-rest' && (example.meter.beats === 3 ||
+                (example.meter.beats === 4 && onset !== 0 && onset !== 2))) {
+              errors.push(issue('rest-grouping', `${measurePath}.events.${index}`, 'Show separate quarter rests when the silence crosses the middle of 4/4 or fills two beats of 3/4.'));
+            }
             if (event.rhythm === 'eighth') {
               const next = measure.events[index + 1];
               if (!Number.isInteger(onset) || next?.rhythm !== 'eighth' || event.beats !== 0.5 || next.beats !== 0.5) {
