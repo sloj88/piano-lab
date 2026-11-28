@@ -141,7 +141,8 @@ test('RF02-READ shows labeled treble, bass and routine revisits for Stuck', () =
     ([, id, label]) => [id, label]);
   for (const id of ['049', '051', '052']) {
     const guidance = renderReadinessGuidance(session(id), { readiness: 'stuck' }, reinforcementCatalog);
-    assert.deepEqual(buttons(guidance), [
+    const readingGuidance = id === '052' ? guidance.split('</details>')[0] : guidance;
+    assert.deepEqual(buttons(readingGuidance), [
       ['027', 'Revisit Session 027 — Treble'],
       ['028', 'Revisit Session 028 — Bass'],
       ['029', 'Revisit Session 029 — Reading routine']

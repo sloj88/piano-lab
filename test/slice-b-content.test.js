@@ -49,6 +49,6 @@ test('each new session includes physical practice, independent reflection, suppo
     assert.ok(session.reflection.playing);
     assert.ok(session.keepPlaying.length);
     assert.ok(session.readiness.practicing.reinforcementRefs?.length);
-    assert.ok(session.readiness.stuck.reinforcementRefs?.length);
+    assert.ok(session.readiness.stuck.choices?.length || session.readiness.stuck.reinforcementRefs?.length);
   }
 });

@@ -22,7 +22,7 @@ export const reinforcementCatalog = {
     title: 'Same and different pitch',
     sessions: ['002'],
     repeat: 'Hear one listening pair, replay it once, choose Same or Different, reveal the notes, and play both versions on your physical keys.',
-    prerequisite: 'Compare two single-note pairs on your piano: C then C, and C then D. Say “same key” or “different key,” then look at the keys.',
+    prerequisite: 'In Session 002, choose the short listening option under Stuck. Hear two single notes and choose Same or Different before revealing them.',
     readiness: 'You can identify two of the three short pairs with replay available and point to the changed position after the reveal.',
     earlierSessionId: '001'
   },

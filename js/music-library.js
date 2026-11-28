@@ -47,6 +47,13 @@ export const musicLibrary = {
       }
     ]
   },
+  E003: {
+    id: 'E003', title: 'Same or different single notes', kind: 'listening-set',
+    pairs: [
+      { id: 'A', answer: 'same', audioRef: 'e003-pair-a', first: ['C4'], second: ['C4'] },
+      { id: 'B', answer: 'different', audioRef: 'e003-pair-b', first: ['C4'], second: ['D4'] }
+    ]
+  },
   P001: {
     id: 'P001',
     title: 'Sixteen steady beats',

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { sessionCatalog, assetCatalog } from '../js/session-catalog.js';
 import { musicLibrary } from '../js/music-library.js';
 import { reinforcementCatalog } from '../js/reinforcements.js';
-import { renderSessionStep } from '../js/session-renderer.js';
+import { renderReadinessGuidance, renderSessionStep } from '../js/session-renderer.js';
+import { validateCurriculum } from '../js/content-validator.js';
 
 const session = (id) => sessionCatalog.find((lesson) => lesson.id === id);
 const context = { music: musicLibrary, assets: assetCatalog, reinforcements: reinforcementCatalog };
@@ -93,4 +94,39 @@ test('Session 024 reserves two fresh one-bar reading lines and marks the familia
   assert.match(render('023', 2), /data-reveal-answer disabled/);
   assert.match(render('023', 2), /data-listening-reveal hidden/);
   assert.match(render('007', 3), /Reveal the accessible audio description after choosing/);
+});
+
+test('Stuck offers collapsed symptom choices with only earlier revisit destinations', () => {
+  const prioritized = ['001', '002', '007', '023', '024', '034', '044', '050', '052'];
+  for (const id of prioritized) {
+    const lesson = session(id);
+    const choices = lesson.readiness.stuck.choices;
+    assert.ok(choices.length >= 2 && choices.length <= 6, id);
+    const guidance = renderReadinessGuidance(lesson, { readiness: 'stuck' }, reinforcementCatalog, context);
+    assert.equal((guidance.match(/<details class="recovery-choice" name="stuck-recovery">/g) ?? []).length, choices.length);
+    assert.doesNotMatch(guidance, /<details[^>]*\bopen\b/);
+    for (const choice of choices) {
+      assert.ok(choice.instruction);
+      for (const { sessionId } of choice.revisits ?? []) assert.ok(session(sessionId) && sessionId < id, id);
+    }
+  }
+  const two = renderReadinessGuidance(session('002'), { readiness: 'stuck' }, reinforcementCatalog, context);
+  assert.match(two, /Two single notes[\s\S]+e003-pair-a\.wav[\s\S]+data-reveal-answer disabled/);
+  const milestone = renderReadinessGuidance(session('052'), { readiness: 'stuck' }, reinforcementCatalog, context);
+  for (const [target, label] of [['027', 'Treble'], ['028', 'Bass'], ['030', 'Two-beat count-in'], ['045', 'Build Window Lights'], ['047', 'Build Footpath']]) {
+    assert.match(milestone, new RegExp(`data-revisit-session="${target}">Revisit Session ${target} — ${label}`));
+  }
+  assert.match(renderSessionStep(session('027'), 0, {}, { ...context, supportOriginId: '052' }),
+    /data-return-from-support>Return to Session 052/);
+});
+
+test('the validator rejects invalid recovery links and listening pairs', () => {
+  const lessons = structuredClone(sessionCatalog);
+  lessons[1].readiness.stuck.choices[0].listening.pairIds.push('missing');
+  lessons[33].readiness.stuck.choices[0].revisits.push({ sessionId: '999', label: 'Missing' });
+  lessons[33].readiness.stuck.choices[1].revisits.push({ sessionId: '034', label: 'Same session' });
+  lessons[33].readiness.stuck.choices[2].revisits.push({ sessionId: '035', label: 'Future session' });
+  const { errors } = validateCurriculum({ sessions: lessons, ...context });
+  assert.deepEqual(errors.map(({ code }) => code), ['listening-pair-reference', 'reinforcement-session',
+    'reinforcement-revisit-order', 'reinforcement-revisit-order']);
 });

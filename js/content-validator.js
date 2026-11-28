@@ -390,6 +390,47 @@ export function validateCurriculum({ sessions = [], reinforcements = {}, music =
     for (const readiness of Object.values(session.readiness ?? {})) {
       for (const reference of readiness.reinforcementRefs ?? []) if (!reinforcements[reference]) errors.push(issue('reinforcement-reference', `${path}.readiness`, `Unknown reinforcement ${reference}.`));
     }
+    const stuck = session.readiness?.stuck;
+    const stuckPath = `${path}.readiness.stuck`;
+    const validateEarlier = (target, targetPath) => {
+      const earlier = ids.indexOf(target);
+      if (earlier < 0) errors.push(issue('reinforcement-session', targetPath, `Unknown revisit session ${target}.`));
+      else if (earlier >= index) errors.push(issue('reinforcement-revisit-order', targetPath, `Revisit session ${target} must come before ${session.id}.`));
+    };
+    if (stuck?.choices !== undefined) {
+      if (!Array.isArray(stuck.choices) || !stuck.choices.length) {
+        errors.push(issue('recovery-choices', `${stuckPath}.choices`, 'Provide at least one Stuck recovery choice.'));
+      } else for (const [choiceIndex, choice] of stuck.choices.entries()) {
+        const choicePath = `${stuckPath}.choices.${choiceIndex}`;
+        if (![choice?.label, choice?.instruction].every((text) => typeof text === 'string' && text.trim())) {
+          errors.push(issue('recovery-choice', choicePath, 'A recovery choice needs a label and a short action.'));
+        }
+        if (choice?.card && !reinforcements[choice.card]) {
+          errors.push(issue('reinforcement-reference', choicePath, `Unknown reinforcement ${choice.card}.`));
+        }
+        if (choice?.revisits !== undefined && !Array.isArray(choice.revisits)) {
+          errors.push(issue('reinforcement-revisit-options', choicePath, 'Revisits must be a list of labeled sessions.'));
+        }
+        for (const destination of Array.isArray(choice?.revisits) ? choice.revisits : []) {
+          if (typeof destination?.label !== 'string' || !destination.label.trim()) {
+            errors.push(issue('reinforcement-revisit-options', choicePath, 'Each recovery revisit needs a label.'));
+          }
+          validateEarlier(destination?.sessionId, choicePath);
+        }
+        if (choice?.listening) {
+          const { musicRef, pairIds } = choice.listening;
+          const set = music[musicRef];
+          if (set?.kind !== 'listening-set' || !Array.isArray(pairIds) || !pairIds.length ||
+            pairIds.some((pairId) => !set.pairs?.some(({ id }) => id === pairId))) {
+            errors.push(issue('listening-pair-reference', choicePath, 'Recovery listening needs valid pairs from a listening set.'));
+          }
+        }
+      }
+    } else {
+      const card = reinforcements[stuck?.reinforcementRefs?.[0]];
+      const fallback = stuck?.earlierSessionId ?? (!card?.revisitOptions && card?.earlierSessionId);
+      if (fallback) validateEarlier(fallback, stuckPath);
+    }
     if (!session.reflection?.understanding || !session.reflection?.playing) errors.push(issue('reflection', `${path}.reflection`, 'Understanding and playing reflection prompts are required.'));
     for (const flag of session.pedagogicalReview ?? []) warnings.push(issue('educator-review', `${path}.pedagogicalReview`, flag, 'pedagogical'));
   });

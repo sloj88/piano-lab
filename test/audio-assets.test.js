@@ -273,3 +273,13 @@ test('P03 practice and performance audio preserves count-ins, tempo, rests, hand
   };
   assert.ok(rms(20, 36) > rms(4, 20) * 1.6, 'Measures 5–8 should be clearly stronger than Measures 1–4 without asserting expressive quality');
 });
+
+test('the Stuck listening fallback plays two single sounds with a full silent gap', () => {
+  for (const [id, secondFrequency] of [['e003-pair-a', 261.63], ['e003-pair-b', 293.66]]) {
+    const wav = readFileSync(new URL(`../${assetCatalog[id].src}`, import.meta.url));
+    assert.equal(wavDuration(wav), 3);
+    assert.ok(Math.abs(estimateFrequency(wav, 0) - 261.63) < 3);
+    assert.ok(Math.abs(estimateFrequency(wav, 2) - secondFrequency) < 3);
+    assert.ok(wav.subarray(44 + 2 * SAMPLE_RATE, 44 + 4 * SAMPLE_RATE).every((byte) => byte === 0));
+  }
+});

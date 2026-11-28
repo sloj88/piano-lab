@@ -59,7 +59,7 @@ function listeningMarkup(block, context) {
     const first = pair.first.join('–');
     const second = pair.second.join('–');
     return `<article class="listening-card" data-audio-card data-listening-pair="${pair.id}" data-answer="${pair.answer}">
-      <p class="listening-title"><strong>Pair ${pair.id}</strong><span>Two groups of three notes</span></p>
+      <p class="listening-title"><strong>Pair ${pair.id}</strong><span>${pair.first.length === 1 ? 'Two single notes' : 'Two groups of three notes'}</span></p>
       <audio preload="metadata" src="${asset.src}" data-audio-id="${pair.audioRef}"></audio>
       ${audioButton(pair.audioRef, `Play pair ${pair.id}`, { label: `Pair ${pair.id}`, accessibleAction: `Play listening pair ${pair.id}` })}
       <p class="audio-status" role="status" aria-live="polite">Ready to play</p>
@@ -68,7 +68,7 @@ function listeningMarkup(block, context) {
         <button type="button" data-listening-answer="different" aria-pressed="false">Different</button>
       </fieldset>
       <button class="text-button reveal-answer" type="button" data-reveal-answer disabled>Reveal notes and answer</button>
-      <div class="listening-reveal" data-listening-reveal hidden><p><strong>${pair.answer === 'same' ? 'Same' : 'Different'}.</strong> ${first} / ${second}</p><p>Direction: ${pair.directions}.</p><p>Now play both groups on your physical piano.</p></div>
+      <div class="listening-reveal" data-listening-reveal hidden><p><strong>${pair.answer === 'same' ? 'Same' : 'Different'}.</strong> ${first} / ${second}</p>${pair.directions ? `<p>Direction: ${pair.directions}.</p>` : ''}<p>Now play both sounds or groups on your physical piano.</p></div>
     </article>`;
   }).join('')}</section>`;
 }
@@ -231,10 +231,24 @@ export function renderBlock(block, context) {
   }
 }
 
-export function renderReadinessGuidance(session, state, reinforcements) {
+function renderRevisitButtons(revisits) {
+  return revisits.map(({ sessionId, label }) =>
+    `<button class="text-button" type="button" data-revisit-session="${sessionId}">Revisit Session ${sessionId}${label ? ` — ${label}` : ''}</button>`).join('');
+}
+
+export function renderReadinessGuidance(session, state, reinforcements, context = {}) {
   const readiness = state.readiness;
   if (!readiness) return '<p class="readiness-guidance">Choose the description that best fits today. None of these choices locks your progress.</p>';
   const config = session.readiness[readiness];
+  if (readiness === 'stuck' && config.choices) {
+    return `<div class="reinforcement-card"><p><strong>Stuck:</strong> Pick one thing to make easier, or keep going when you choose.</p>
+      ${config.choices.map(({ label, instruction, card, revisits = [], listening }) => `
+        <details class="recovery-choice" name="stuck-recovery"><summary>${label}</summary><p>${instruction}</p>
+          ${listening ? listeningMarkup(listening, context) : ''}
+          ${renderRevisitButtons(revisits)}
+          ${card ? `<button class="text-button" type="button" data-reinforcement="${card}" data-reinforcement-kind="stuck">I tried this support</button>` : ''}
+        </details>`).join('')}</div>`;
+  }
   const reference = config.reinforcementRefs?.[0];
   const reinforcement = reference ? reinforcements[reference] : null;
   if (!reinforcement) return `<p class="readiness-guidance"><strong>${config.label}:</strong> ${config.guidance}</p>`;
@@ -242,8 +256,7 @@ export function renderReadinessGuidance(session, state, reinforcements) {
   const earlierSessionId = config.earlierSessionId ?? reinforcement.earlierSessionId;
   const options = readiness === 'stuck' && !config.earlierSessionId ? reinforcement.revisitOptions : undefined;
   const revisits = options ?? (earlierSessionId ? [{ sessionId: earlierSessionId }] : []);
-  const revisitButtons = revisits.map(({ sessionId, label }) =>
-    `<button class="text-button" type="button" data-revisit-session="${sessionId}">Revisit Session ${sessionId}${label ? ` — ${label}` : ''}</button>`).join('');
+  const revisitButtons = renderRevisitButtons(revisits);
   return `<div class="reinforcement-card"><p><strong>${config.label}:</strong> ${config.guidance}</p><h4>${reinforcement.title}</h4><p>${instruction}</p><button class="text-button" type="button" data-reinforcement="${reinforcement.id}" data-reinforcement-kind="${readiness}">I tried this support</button>${revisitButtons}</div>`;
 }
 
@@ -267,7 +280,7 @@ export function renderSessionEnding(session, state, reinforcements, context = {}
       <label><input type="checkbox" data-session-assessment="playing" ${state.playing ? 'checked' : ''}><span><strong>I can play it</strong><small>${session.reflection.playing}</small></span></label>
     </fieldset>
     <fieldset class="readiness-choices"><legend>What would help next?</legend>${readinessOptions}</fieldset>
-    <div data-readiness-guidance>${renderReadinessGuidance(session, state, reinforcements)}</div>
+    <div data-readiness-guidance>${renderReadinessGuidance(session, state, reinforcements, context)}</div>
     <p class="observable-outcome"><strong>Observable outcome:</strong> ${session.outcome}</p>
     <div class="keep-playing"><p class="eyebrow">Optional extension</p><h3>Keep Playing</h3><p>Stop after the core if that is enough today. These ideas are optional and are not required by the next session.</p>
     <ul>${session.keepPlaying.map((activity) => `<li>${activity}</li>`).join('')}</ul>${(session.keepPlayingBlocks ?? []).map((block) => renderBlock(block, context)).join('')}</div>
@@ -275,12 +288,15 @@ export function renderSessionEnding(session, state, reinforcements, context = {}
   </section>`;
 }
 
-export function renderSessionStep(session, stepIndex, state, { music, reinforcements, assets = {}, endOfCatalog = false }) {
+export function renderSessionStep(session, stepIndex, state, { music, reinforcements, assets = {}, endOfCatalog = false, supportOriginId }) {
   const step = session.steps[stepIndex];
   const stepAssessment = state.stepAssessments?.[step.id] ?? {};
   const blocks = step.blocks.map((block) => renderBlock(block, { music, assets, stepAssessment })).join('');
   const ending = stepIndex === session.steps.length - 1 ? renderSessionEnding(session, state, reinforcements, { music, assets, stepAssessment, endOfCatalog }) : '';
-  return `<header class="step-header"><p class="eyebrow">Session ${session.id} · ${session.type} · Step ${stepIndex + 1} of ${session.steps.length} · ${step.kicker}</p><h2>${step.title}</h2><p>${step.intro}</p><button class="step-help" type="button" data-ask-chatgpt>Ask ChatGPT about this step</button></header>${blocks}${ending}`;
+  const returnButton = supportOriginId && supportOriginId !== session.id
+    ? `<button class="text-button" type="button" data-return-from-support>Return to Session ${supportOriginId}</button>`
+    : '';
+  return `${returnButton}<header class="step-header"><p class="eyebrow">Session ${session.id} · ${session.type} · Step ${stepIndex + 1} of ${session.steps.length} · ${step.kicker}</p><h2>${step.title}</h2><p>${step.intro}</p><button class="step-help" type="button" data-ask-chatgpt>Ask ChatGPT about this step</button></header>${blocks}${ending}`;
 }
 
 export function renderStepNavigation(session, state) {

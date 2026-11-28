@@ -11,6 +11,7 @@ export const assetCatalog = {
   'e001-pair-b': { id: 'e001-pair-b', type: 'audio', src: 'assets/audio/e001-pair-b.wav' },
   'e001-pair-c': { id: 'e001-pair-c', type: 'audio', src: 'assets/audio/e001-pair-c.wav' },
   'e001-pair-d': { id: 'e001-pair-d', type: 'audio', src: 'assets/audio/e001-pair-d.wav' },
+  'e003-pair-a': audioAsset('e003-pair-a'), 'e003-pair-b': audioAsset('e003-pair-b'),
   'r002-a-pattern': audioAsset('r002-a-pattern'), 'r002-a-counted': audioAsset('r002-a-counted'),
   'r002-b-pattern': audioAsset('r002-b-pattern'), 'r002-b-counted': audioAsset('r002-b-counted'),
   'r002-c-pattern': audioAsset('r002-c-pattern'), 'r002-c-counted': audioAsset('r002-c-counted'),
@@ -216,7 +217,14 @@ const sliceBSessions = () => [
     readiness: {
       ready: { label: 'Ready', guidance: 'Continue when you choose, or invent one more four-note shape.' },
       practicing: { label: 'Practicing', guidance: 'Trace one contour and say each direction before playing.', reinforcementRefs: ['RF-READ-1'] },
-      stuck: { label: 'Stuck', guidance: 'Compare only two large noteheads, then move between C and D.', reinforcementRefs: ['RF-READ-1'] }
+      stuck: {
+        label: 'Stuck', guidance: 'Choose one place to start again.', reinforcementRefs: ['RF-READ-1'],
+        choices: [
+          { label: 'I lose the starting key', instruction: 'Find one two-black-key group. Touch C to its left or E to its right. Check the start printed with your contour card.', card: 'RF-KG-1', revisits: [{ sessionId: '001', label: 'Find C and E' }] },
+          { label: 'I lose the direction', instruction: 'Read only the first two notes of Contour A. Start on middle C and press it once for each notehead at the same height.', card: 'RF-READ-1' },
+          { label: 'I cannot match the sound to the card yet', instruction: 'Listen for just the first two sounds. Ask whether they stay the same or change before comparing all four notes.', card: 'RF-EAR-1', revisits: [{ sessionId: '002', label: 'Same or different' }] }
+        ]
+      }
     },
     reinforcementRefs: ['RF-READ-1', 'RF-EAR-1'],
     pedagogicalReview: ['Session 007 contour-reading language and neutral-staff presentation require qualified piano-teacher review.']
@@ -307,7 +315,7 @@ const session002Steps = [
     id: 'review-the-gap', title: 'Choose what to revisit', kicker: 'Name the next useful step',
     intro: 'A specific difficulty gives you a useful practice target.',
     blocks: [
-      { type: 'practice', phase: 'try', instruction: 'Play one revealed pair on your physical piano. Then name the main challenge: remembering the keyboard rule, hearing the change, or moving your fingers.', hint: 'If listening feels unclear, compare only C then C with C then D. Look at the keys after you answer.' },
+      { type: 'practice', phase: 'try', instruction: 'Play one revealed pair on your physical piano. Then name the main challenge: remembering the keyboard rule, hearing the change, or moving your fingers.', hint: 'If listening feels unclear, choose the single-note listening option in the Stuck check-in below.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you explain Same and Different, and can you use your piano to check what you heard?', legacySelfCheck: true }
     ]
   }
@@ -1221,6 +1229,16 @@ const session024Steps = [
   }
 ];
 
+
+const chapterOneReviewChoices = [
+  { label: 'I cannot find a key', instruction: 'Find one two-black-key group and touch the C immediately to its left. Confirm which C it is before playing.', card: 'RF-KG-1', revisits: [{ sessionId: '001', label: 'Find C' }] },
+  { label: 'Moving my fingers feels difficult', instruction: 'Play only the first two notes with one hand, then release. Use a smaller span if needed.', card: 'RF-RH-1', revisits: [{ sessionId: '001', label: 'Right-hand setup' }, { sessionId: '011', label: 'Left-hand setup' }] },
+  { label: 'I lose my place on the staff', instruction: 'Find one familiar note on the staff and match it to its key. Add one neighboring note if comfortable.', card: 'RF-READ-1', revisits: [{ sessionId: '008', label: 'Treble' }, { sessionId: '013', label: 'Bass' }] },
+  { label: 'I lose the count', instruction: 'Say four even counts and tap only the note starts in one bar.', card: 'RF-RHY-3', revisits: [{ sessionId: '017', label: 'Count through silence' }] },
+  { label: 'I am unsure what I heard', instruction: 'Replay once and listen to just the first sound in each group.', card: 'RF-EAR-1', revisits: [{ sessionId: '002', label: 'Short listening comparisons' }] },
+  { label: 'The piece breaks down', instruction: 'Practise only the hand change or one measure that stops you. Play the preceding measure into it when ready.', card: 'RF-FINAL-1', revisits: [{ sessionId: '021', label: 'Build Across the Keys' }] }
+];
+
 const sliceESessions = () => [
   {
     id: '021', title: 'Build the Chapter Piece', summary: 'Prepare Across the Keys in sections and isolate its Measure 6–7 hand change.', type: 'Practice', chapter: 1,
@@ -1243,7 +1261,7 @@ const sliceESessions = () => [
     objective: 'Retrieve landmarks, rhythm, reading, listening, M001, and a P03 excerpt before prompts appear.', prerequisites: ['022'], duration: { min: 10, max: 15 }, steps: session023Steps,
     musicRefs: ['E001', 'N002-B', 'N004-B', 'R003-C', 'N003-D', 'N005-D', 'M001-METERED', 'P03'], assetRefs: ['e001-pair-d'], outcome: 'Demonstrates retained foundations and names one specific reinforcement target with evidence.',
     reflection: { understanding: 'I can name the least secure idea without turning it into a grade.', playing: 'I can name the least secure physical task and its short repair.' }, keepPlaying: ['Shuffle the challenge order and try again later.', 'Play P01 and P02 as a mini-review.'],
-    readiness: { ready: { label: 'Ready', guidance: 'Continue when you choose; hints used are information, not failure.' }, practicing: { label: 'Practicing', guidance: 'Use the linked support for one selected skill, not the whole challenge again.', reinforcementRefs: ['RF-FINAL-2'] }, stuck: { label: 'Stuck', guidance: 'Reveal answers and revisit the earliest missing prerequisite.', reinforcementRefs: ['RF-READ-1'], earlierSessionId: '007' } },
+    readiness: { ready: { label: 'Ready', guidance: 'Continue when you choose; hints used are information, not failure.' }, practicing: { label: 'Practicing', guidance: 'Use the linked support for one selected skill, not the whole challenge again.', reinforcementRefs: ['RF-FINAL-2'] }, stuck: { label: 'Stuck', guidance: 'Choose one short repair below.', choices: chapterOneReviewChoices } },
     reinforcementRefs: ['RF-KG-1', 'RF-READ-2', 'RF-BASS-1', 'RF-REST-1', 'RF-TREBLE-1', 'RF-BASS-2', 'RF-EAR-1', 'RF-PHRASE-1', 'RF-FINAL-2'], pedagogicalReview: ['Challenge difficulty, reveal timing, and selected P03 excerpt require qualified piano-teacher and accessibility review.']
   },
   {
@@ -1251,7 +1269,7 @@ const sliceESessions = () => [
     objective: 'Demonstrate integrated Chapter 01 musicianship and make an evidence-based next-step choice.', prerequisites: ['001'], duration: { min: 14, max: 14 }, steps: session024Steps,
     musicRefs: ['K001', 'K002', 'E001', 'N002-A', 'N004-A', 'N003-E', 'N005-E', 'R004-E', 'P03'], assetRefs: ['e001-pair-d', 'p03-performance'], outcome: 'Demonstrates the integrated milestone or identifies one specific reinforcement next step for an unfinished behavior.',
     reflection: { understanding: 'I can name an idea I explain without help.', playing: 'I can name a musical behavior I demonstrate consistently.' }, keepPlaying: ['Perform P01, P02, and P03 as a three-piece mini-recital, pausing to reset between pieces.'],
-    readiness: { ready: { label: 'Ready', guidance: 'Complete Chapter 01 and continue when you choose.' }, practicing: { label: 'Practicing', guidance: 'Complete the chapter while choosing one skill for a later revisit.', reinforcementRefs: ['RF-FINAL-2'] }, stuck: { label: 'Stuck', guidance: 'Complete the chapter if you choose and revisit the earliest missing prerequisite.', reinforcementRefs: ['RF-READ-1'], earlierSessionId: '007' } },
+    readiness: { ready: { label: 'Ready', guidance: 'Complete Chapter 01 and continue when you choose.' }, practicing: { label: 'Practicing', guidance: 'Complete the chapter while choosing one skill for a later revisit.', reinforcementRefs: ['RF-FINAL-2'] }, stuck: { label: 'Stuck', guidance: 'Choose one short repair below.', choices: chapterOneReviewChoices } },
     reinforcementRefs: ['RF-KG-1', 'RF-RH-1', 'RF-LH-1', 'RF-READ-2', 'RF-BASS-1', 'RF-RHY-3', 'RF-EAR-1', 'RF-FINAL-2'], pedagogicalReview: ['The integrated milestone, approximately 14-minute pacing, accessibility, and all performance expectations require qualified piano-teacher and accessibility review.']
   }
 ];
@@ -1373,7 +1391,14 @@ export const sessionCatalog = [
     readiness: {
       ready: { label: 'Ready', guidance: 'Continue when you choose, repeat for enjoyment, or try Keep Playing.' },
       practicing: { label: 'Practicing', guidance: 'Repeat one focused movement, then check in again.', reinforcementRefs: ['RF-RH-1'] },
-      stuck: { label: 'Stuck', guidance: 'Make the task smaller and return to one dependable keyboard landmark.', reinforcementRefs: ['RF-KG-1'] }
+      stuck: {
+        label: 'Stuck', guidance: 'Choose the smallest helpful action.',
+        choices: [
+          { label: 'I cannot find C', instruction: 'Point to one group of two black keys. Touch the white key just to its left. If the problem is which C you hear, repeat the instrument check in the Find C step.', card: 'RF-KG-1' },
+          { label: 'My first key press feels awkward', instruction: 'With a comfortable finger, press one key and release. Let the hand come away and take a break before trying again.', card: 'RF-RH-1' },
+          { label: 'Moving between keys feels difficult', instruction: 'Try only C–D–C with fingers 1–2–1 and a freely moving wrist. Release your hand after one try.', card: 'RF-RH-1' }
+        ]
+      }
     },
     reinforcementRefs: ['RF-KG-1', 'RF-RH-1'],
     pedagogicalReview: ['Session 001 technique language and fingering remain subject to qualified piano-teacher review.']
@@ -1383,14 +1408,21 @@ export const sessionCatalog = [
     type: 'Review', chapter: 1,
     objective: 'Retrieve Session 001 landmarks and distinguish tiny pitch patterns that are the same or different.',
     prerequisites: ['001'], duration: { min: 10, max: 15 }, steps: session002Steps,
-    musicRefs: ['M001', 'E001'], assetRefs: ['keyboard-c3-c5', 'e001-pair-a', 'e001-pair-b', 'e001-pair-c'],
+    musicRefs: ['M001', 'E001', 'E003'], assetRefs: ['keyboard-c3-c5', 'e001-pair-a', 'e001-pair-b', 'e001-pair-c', 'e003-pair-a', 'e003-pair-b'],
     outcome: 'Restarts the first melody independently and correctly distinguishes at least two of three pairs after optional replay.',
     reflection: { understanding: 'I know what same and different mean for a note pattern.', playing: 'I can find the notes and check a heard pattern on my piano.' },
     keepPlaying: ['Start the first melody on another C using the same white-key shape.', 'Describe whether the new version sounds higher or lower.'],
     readiness: {
       ready: { label: 'Ready', guidance: 'Continue when you choose, or compare the melody from another C.' },
       practicing: { label: 'Practicing', guidance: 'Replay one missed pair, then play both versions slowly.', exercise: 'Replay one missed pair, sing or hum its direction if comfortable, and play each version slowly.', reinforcementRefs: ['RF-EAR-1'] },
-      stuck: { label: 'Stuck', guidance: 'Make the comparison smaller with two single notes.', exercise: 'Compare only two single notes: C then C, followed by C then D. Say “same key” or “different key,” then look at the keys.', reinforcementRefs: ['RF-EAR-1'], earlierSessionId: '001' }
+      stuck: {
+        label: 'Stuck', guidance: 'Choose one thing to make easier.',
+        choices: [
+          { label: 'The two sounds are hard to compare', instruction: 'Start with one pair below. Listen to its two single notes, choose Same or Different, then reveal and check. Replay if useful.', card: 'RF-EAR-1', listening: { musicRef: 'E003', pairIds: ['A', 'B'] } },
+          { label: 'I cannot find the key', instruction: 'Find a two-black-key group, then touch the white key to its left.', card: 'RF-KG-1', revisits: [{ sessionId: '001', label: 'Find C' }] },
+          { label: 'I lose the melody when I start playing', instruction: 'Use just the first two notes and release. Open the first melody in Session 001 when you want to check.', card: 'RF-RH-1', revisits: [{ sessionId: '001', label: 'First melody' }] }
+        ]
+      }
     },
     reinforcementRefs: ['RF-KG-1', 'RF-EAR-1'],
     pedagogicalReview: ['Session 002 listening recordings and pitch-comparison pacing require qualified piano-teacher review.']

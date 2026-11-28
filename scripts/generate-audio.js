@@ -191,8 +191,8 @@ export function generateListeningAudio(outputDirectory, voiceDirectory = resolve
     return decodeCountWav(readFileSync(path), path);
   });
   mkdirSync(outputDirectory, { recursive: true });
-  for (const pair of musicLibrary.E001.pairs) {
-    const filename = `e001-pair-${pair.id.toLowerCase()}.wav`;
+  for (const pair of [...musicLibrary.E001.pairs, ...musicLibrary.E003.pairs]) {
+    const filename = `${pair.audioRef}.wav`;
     writeFileSync(resolve(outputDirectory, filename), encodeWav(synthesizePair(pair)));
   }
   for (const suffix of ['A', 'B', 'C', 'D']) {
