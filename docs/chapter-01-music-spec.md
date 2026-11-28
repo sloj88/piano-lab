@@ -309,7 +309,7 @@ Typeset on paired treble and bass staves. The inactive staff contains one center
 5. Connect Measures 1–4, then Measures 5–8. Finally play all eight after a four-count.
 6. Add soft/strong contrast only after the hand changes and durations are dependable.
 
-The final piece uses only skills introduced by Session 020. Measure 7 is the single highest-coordination moment and receives isolated practice in Session 021. It contains a hand change but not simultaneous hands.
+Session 021 teaches written bass G3 before the piece preview. Use the existing bass F3 landmark to find the next space up, and map it to the next white key right with LH finger 1. Then practise the measure 6 C3–E3–G3 skips with LH 5–3–1 and the release back to C3 before joining measures 6–7. Measure 7 is the single highest-coordination moment and receives isolated practice in Session 021. It contains a hand change but not simultaneous hands.
 
 Reference audio is required for the polished target, but it should be offered after score preview. Provide: (1) rhythm plus count at 52 bpm, (2) hands/phrases separately at 52 bpm, and (3) a complete musical performance at 60–64 bpm. A moving beat cursor is useful but optional.
 

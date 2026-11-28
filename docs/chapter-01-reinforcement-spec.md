@@ -201,7 +201,7 @@ Completing a reinforcement card may be recorded as a helpful event, but it must 
 
 - **Relevant sessions:** Seed 021; return 022–024.
 - **Short repeat:** Choose one two-measure unit from P03. Tap/count it, play each involved hand alone, then play the unit once in context.
-- **Simpler prerequisite:** For Measures 6–7, tap hand labels only: “LH” on beat 1 of M7, wait on beat 2, “RH, RH” on beats 3–4. Then use only C3/C4/D4.
+- **Simpler prerequisite:** For measure 6, use the written F-to-G bridge in Session 021. Play C3–E3–G3 with LH 5–3–1 and release G before returning to C3. For measure 7 alone, start with the hand cues and the silent second beat.
 - **Readiness indicator:** Plays Measures 1–4 and 5–8 separately and can name the specific measure/transition needing work.
 - **Later review:** Full performances in 022 and 024; targeted no-hint excerpt in 023.
 

@@ -150,7 +150,7 @@ export const reinforcementCatalog = {
   'RF-FINAL-1': {
     id: 'RF-FINAL-1', title: 'Build Across the Keys in sections', sessions: ['021', '022', '023', '024'],
     repeat: 'Choose one two-measure unit from P03. Tap and count it, play each involved hand alone, then play the unit once in context.',
-    prerequisite: 'For Measures 6–7, tap hand labels only: LH on beat 1 of Measure 7, wait on beat 2, RH on beats 3 and 4. Then use only C3, C4, and D4.',
+    prerequisite: 'If measure 6 is hard to read, find written F and the G space just above it in Session 021. Try the left-hand C, E, G and release G before returning to lower C. For measure 7 alone, count left, rest, right, right.',
     readiness: 'You can play Measures 1–4 and 5–8 separately and name the specific measure or transition needing work.',
     earlierSessionId: '021'
   },

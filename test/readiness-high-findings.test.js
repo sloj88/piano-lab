@@ -44,3 +44,14 @@ test('Session 001 sets up a stable instrument before playing and offers a smalle
   assert.match(render('001', 4), /That is enough for a first try/);
   assert.doesNotMatch(fingers + reinforcementCatalog['RF-RH-1'].prerequisite, /keep your wrist level|Lift only|without moving the wrist/);
 });
+
+test('Session 021 teaches the bass G landmark before previewing Across the Keys', () => {
+  const preview = render('021', 0);
+  assert.match(preview, /space just above F[\s\S]+Find written bass G from F[\s\S]+Across the Keys/);
+  assert.ok(session('021').prerequisites.includes('013'));
+  const bass = musicLibrary.P03.measures[5].staves.bass.events;
+  assert.deepEqual(bass.map(({ pitch, finger, beats }) => [pitch, finger, beats]), [['C3', 5, 1], ['E3', 3, 1], ['G3', 1, 2]]);
+  assert.equal(musicLibrary.P03.measures[6].staves.bass.events[0].pitch, 'C3');
+  const preparation = session('021').steps.findIndex(({ id }) => id === 'prepare-each-hand');
+  assert.match(render('021', preparation), /Hold G for beats 3 and 4[\s\S]+Release G as the next 1 arrives/);
+});

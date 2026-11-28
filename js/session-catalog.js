@@ -1026,6 +1026,9 @@ const session021Steps = [
     intro: 'Read the plan before hearing a complete performance: one hand sounds at a time, with one within-measure change in Measure 7.',
     blocks: [
       { type: 'text', phase: 'explain', paragraphs: ['Building a piece means solving small parts before asking for a full performance. Preview the score, tap its rhythm, prepare each hand, and isolate the hand change.', 'Measures 1–4 are soft (<em>p</em>). Measures 5–8 are strong (<em>f</em>), warm and never forced. No notes sound simultaneously.'] },
+      { type: 'text', phase: 'demonstrate', paragraphs: ['Find bass F on the fourth line from the bottom. Written bass G (G3) is in the space just above F. On the piano, G is the white key immediately to the right of F. Use left-hand finger 2 on F and thumb (1) on G. Let the hand adjust comfortably.'] },
+      { type: 'notation', musicRefs: ['C02-028'], options: { measureIndexes: [0], sectionTitle: 'Find written bass G from F', showLabels: true, showAllFingers: true } },
+      { type: 'practice', phase: 'try', instruction: 'Point to F and G on the bass staff, then play them once with your left hand. Let your fingers release before returning to lower C.', hint: 'Look for G in a space, one step above the F line. On the keys that step goes right.' },
       { type: 'notation', musicRefs: ['P03'], options: { measureNumbers: true, showEntranceFingers: true, enlarge: true, caption: 'Measures 1–4 form the first section; Measures 5–8 form the second. RH and LH labels mark every approved entrance.' } },
       { type: 'practice', phase: 'try', instruction: 'Point to every RH and LH entrance, the quarter rest in Measure 7, and the p/f plan before playing.', hint: 'Entrances appear in Measures 1, 3, 5, 6, and twice in Measure 7.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you explain the hand order and where the two sections divide?', legacySelfCheck: true }
@@ -1046,6 +1049,8 @@ const session021Steps = [
     id: 'prepare-each-hand', title: 'Prepare RH, then LH', kicker: 'Hands separately within the piece',
     intro: 'Practice only the measures assigned to one hand before reconnecting the conversation.',
     blocks: [
+      { type: 'notation', musicRefs: ['P03'], options: { measureIndexes: [5], sectionTitle: 'Across the Keys · left-hand start of the join', measureNumbers: true, caption: 'Measure 6 uses lower C, E and bass G.' } },
+      { type: 'practice', phase: 'try', instruction: 'Try measure 6 by itself. Play lower C with finger 5, skip one white key to E with 3, then skip one to G with 1. Hold G for beats 3 and 4. Release G as the next 1 arrives and play lower C with finger 5. Let your hand move back freely. You can pause between tries.', hint: 'Try just releasing G and returning to lower C slowly first. Let your unused fingers rest easily.' },
       { type: 'practice', phase: 'try', instruction: 'Play RH Measures 1–2 and 5. Then play RH beats 3–4 of Measure 7 through Measure 8. Reset and play LH Measures 3–4 and 6, then only beat 1 of Measure 7.', hint: 'Use the visible entrance fingers. The waiting hand stays easy near its keys and never joins.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can each hand find all of its notes without the other hand sounding?', legacySelfCheck: true }
     ]
@@ -1214,8 +1219,8 @@ const session024Steps = [
 const sliceESessions = () => [
   {
     id: '021', title: 'Build the Chapter Piece', summary: 'Prepare Across the Keys in sections and isolate its Measure 6–7 hand change.', type: 'Practice', chapter: 1,
-    objective: 'Prepare P03 in two four-measure sections and improve the Measure 6–7 transition.', prerequisites: ['017', '018', '019', '020'], duration: { min: 10, max: 15 }, steps: session021Steps,
-    musicRefs: ['P03'], assetRefs: ['p03-rhythm-count', 'p03-sections'], outcome: 'Plays both four-measure sections separately and improves a specifically identified transition.',
+    objective: 'Prepare P03 in two four-measure sections and improve the Measure 6–7 transition.', prerequisites: ['013', '016', '017', '018', '019', '020'], duration: { min: 10, max: 15 }, steps: session021Steps,
+    musicRefs: ['C02-028', 'P03'], assetRefs: ['p03-rhythm-count', 'p03-sections'], outcome: 'Plays both four-measure sections separately and improves a specifically identified transition.',
     reflection: { understanding: 'I can explain why isolating a difficult place helps.', playing: 'I can name which measure is ready, practicing, or stuck.' }, keepPlaying: ['Practice starting from Measure 5.', 'Practice starting from Measure 7 so the piece does not depend on its beginning.'],
     readiness: { ready: { label: 'Ready', guidance: 'Continue when you choose after both sections have had a calm attempt.' }, practicing: { label: 'Practicing', guidance: 'Repeat only the named measure plus one neighbor.', reinforcementRefs: ['RF-FINAL-1'] }, stuck: { label: 'Stuck', guidance: 'Remove pitch and tap Measures 6–7 with hand labels.', reinforcementRefs: ['RF-FINAL-1'], earlierSessionId: '017' } },
     reinforcementRefs: ['RF-RHY-3', 'RF-HANDS-1', 'RF-REST-1', 'RF-DYN-1', 'RF-PHRASE-1', 'RF-FINAL-1'], pedagogicalReview: ['P03 engraving, fingerings, dynamics, target tempos, section plan, and Measure 6–7 transition require qualified piano-teacher review.']
