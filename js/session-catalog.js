@@ -630,6 +630,7 @@ const session010Steps = [
     id: 'repair-and-replay', title: 'Repair one measure and replay', kicker: 'Practice a specific place',
     intro: 'One named repair is more useful than judging the whole performance.',
     blocks: [
+      { type: 'notation', musicRefs: ['P01'], options: { measureNumbers: true, showStartingFinger: true, enlarge: true } },
       { type: 'practice', phase: 'try', instruction: 'Choose one measure to revisit. Count it, play it slowly once, then add the next measure or replay the piece if useful.', hint: 'If the whole piece feels too large, prepare and play only Measures 1–2 today.' },
       { type: 'audio-reference', title: 'Reference performances', collapsed: true, summary: 'Hear after my try', tracks: [{ assetRef: 'p01-practice', label: 'Play the practice version at 56 bpm' }, { assetRef: 'p01-musical', label: 'Play the faster reference at 64 bpm' }], transcript: 'Both recordings use the same notes and tone settings after a spoken four-count. The faster reference changes the pace. For a change in loudness within a phrase, compare the models in Session 020.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you show your preview method and complete the phrase with a recognizable ending?', legacySelfCheck: true }
@@ -867,6 +868,7 @@ const session016Steps = [
     id: 'play-two-hand-conversation', title: 'Play the complete conversation', kicker: 'Change hands by measure',
     intro: 'Practice each hand change, then keep the musical thread through all four measures.',
     blocks: [
+      { type: 'notation', musicRefs: ['P02'], options: { measureNumbers: true, showEntranceFingers: true, enlarge: true } },
       { type: 'practice', phase: 'try', instruction: 'Practice the Measure 1→2 and Measure 3→4 changes. Then count four and play all of Hello, Down There at a comfortable 52–60 bpm. Repair one transition and replay.', hint: 'If needed, play Measure 1, count one full silent four-beat measure with both hands prepared, then play Measure 2.' },
       { type: 'audio-reference', title: 'Reference performances', collapsed: true, summary: 'Hear after my try', tracks: [{ assetRef: 'p02-practice', label: 'Play the practice version at 52 bpm' }, { assetRef: 'p02-musical', label: 'Play the faster reference at 60 bpm' }], transcript: 'Four-count, then RH Measure 1, LH Measure 2, RH Measure 3, and LH Measure 4. No notes sound simultaneously.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you follow top/right and bottom/left staves and change hands while the count continues?', legacySelfCheck: true }

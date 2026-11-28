@@ -716,6 +716,8 @@ Use 14 minutes as a planning estimate. Set one attempt per activity and pause at
 - **Stuck:** Use the reinforcement map to find the earliest prerequisite; prior completion and current position remain intact.
 - **Keep Playing:** Perform P01, P02, and P03 as a three-piece mini-recital with pauses to reset.
 
+The repair in Session 010 and performance in Session 016 keep the full score alongside the action. The enlarged view and optional reference remain available.
+
 ## Coherence validation
 
 ### Skill-order audit

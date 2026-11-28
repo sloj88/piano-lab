@@ -24,3 +24,17 @@ test('the one-bar milestone attempt uses the authored hold and rest and keeps it
   assert.doesNotMatch(visible, /pitch-label|C4 half|class="beat-grid"/);
   assert.match(reveal, /C4 half/);
 });
+
+test('each practice score is visible before optional playback on its work screen', () => {
+  const points = [
+    ['010', 'repair-and-replay', 'Three-Step Walk', 'p01-practice'],
+    ['016', 'play-two-hand-conversation', 'Hello, Down There', 'p02-practice']
+  ];
+  for (const [id, step, title, asset] of points) {
+    const html = render(id, step);
+    assert.match(html, new RegExp(`<figure class="score-figure[^"]*">.*?<svg[^>]+aria-label="${title}`, 's'));
+    assert.match(html, /tabindex="0" aria-label="Scrollable (?:paired-staff )?music notation"/);
+    assert.match(html, /Open an enlarged score/);
+    assert.match(html, new RegExp(`<details class="audio-details">.*?data-audio-id="${asset}"`, 's'));
+  }
+});
