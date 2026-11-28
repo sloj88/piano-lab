@@ -3,7 +3,7 @@ export const reinforcementCatalog = {
     id: 'RF-KG-1',
     title: 'Keyboard groups and C landmarks',
     sessions: ['001', '002'],
-    repeat: 'Find three groups of two black keys. For each, point to the white key immediately left and say “C.” Return to the middle C confirmed in Session 001 and play it once. Recheck the register if you changed instruments.',
+    repeat: 'Find a complete group of two black keys with a white key immediately to its left. Point to that C. Try another group if available. Play your confirmed middle C if it is present, and recheck the register if you changed instruments.',
     prerequisite: 'Cover most of the keyboard so only one two-black-key group and nearby white keys remain. Touch the group, slide to its left edge, and point to C without playing.',
     readiness: 'You can find C beside two different two-black-key groups without counting white keys from an end.',
     earlierSessionId: null

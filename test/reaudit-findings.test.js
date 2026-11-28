@@ -38,3 +38,27 @@ test('each practice score is visible before optional playback on its work screen
     assert.match(html, new RegExp(`<details class="audio-details">.*?data-audio-id="${asset}"`, 's'));
   }
 });
+
+test('keyboard setup scopes the landmark and permits a smaller or deferred physical action', () => {
+  const setup = render('001', 'find-c');
+  assert.match(setup, /complete group.*two black keys.*when the white key|complete group.*two black keys.*When the white key/s);
+  assert.match(setup, /highest C of an 88-key piano has no black keys to its right/);
+  assert.match(setup, /88-key acoustic piano, middle C is the fourth C from the left/);
+  assert.match(setup, /Before playing, check.*If C3 is missing, play only your confirmed C4/s);
+  assert.match(setup, /If C4 is unavailable or uncertain, practise finding a C.*ask for help/s);
+  assert.match(render('002', 'retrieve-landmarks'), /second group if your keyboard has one/);
+  assert.doesNotMatch(setup, /Every C on the keyboard follows this rule/);
+});
+
+test('keyboard diagram names describe visible relationships and keep hint diagrams folded', () => {
+  assert.match(render('001', 'discover-keyboard'), /role="img" aria-label="Piano keyboard diagram\. Complete black-key groups alternate between two and three\./);
+  assert.match(render('001', 'find-c'), /aria-label="[^"]+Middle C \(C4\) is the white key just left of a complete two-black-key group/);
+  const first = session('001').steps.find(({ blocks }) => blocks.some(({ labels }) => labels === 'fingers'));
+  assert.match(render('001', first.id), /aria-label="[^"]+C thumb 1.*G little finger 5/);
+  const lower = session('011').steps[0];
+  assert.match(render('011', lower.id), /aria-label="[^"]+Lower C \(C3\) is the next C to the left of middle C \(C4\)/);
+  assert.match(render('011', 'place-release-reset'), /aria-label="[^"]+C little finger 5.*G thumb 1/);
+  const retrieval = render('002', 'retrieve-landmarks');
+  assert.doesNotMatch(retrieval.split('<details>')[0], /role="img"/);
+  assert.match(retrieval, /<details><summary>Need a hint\?<\/summary>.*?role="img".*?C4/s);
+});

@@ -51,7 +51,7 @@ The learner should sit at a height and distance that allow the forearms to feel 
 
 **Instructional explanation**
 
-> The long keyboard is made from one small pattern repeated many times. The black keys come in groups of two and three. These groups are landmarks. Find two black keys: the white key immediately to their left is C. Middle C is the C nearest the middle of a standard piano; on a smaller keyboard it may sit a little away from the physical center.
+> The long keyboard is made from one small pattern repeated many times. The black keys come in groups of two and three. These groups are landmarks. Find a complete group of two black keys with a white key immediately to its left. That white key is C. Cropped keyboard edges can omit part of a group. Middle C is the fourth C on a standard 88-key acoustic piano. On a shorter keyboard, confirm sounding C4 from its range and settings or a known pitch. Check that C3 exists before using it, and use C4 alone if C3 is unavailable.
 >
 > Starting on middle C, the next white keys to the right are D, E, F, and G. Right-hand fingers are numbered from thumb to little finger: 1, 2, 3, 4, 5. Rest those fingers on C, D, E, F, G. Your first melody is C–D–E–G–E–D–C, using 1–2–3–5–3–2–1.
 
@@ -59,8 +59,8 @@ The learner should sit at a height and distance that allow the forearms to feel 
 
 **Core physical exercise**
 
-1. Point to two groups of two black keys and two groups of three on the instrument.
-2. Find C beside two different two-black-key groups; then find C4.
+1. Point to complete groups of two and three black keys. Use the diagram to compare an unavailable group.
+2. Find C beside a complete two-key group. Confirm C4, and check whether C3 is present before attempting the two-register exercise.
 3. Play C4–G4 one key at a time while saying the names.
 4. Place RH 1–5 on C4–G4. Release, shake out gently, and reset if the wrist or shoulder tightens.
 5. Play one K001 ascent and descent at any calm speed.
