@@ -51,3 +51,6 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:30px max(28px
 @media(prefers-reduced-motion:reduce){.motion-key,.motion-arm{animation:none}}
 
 .grand-staff-brace { fill: none; stroke: #203a35; stroke-width: 2; }
+
+.score-short-rows{margin-top:12px}
+.score-short-rows .score-scroll{min-width:0}

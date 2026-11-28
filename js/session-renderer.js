@@ -73,6 +73,18 @@ function listeningMarkup(block, context) {
   }).join('')}</section>`;
 }
 
+function shortScoreRows(example, options) {
+  const rows = [];
+  for (let start = 0; start < example.measures.length; start += 2) {
+    const measures = example.measures.slice(start, start + 2).map((measure, index) => ({
+      ...measure, displayNumber: measure.displayNumber ?? start + index + 1
+    }));
+    const title = `${example.title} · Bars ${measures[0].displayNumber}–${measures.at(-1).displayNumber}`;
+    rows.push(scoreMarkup({ ...example, title, measures }, { ...options, shortRow: true }));
+  }
+  return `<details class="score-short-rows"><summary>Open the score in short rows</summary><p>Place the screen where you can read it comfortably. Set up the next two bars before you start that section.</p>${rows.join('')}</details>`;
+}
+
 function notationMarkup(block, context) {
   const examples = block.musicRefs.map((reference, index) => {
     const example = context.music[reference];
@@ -93,7 +105,8 @@ function notationMarkup(block, context) {
     const visible = block.options?.hiddenUntilReveal ? '' : score;
     const hiddenScore = block.options?.hiddenUntilReveal ? `<details class="score-reveal"><summary>${block.options.revealLabel ?? 'Reveal the score and counts'}</summary>${score}${beatGrid}</details>` : reveal;
     const enlarged = block.options?.enlarge && !block.options.hiddenUntilReveal ? `<details class="score-enlarge"><summary>Open an enlarged score</summary>${renderScore(example, { ...block.options, enlarged: true })}</details>` : '';
-    return `<article class="notation-card"><h4>${example.title}</h4>${visible}${hiddenScore}${enlarged}</article>`;
+    const shortRows = block.options?.shortRows ? shortScoreRows(example, block.options) : '';
+    return `<article class="notation-card"><h4>${example.title}</h4>${visible}${shortRows}${hiddenScore}${enlarged}</article>`;
   }).join('')}</section>`;
 }
 

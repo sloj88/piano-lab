@@ -119,7 +119,7 @@ function readingDescription(example, clef) {
 export function scoreMarkup(example, options = {}) {
   const clef = example.notation?.clef ?? 'treble';
   const lead = clef === 'treble' ? TREBLE_LEAD : clef === 'bass' ? BASS_LEAD : NEUTRAL_LEAD;
-  const measureWidth = options.enlarged ? 180 : MEASURE_WIDTH;
+  const measureWidth = options.shortRow ? 100 : options.enlarged ? 180 : MEASURE_WIDTH;
   const width = lead + example.measures.length * measureWidth + 12;
   const hasDynamic = example.measures.some((measure) => measure.dynamic);
   const dynamicY = options.showLabels ? 135 : 114;

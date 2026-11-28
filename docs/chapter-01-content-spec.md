@@ -687,6 +687,8 @@ Point to the centered rest on the lower staff while the learner counts “1, 2, 
 
 ### 024 — Chapter 01 Milestone · Play
 
+Use 14 minutes as a planning estimate. Set one attempt per activity and pause at section changes. A small walk with each hand, one new clef line, one mixed-rhythm bar, one same/different choice, and one four-measure piece section keep the milestone representative. The remaining cards and longer performances can follow on a revisit. Proceed to reflection even if a part is unfinished. Sessions 021–023 likewise start with a section or one selected challenge. Session 022 offers the score on the first attempt and keeps replay after the first repair optional.
+
 - **Primary objective:** Demonstrate integrated beginner musicianship and make an evidence-based next-step choice.
 - **Prerequisites:** The learner chooses when to attempt; Session 023 is recommended, not a gate.
 - **Music references:** K001, K002, E001, N002/N004, N003/N005, R004, and P03.

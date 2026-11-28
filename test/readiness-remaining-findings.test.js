@@ -92,3 +92,29 @@ test('early practice names a small first attempt and useful optional work in all
   assert.match(render('006', 'echo-method'), /count-in: four even beats/);
   assert.match(render('008', lesson('008').steps[0].id), /ledger line.*short line/);
 });
+
+test('milestones retain representative tasks, manageable attempts and reflective stopping points', () => {
+  assert.match(render('022', 'first-complete-run'), /Measures? 1.*choose one four-measure section/s);
+  assert.match(render('024', 'milestone-setup-patterns'), /use Next to reach reflection.*leave a part unfinished/s);
+  assert.match(render('024', 'milestone-reading'), /Try one new line.*try the other clef/);
+  assert.match(render('024', 'milestone-performance'), /full piece or one four-measure section/);
+  assert.match(render('052', 'model'), /clap the three bars from the page once.*Hear the rhythm reference after clapping/s);
+  const milestone = render('052', 'play');
+  assert.match(milestone, /treble or bass.*three-beat count-in.*stop after one bar/);
+  assert.match(milestone, /one four-bar section of each.*even if you did only part of the milestone/s);
+  assert.doesNotMatch(milestone, /<details[^>]* open|class="pitch-label"/);
+});
+
+test('short score rows retain both pieces, bar numbers, accessible staff positions, rests and beams', () => {
+  for (const [id, rhythmMark, totalMarks] of [['046', 'quarter-rest', 1], ['048', 'eighth-beam', 2]]) {
+    const contents = render(id, 'play');
+    const rows = contents.match(/<details class="score-short-rows">(.+?)<\/details>/s)?.[1];
+    assert.ok(rows, id);
+    assert.equal((rows.match(/viewBox="0 0 300 /g) ?? []).length, 4, id);
+    assert.equal((rows.match(new RegExp(`class="${rhythmMark}"`, 'g')) ?? []).length, totalMarks, id);
+    assert.deepEqual([...rows.matchAll(/class="measure-number"[^>]+>(\d)<\/text>/g)].map(match => Number(match[1])), [1, 2, 3, 4, 5, 6, 7, 8]);
+    assert.match(rows, /aria-label="[^"]+Measure 7:/);
+    assert.doesNotMatch(rows, /(?:pitch|finger)-label/);
+    assert.match(contents, /Open an enlarged score/);
+  }
+});
