@@ -222,7 +222,8 @@ test('Sessions 013 and 014 render bass-clef landmarks and no-label reading cards
   assert.match(landmarks, /data-pitch="C3"/);
   assert.match(landmarks, /data-pitch="F3"/);
   assert.match(reading, /class="bass-clef"/);
-  assert.doesNotMatch(reading, /class="pitch-label"/);
+  assert.doesNotMatch(reading.split('<details class="score-reveal">')[0], /class="pitch-label"/);
+  assert.match(reading, /<details class="score-reveal">[\s\S]+class="pitch-label"/);
 });
 
 test('Session 015 begins with two explicit hand lanes and aligned beat columns', () => {

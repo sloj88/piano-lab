@@ -226,16 +226,18 @@ elements.step.addEventListener('click', (event) => {
     const card = listeningAnswer.closest('[data-listening-pair]');
     card.dataset.selectedAnswer = listeningAnswer.dataset.listeningAnswer;
     card.querySelectorAll('[data-listening-answer]').forEach((button) => button.setAttribute('aria-pressed', String(button === listeningAnswer)));
+    if (card.querySelector('[data-listening-reveal]').hidden) card.querySelector('[data-reveal-answer]').disabled = false;
     card.querySelector('.audio-status').textContent = `${listeningAnswer.textContent} selected. Reveal when you are ready to check.`;
     return;
   }
   const revealAnswer = event.target.closest('[data-reveal-answer]');
   if (revealAnswer) {
     const card = revealAnswer.closest('[data-listening-pair]');
+    const selected = card.dataset.selectedAnswer;
+    if (!selected) return;
     const reveal = card.querySelector('[data-listening-reveal]');
     reveal.hidden = false;
-    const selected = card.dataset.selectedAnswer;
-    const result = selected ? (selected === card.dataset.answer ? 'Your choice matches.' : 'Your choice was different this time.') : 'No choice was recorded; use the notes to explore the sound.';
+    const result = selected === card.dataset.answer ? 'Your choice matches.' : 'Your choice was different this time.';
     card.querySelector('.audio-status').textContent = `${result} The answer and notes are revealed.`;
     revealAnswer.textContent = 'Answer revealed';
     revealAnswer.disabled = true;

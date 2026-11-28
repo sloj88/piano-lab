@@ -19,8 +19,8 @@ test('each C is immediately left of a two-black-key group', () => {
 test('the published Session 001 teaching sequence remains intact', () => {
   assert.deepEqual(lesson.steps.map(({ id }) => id), ['discover-keyboard', 'find-c', 'learn-five-notes', 'finger-pattern', 'first-melody']);
   assert.match(lesson.steps[1].explain.join(' '), /fourth C from the left/);
-  assert.match(lesson.steps[3].tryIt, /play up and down three times/);
+  assert.match(lesson.steps[3].tryIt, /Release each key/);
   assert.deepEqual(lesson.steps[4].melody.map(({ note, finger }) => `${note}${finger}`), ['C1', 'D2', 'E3', 'G5', 'E3', 'D2', 'C1']);
-  assert.match(lesson.steps[4].reflect, /mistakes are useful information/);
+  assert.match(lesson.steps[4].reflect, /Which part could you play comfortably/);
 });
 

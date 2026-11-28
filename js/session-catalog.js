@@ -79,7 +79,7 @@ const publishedSteps = [
         type: 'text', phase: 'explain',
         paragraphs: [
           'Find any group of <strong>two black keys</strong>. The white key immediately to its left is <strong>C</strong>. Every C on the keyboard follows this rule.',
-          '<strong>Middle C</strong> names one particular C sound, also called <strong>C4</strong> here. On a standard 88-key acoustic piano, count the Cs from the lowest end. Middle C is the fourth.',
+          '<strong>Middle C</strong> names one particular C sound, also called <strong>C4</strong> here. On a standard 88-key acoustic piano, middle C is the fourth C from the left.',
           '<strong>Short or travel keyboard:</strong> The middle of the case cannot tell you which C sounds as C4. Set octave shift and transpose to 0, if your keyboard has those controls. Octave shift moves the sound to a higher or lower register. Transpose can change which note a key sounds.',
           'Check the manual’s key-range diagram or the labeled notes on your keyboard. If the manual gives the lowest note, count up from it using the repeating C groups. If its octave numbers differ or it gives no range, ask someone to help match your C to a verified middle C on an acoustic piano.'
         ]
@@ -244,7 +244,7 @@ const sliceBSessions = () => [
     objective: 'Use middle C plus step direction to read and play four-note C–D–E patterns.',
     prerequisites: ['005', '008'], duration: { min: 10, max: 15 }, steps: session009Steps,
     musicRefs: ['N003', 'N003-A', 'N003-B', 'N003-C', 'N003-D'], assetRefs: [],
-    outcome: 'Plays a new four-note C–E card without letter labels and with no more than one self-corrected pitch.',
+    outcome: 'Plays a four-note C–E card without letter labels and with no more than one self-corrected pitch.',
     reflection: { understanding: 'I can find D and E by stepping upward from written middle C.', playing: 'I can preview and play a four-note C–D–E pattern without letter labels.' },
     keepPlaying: ['Move the same physical key shape to D–E–F by ear and shape only. This is not a notation-reading test.'],
     readiness: {
@@ -466,13 +466,17 @@ const session006Steps = [
   }
 ];
 
+const independentScore = (musicRefs, options = {}) => ({
+  type: 'notation', musicRefs, options: { readingChallenge: true, reveal: true, revealLabel: 'Check after trying', ...options }
+});
+
 const session007Steps = [
   {
     id: 'meet-the-staff', title: 'Meet the five-line staff', kicker: 'See pitch shape',
     intro: 'Written music moves from left to right and places sounds higher or lower.',
     blocks: [
       { type: 'text', phase: 'explain', paragraphs: ['The five horizontal lines are called a <strong>staff</strong>. A note placed higher sounds higher and moves right on this part of the keyboard. A note placed lower sounds lower and moves left. Notes at the same height repeat the same key.', 'Today, follow shape. Specific written note names come next.'] },
-      { type: 'notation', musicRefs: ['N001-A'], options: { reveal: true, revealDirections: true, revealLabels: false, revealLabel: 'Reveal directions' } },
+      { type: 'notation', musicRefs: ['N001-A'], options: { readingChallenge: true, reveal: true, revealDirections: true, revealLabels: false, revealLabel: 'Reveal directions' } },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you trace the notes from left to right?', legacySelfCheck: true }
     ]
   },
@@ -480,7 +484,7 @@ const session007Steps = [
     id: 'trace-three-shapes', title: 'Trace repeat, up, and down', kicker: 'Read movement',
     intro: 'Neighboring line and space positions represent neighboring steps.',
     blocks: [
-      { type: 'notation', musicRefs: ['N001-A', 'N001-B', 'N001-C'], options: { reveal: true, revealDirections: true, revealLabels: false, revealLabel: 'Reveal directions' } },
+      { type: 'notation', musicRefs: ['N001-A', 'N001-B', 'N001-C'], options: { readingChallenge: true, reveal: true, revealDirections: true, revealLabels: false, revealLabel: 'Reveal directions' } },
       { type: 'practice', phase: 'try', instruction: 'Point left to right across each card. Between notes, say repeat, up, or down. Use the next step to try those shapes on the keys.', hint: 'Use only two notes first: same height means the same key; one step higher means move one white key right.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you connect higher/lower placement with right/left movement?', legacySelfCheck: true }
     ]
@@ -490,17 +494,17 @@ const session007Steps = [
     intro: 'The staff guides movement even before every note has a name.',
     blocks: [
       { type: 'keyboard', labels: 'five-notes', highlights: ['C4', 'D4', 'E4'], assetRef: 'keyboard-c3-c5' },
-      { type: 'notation', musicRefs: ['N001-A', 'N001-B', 'N001-C'], options: { reveal: true, revealDirections: true, revealLabels: false, revealLabel: 'Check directions after playing' } },
+      { type: 'notation', musicRefs: ['N001-A', 'N001-B', 'N001-C'], options: { readingChallenge: true, reveal: true, revealDirections: true, revealLabels: false, revealLabel: 'Check directions after playing' } },
       { type: 'practice', phase: 'try', instruction: 'Start Contour A on middle C (C4), Contour B on E just above middle C (E4), and Contour C on middle C (C4). These are practice starts. Read the rest of each shape on neighboring C–D–E keys.', hint: 'Use right-hand fingers 1–3 for C–D–E. From the given start, move one white key for a step and press the same key again for a repeat.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you follow a four-note shape without letter labels?', legacySelfCheck: true }
     ]
   },
   {
     id: 'match-sound-shape', title: 'Match sound to shape', kicker: 'Listen, choose, reveal',
-    intro: 'Listen for repeats and upward steps, then choose the matching card.',
+    intro: 'Listen to the notes after the count-in, then choose which card matches.',
     blocks: [
       { type: 'audio-reference', title: 'Contour listening example', tracks: [{ assetRef: 'n001-a-shape', label: 'Hear the contour' }], transcriptHidden: true, transcriptSummary: 'Reveal the accessible audio description after choosing', transcript: 'Four-count, then four notes: repeat, up, up.' },
-      { type: 'notation', musicRefs: ['N001-A', 'N001-B', 'N001-C'], options: {} },
+      { type: 'notation', musicRefs: ['N001-A', 'N001-B', 'N001-C'], options: { readingChallenge: true } },
       { type: 'practice', phase: 'try', instruction: 'Listen, then choose Contour A, B, or C from the cards you just played. Open the hint only after choosing, then replay and play the answer on your piano.', hint: 'The answer is Contour A: C, C, D, E—repeat, up, up.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you match repeat/up/down in sound to the written shape?', legacySelfCheck: true }
     ]
@@ -530,7 +534,7 @@ const session008Steps = [
     id: 'play-landmark-patterns', title: 'Play two landmark patterns', kicker: 'Count in, then read',
     intro: 'Your hand remains in the familiar C–G position while the notation changes.',
     blocks: [
-      { type: 'notation', musicRefs: ['N002-A', 'N002-B'], options: { showAllFingers: true, showBeatGrid: true, reveal: true, revealLabel: 'Reveal note names' } },
+      independentScore(['N002-A', 'N002-B'], { cardTitles: ['Pattern A', 'Pattern B'], showBeatGrid: true }),
       { type: 'practice', phase: 'try', instruction: 'Give a four-count, then play Pattern A. Reset and play Pattern B. Keep the half note sounding for two beats.', hint: 'Prepare fingers 1 and 5 over C and G before the count-in.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you move between C and G with an easy hand and wrist?', legacySelfCheck: true }
     ]
@@ -539,7 +543,7 @@ const session008Steps = [
     id: 'landmarks-without-labels', title: 'Read without labels', kicker: 'Retrieve the locations',
     intro: 'Try one pattern again with only the clef and note positions.',
     blocks: [
-      { type: 'notation', musicRefs: ['N002-B'], options: { showBeatGrid: false } },
+      independentScore(['N002-B'], { cardTitles: ['Pattern B'] }),
       { type: 'practice', phase: 'try', instruction: 'Play the pattern after a four-count without revealing note names. If needed, identify the first note, reset your hand, and try once more.', hint: 'The first note is G on the second line from the bottom.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you match both written landmarks to the correct physical keys?', legacySelfCheck: true }
     ]
@@ -569,16 +573,16 @@ const session009Steps = [
     id: 'read-card-b-c', title: 'Read Cards B and C', kicker: 'Try before names appear',
     intro: 'Let staff position and direction—not printed letters—lead the first attempt.',
     blocks: [
-      { type: 'notation', musicRefs: ['N003-B', 'N003-C'], options: { showStartingFinger: true, reveal: true, revealDirections: true, revealLabel: 'Reveal note names and directions' } },
+      independentScore(['N003-B', 'N003-C'], { revealDirections: true }),
       { type: 'practice', phase: 'try', instruction: 'Preview and play Card B, then Card C, after separate four-counts. Reveal the names only after each attempt.', hint: 'If three notes are too much, read only C–D, D–C, or C–C.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you keep your right hand prepared while your eyes follow the staff?', legacySelfCheck: true }
     ]
   },
   {
-    id: 'independent-reading', title: 'Read one card independently', kicker: 'No labels, no moving cursor',
+    id: 'independent-reading', title: 'Reread a familiar card', kicker: 'No labels, no moving cursor',
     intro: 'A calm preview gives you a plan before the count-in.',
     blocks: [
-      { type: 'notation', musicRefs: ['N003-C'], options: { showStartingFinger: true } },
+      independentScore(['N003-C']),
       { type: 'practice', phase: 'try', instruction: 'Preview Card C silently, count four, and play it without labels or cursor help. A self-corrected note is useful information, not failure.', hint: 'Find middle C first, then follow repeat, up, up.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you read a four-note C–D–E pattern without letters above the notes?', legacySelfCheck: true }
     ]
@@ -727,7 +731,7 @@ const session013Steps = [
     id: 'play-bass-landmarks', title: 'Play N004 A and B', kicker: 'Read after a four-count',
     intro: 'Preview the first note and keep every measure to four beats.',
     blocks: [
-      { type: 'notation', musicRefs: ['N004-A', 'N004-B'], options: { showAllFingers: true, showBeatGrid: true, reveal: true, revealLabel: 'Reveal note names' } },
+      independentScore(['N004-A', 'N004-B'], { cardTitles: ['Pattern A', 'Pattern B'], showBeatGrid: true }),
       { type: 'practice', phase: 'try', instruction: 'Count four, play Pattern A, reset, then count four and play Pattern B. Hold each half note through its second beat.', hint: 'Prepare fingers 5 and 2 over C3 and F3 before counting.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you read both landmarks and keep the written durations?', legacySelfCheck: true }
     ]
@@ -736,7 +740,7 @@ const session013Steps = [
     id: 'bass-without-labels', title: 'Retrieve one landmark pattern', kicker: 'No permanent note labels',
     intro: 'Try one pattern from staff location alone before opening the hint.',
     blocks: [
-      { type: 'notation', musicRefs: ['N004-B'], options: { showStartingFinger: true } },
+      independentScore(['N004-B'], { cardTitles: ['Pattern B'] }),
       { type: 'practice', phase: 'try', instruction: 'Identify the first note, count four, and play Pattern B without printed note names.', hint: 'F3 is on the fourth line from the bottom and uses left-hand finger 2.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you identify both landmarks without a letter mnemonic?', legacySelfCheck: true }
     ]
@@ -766,18 +770,18 @@ const session014Steps = [
     id: 'read-bass-cards-b-c', title: 'Read Cards B and C', kicker: 'Try before revealing names',
     intro: 'Let the bass staff and contour lead the first attempt.',
     blocks: [
-      { type: 'notation', musicRefs: ['N005-B', 'N005-C'], options: { showStartingFinger: true, reveal: true, revealDirections: true, revealLabel: 'Reveal note names and directions' } },
+      independentScore(['N005-B', 'N005-C'], { revealDirections: true }),
       { type: 'practice', phase: 'try', instruction: 'Preview and play Card B, then Card C, after separate four-counts. Reveal the names only after each attempt.', hint: 'If needed, read only C3–D3, D3–C3, or C3–C3.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can the hand stay easy while the eyes follow the bass staff?', legacySelfCheck: true }
     ]
   },
   {
-    id: 'independent-bass-reading', title: 'Read one card independently', kicker: 'No labels, no cursor',
+    id: 'independent-bass-reading', title: 'Reread a familiar card', kicker: 'No labels, no cursor',
     intro: 'Use a silent preview and one calm count-in.',
     blocks: [
-      { type: 'notation', musicRefs: ['N005-C'], options: { showStartingFinger: true } },
+      independentScore(['N005-C']),
       { type: 'practice', phase: 'try', instruction: 'Preview Card C silently, count four, and play it without note labels. Look toward the score instead of checking every key.', hint: 'Find bass C first, then follow repeat, up, up.' },
-      { type: 'reflection', phase: 'reflect', prompt: 'Can you read a new C3–E3 card without tightening or labeling every note?', legacySelfCheck: true }
+      { type: 'reflection', phase: 'reflect', prompt: 'Can you reread this C3–E3 card without tightening or leaning on note labels?', legacySelfCheck: true }
     ]
   }
 ];
@@ -933,8 +937,8 @@ const session018Steps = [
     id: 'random-no-hint-rhythm', title: 'Choose one without hints', kicker: 'Mixed retrieval',
     intro: 'Pick A, B, C, or D before opening any count help.',
     blocks: [
-      { type: 'notation', musicRefs: ['R004-A', 'R004-B', 'R004-C', 'R004-D'], options: { hiddenUntilReveal: true, revealLabel: 'Reveal the four review cards after choosing' } },
-      { type: 'practice', phase: 'try', instruction: 'Name one card at random. Try its rhythm from memory or reopen its score without labels, then use the reveal only to check.', hint: 'Choose one element to repair rather than repeating all four cards.' },
+      independentScore(['R004-A', 'R004-B', 'R004-C', 'R004-D'], { cardTitles: ['Card A', 'Card B', 'Card C', 'Card D'], showBeatGrid: true }),
+      { type: 'practice', phase: 'try', instruction: 'Choose one familiar card. Read the rhythm from the score before checking the notes and counts. You have already practised these cards.', hint: 'Choose one element to repair rather than repeating all four cards.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you perform at least three cards with four complete beats and explain pulse versus rhythm?', legacySelfCheck: true }
     ]
   }
@@ -1120,8 +1124,8 @@ const session023Steps = [
     intro: 'Each card offers optional help after your attempt. A missed item identifies useful practice; it does not erase progress.',
     blocks: [
       { type: 'text', phase: 'explain', paragraphs: ['There is no timer, grade, score, or mastery gate. Choose accuracy, pulse, and comfort over speed.', 'Find C4 and prepare the RH C4–G4 and LH C3–G3 positions before opening the hint.'] },
-      { type: 'practice', phase: 'try', instruction: 'Without a diagram, find C4 and both five-note positions. Then identify written C4/G4 and C3/F3 from mixed landmark cards.', hint: 'C sits immediately left of a two-black-key group. Reopen Sessions 008 and 013 only after the first attempt.' },
-      { type: 'notation', musicRefs: ['N002-B', 'N004-B'], options: { reveal: true, revealLabel: 'Reveal landmark note names after my attempt', revealLabels: true } },
+      { type: 'practice', phase: 'try', instruction: 'Without a diagram, find C4 and both five-note positions. Then name the written notes on the two landmark cards.', hint: 'C sits immediately left of a two-black-key group. Reopen Sessions 008 and 013 only after the first attempt.' },
+      independentScore(['N002-B', 'N004-B'], { cardTitles: ['Treble landmarks', 'Bass landmarks'] }),
       { type: 'reflection', phase: 'reflect', prompt: 'Which keyboard or staff landmark needed a hint?', legacySelfCheck: true }
     ]
   },
@@ -1129,10 +1133,10 @@ const session023Steps = [
     id: 'rhythm-reading-challenges', title: 'Retrieve rhythm and reading', kicker: 'R003 C, N003 D, N005 D',
     intro: 'Preview each score silently, attempt it, and open its reading help only afterward.',
     blocks: [
-      { type: 'notation', musicRefs: ['R003-C'], options: { showStartingFinger: true, reveal: true, revealLabel: 'Reveal R003 C notes and counts after my attempt', showBeatGrid: true } },
-      { type: 'practice', phase: 'try', instruction: 'Speak, tap, and play R003 C, including its silent beat 3.', hint: 'Count 1 D? Check only after trying: the score begins on C3 and the rest is beat 3.' },
-      { type: 'notation', musicRefs: ['N003-D', 'N005-D'], options: { showStartingFinger: true, reveal: true, revealLabel: 'Reveal note names after both first attempts', revealDirections: true } },
-      { type: 'practice', phase: 'try', instruction: 'After a silent preview, sight-read treble Challenge D and bass Challenge D with separate four-counts.', hint: 'Find the first staff note and follow contour before naming every letter.' },
+      independentScore(['R003-C'], { cardTitles: ['Rhythm card'], showBeatGrid: true }),
+      { type: 'practice', phase: 'try', instruction: 'Speak, tap, and play the rhythm card. Find where the silence belongs before opening the count guide.', hint: 'Point to the rest sign and count the beats before it. Then keep counting while the piano is silent.' },
+      independentScore(['N003-D', 'N005-D'], { cardTitles: ['Treble challenge', 'Bass challenge'], revealDirections: true }),
+      { type: 'practice', phase: 'try', instruction: 'After a silent preview, read the treble and bass challenges with separate four-counts.', hint: 'Find the first staff note and follow contour before naming every letter.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Which was least secure: the rest, treble steps, or bass steps?', legacySelfCheck: true }
     ]
   },
@@ -1142,7 +1146,7 @@ const session023Steps = [
     blocks: [
       { type: 'audio-listening', musicRef: 'E001', pairIds: ['D'] },
       { type: 'practice', phase: 'try', instruction: 'Choose Same or Different after one or two listens. Reveal only after choosing, then play both patterns with LH.', hint: 'Listen for whether the middle and final directions match.' },
-      { type: 'reflection', phase: 'reflect', prompt: 'Can you hear the changed order and reconnect it to the physical keys?', legacySelfCheck: true }
+      { type: 'reflection', phase: 'reflect', prompt: 'After checking your choice, can you reconnect what you heard to the physical keys?', legacySelfCheck: true }
     ]
   },
   {
@@ -1151,7 +1155,7 @@ const session023Steps = [
     blocks: [
       { type: 'practice', phase: 'try', instruction: 'Play M001 from memory. Only after the attempt, open its metered score below.', hint: 'The pitch sequence begins C–D–E and reaches G before returning to C.' },
       { type: 'notation', musicRefs: ['M001-METERED'], options: { hiddenUntilReveal: true, revealLabel: 'Reveal M001 after my memory attempt', showStartingFinger: true } },
-      { type: 'notation', musicRefs: ['P03'], options: { measureIndexes: [4, 5, 6, 7], sectionTitle: 'Across the Keys · challenge excerpt', measureNumbers: true, showEntranceFingers: true, enlarge: true } },
+      independentScore(['P03'], { measureIndexes: [4, 5, 6, 7], sectionTitle: 'Across the Keys · challenge excerpt', measureNumbers: true, showEntranceFingers: true, enlarge: true }),
       { type: 'practice', phase: 'try', instruction: 'Play Measures 5–8 from the score, or choose the full piece if desired. Keep f comfortable and preserve the Measure 7 silence.', hint: 'Use Session 021’s section support only after this first attempt.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Name one understanding target and one physical playing target for later reinforcement.', legacySelfCheck: true }
     ]
@@ -1172,8 +1176,9 @@ const session024Steps = [
     id: 'milestone-reading', title: 'Read treble and bass', kicker: 'Parts 2 and 3 of 6',
     intro: 'Identify the landmarks, then read one short line in each clef.',
     blocks: [
-      { type: 'notation', musicRefs: ['N002-A', 'N004-A', 'N003-D', 'N005-D'], options: { showStartingFinger: true, reveal: true, revealLabel: 'Reveal note names after my first attempts' } },
-      { type: 'practice', phase: 'try', instruction: 'Identify C4/G4 and C3/F3. Then give separate four-counts and play the short treble and bass reading lines.', hint: 'Use the landmark plus repeat/up/down movement; do not label every note in advance.' },
+      independentScore(['N002-A', 'N004-A'], { cardTitles: ['Treble landmark review', 'Bass landmark review'] }),
+      independentScore(['N003-E', 'N005-E'], { cardTitles: ['New treble line', 'New bass line'] }),
+      { type: 'practice', phase: 'try', instruction: 'Name the notes on the two familiar landmark cards. Then give separate four-counts and play each new line from the staff. Check the notes after each try.', hint: 'Use the landmark plus repeat/up/down movement; do not label every note in advance.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Which clef can you read with less help, and which one deserves a later revisit?', legacySelfCheck: true }
     ]
   },
@@ -1181,14 +1186,14 @@ const session024Steps = [
     id: 'milestone-rhythm', title: 'Count and play a mixed rhythm', kicker: 'Part 4 of 6',
     intro: 'This two-measure card includes quarters, a half note, and a quarter rest.',
     blocks: [
-      { type: 'notation', musicRefs: ['R004-E'], options: { showStartingFinger: true, showBeatGrid: true, reveal: true, revealLabel: 'Reveal note names and count guide after my attempt' } },
-      { type: 'practice', phase: 'try', instruction: 'Speak and tap both measures, then play them after a four-count. Keep the rest silent without resetting the pulse.', hint: 'Measure 2 is C half, rest on beat 3, C on beat 4.' },
+      independentScore(['R004-E'], { cardTitles: ['Mixed rhythm review'], showBeatGrid: true }),
+      { type: 'practice', phase: 'try', instruction: 'Speak and tap both measures, then play them after a four-count. Keep the rest silent without resetting the pulse.', hint: 'Keep counting during any hold or rest. Check the beat guide after your attempt.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you distinguish continuing sound, silence, and a new note inside the pulse?', legacySelfCheck: true }
     ]
   },
   {
     id: 'milestone-listening', title: 'Respond to a short listening task', kicker: 'Part 5 of 6',
-    intro: 'Use one replay if useful, then reconnect the heard contour to the keyboard.',
+    intro: 'Review the listening pair from Session 023. Use a replay if useful, then reconnect the sound to the keys.',
     blocks: [
       { type: 'audio-listening', musicRef: 'E001', pairIds: ['D'] },
       { type: 'practice', phase: 'try', instruction: 'Choose Same or Different, reveal after choosing, and reproduce either three-note group with LH.', hint: 'Listen for the order of C3, D3, and E3 rather than trying to name the notes during playback.' },
@@ -1244,7 +1249,7 @@ const sliceESessions = () => [
   {
     id: '024', title: 'Chapter 01 Milestone', summary: 'Integrate keyboard, reading, rhythm, listening, and expressive performance without a grade.', type: 'Play', chapter: 1,
     objective: 'Demonstrate integrated Chapter 01 musicianship and make an evidence-based next-step choice.', prerequisites: ['001'], duration: { min: 14, max: 14 }, steps: session024Steps,
-    musicRefs: ['K001', 'K002', 'E001', 'N002-A', 'N004-A', 'N003-D', 'N005-D', 'R004-E', 'P03'], assetRefs: ['e001-pair-d', 'p03-performance'], outcome: 'Demonstrates the integrated milestone or identifies one specific reinforcement next step for an unfinished behavior.',
+    musicRefs: ['K001', 'K002', 'E001', 'N002-A', 'N004-A', 'N003-E', 'N005-E', 'R004-E', 'P03'], assetRefs: ['e001-pair-d', 'p03-performance'], outcome: 'Demonstrates the integrated milestone or identifies one specific reinforcement next step for an unfinished behavior.',
     reflection: { understanding: 'I can name an idea I explain without help.', playing: 'I can name a musical behavior I demonstrate consistently.' }, keepPlaying: ['Perform P01, P02, and P03 as a three-piece mini-recital, pausing to reset between pieces.'],
     readiness: { ready: { label: 'Ready', guidance: 'Complete Chapter 01 and continue when you choose.' }, practicing: { label: 'Practicing', guidance: 'Complete the chapter while choosing one skill for a later revisit.', reinforcementRefs: ['RF-FINAL-2'] }, stuck: { label: 'Stuck', guidance: 'Complete the chapter if you choose and revisit the earliest missing prerequisite.', reinforcementRefs: ['RF-READ-1'], earlierSessionId: '007' } },
     reinforcementRefs: ['RF-KG-1', 'RF-RH-1', 'RF-LH-1', 'RF-READ-2', 'RF-BASS-1', 'RF-RHY-3', 'RF-EAR-1', 'RF-FINAL-2'], pedagogicalReview: ['The integrated milestone, approximately 14-minute pacing, accessibility, and all performance expectations require qualified piano-teacher and accessibility review.']
@@ -1317,7 +1322,7 @@ const sliceCSessions = () => [
   {
     id: '014', title: 'Read C, D, E with the Left Hand', summary: 'Read short bass-clef patterns from the C3 landmark.', type: 'Practice', chapter: 1,
     objective: 'Read and play stepwise C3–D3–E3 patterns while keeping a comfortable left-hand position.', prerequisites: ['005', '013'], duration: { min: 10, max: 15 }, steps: session014Steps,
-    musicRefs: ['N005', 'N005-A', 'N005-B', 'N005-C', 'N005-D'], assetRefs: [], outcome: 'Reads a new four-note C3–E3 card without written letter names and maintains the hand position.',
+    musicRefs: ['N005', 'N005-A', 'N005-B', 'N005-C', 'N005-D'], assetRefs: [], outcome: 'Reads a four-note C3–E3 card without written letter names and maintains the hand position.',
     reflection: { understanding: 'I can use bass C plus steps to find D and E.', playing: 'I can read without tightening or looking back and forth for every note.' }, keepPlaying: ['Read a short F3-starting step pattern using contour only, then reveal its letters.'],
     readiness: { ready: { label: 'Ready', guidance: 'Continue when you choose, or try one more no-label bass card.' }, practicing: { label: 'Practicing', guidance: 'Alternate Cards A and B with a silent preview.', reinforcementRefs: ['RF-BASS-2'] }, stuck: { label: 'Stuck', guidance: 'Read C3 and D3 only, or revisit the bass C landmark.', reinforcementRefs: ['RF-BASS-1', 'RF-BASS-2'], earlierSessionId: '013' } },
     reinforcementRefs: ['RF-LH-2', 'RF-BASS-1', 'RF-BASS-2'], pedagogicalReview: ['Session 014 bass reading sequence, fingering cues, and gaze guidance require qualified piano-teacher review.']

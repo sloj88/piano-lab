@@ -55,3 +55,42 @@ test('Session 021 teaches the bass G landmark before previewing Across the Keys'
   const preparation = session('021').steps.findIndex(({ id }) => id === 'prepare-each-hand');
   assert.match(render('021', preparation), /Hold G for beats 3 and 4[\s\S]+Release G as the next 1 arrives/);
 });
+
+test('independent Chapter 01 cards give staff positions before revealing names or count guides', () => {
+  const attempts = [['007', 3], ['008', 3], ['009', 2], ['009', 3], ['013', 3], ['014', 2], ['014', 3],
+    ['018', 3], ['023', 0], ['023', 1], ['023', 3], ['024', 1], ['024', 2]];
+  for (const [id, step] of attempts) {
+    const html = render(id, step);
+    const visible = html.split('<section class="session-ending"')[0].replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, '');
+    assert.doesNotMatch(visible, /class="pitch-label"|class="finger-label"|class="beat-grids"|[A-G][34] (?:quarter|half)|undefined/, id);
+    const descriptions = [...visible.matchAll(/role="img" aria-label="([^"]+)"/g)].map((match) => match[1]);
+    assert.ok(descriptions.some((label) => /(?:line|space)/.test(label)), id);
+    assert.ok(descriptions.every((label) => !/Treble G and middle C|Bass F and C/.test(label)), id);
+    if (id !== '007') assert.match(html, /<details class="score-reveal"><summary>Check after trying<\/summary>[\s\S]+class="pitch-label"/, id);
+  }
+  const rhythm = render('023', 1);
+  assert.doesNotMatch(rhythm.replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, ''), /silent beat 3/);
+  assert.match(rhythm, /class="beat-grids"/);
+  assert.match(render('008', 0), /class="pitch-label"/);
+  assert.match(render('013', 0), /class="finger-label"/);
+});
+
+test('Session 024 reserves two fresh one-bar reading lines and marks the familiar listening pair as review', () => {
+  const prior = new Set(sessionCatalog.slice(0, 23).flatMap(({ musicRefs }) => musicRefs));
+  for (const [ref, clef, pitches, fingers] of [
+    ['N003-E', 'treble', ['D4', 'E4', 'D4', 'C4'], [2, 3, 2, 1]],
+    ['N005-E', 'bass', ['D3', 'E3', 'E3', 'D3'], [4, 3, 3, 4]]
+  ]) {
+    const example = musicLibrary[ref];
+    assert.ok(session('024').musicRefs.includes(ref) && !prior.has(ref));
+    assert.deepEqual(example.meter, { beats: 4, beatValue: 4 });
+    assert.equal(example.notation.clef, clef);
+    assert.equal(example.measures.length, 1);
+    assert.deepEqual(example.measures[0].events.map(({ pitch, finger, beats }) => [pitch, finger, beats]),
+      pitches.map((pitch, i) => [pitch, fingers[i], 1]));
+  }
+  assert.match(render('024', 3), /Review the listening pair from Session 023/);
+  assert.match(render('023', 2), /data-reveal-answer disabled/);
+  assert.match(render('023', 2), /data-listening-reveal hidden/);
+  assert.match(render('007', 3), /Reveal the accessible audio description after choosing/);
+});

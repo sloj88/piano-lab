@@ -70,6 +70,8 @@ Phrase shaping in Session 020 is taught through listening and plain language (�
 
 ## Exercise and pattern library
 
+**Session 024 independent reading:** N003-E and N005-E are fresh one-measure 4/4 lines. Each uses four quarter notes. Treble D4–E4–D4–C4 uses RH 2–3–2–1. Bass D3–E3–E3–D3 uses LH 4–3–3–4. Give separate four-beat count-ins at an easy pulse and reveal note names after playing. The familiar landmark cards and listening pair are review. Session 023 retains both original D challenges.
+
 Durations use `q` = quarter note, `h` = half note, and `qr` = quarter rest. A vertical bar separates measures. Pitches separated by spaces sound in sequence. Repeated pitches require a new key press.
 
 ### M001 — Published first melody

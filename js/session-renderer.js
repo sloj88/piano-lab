@@ -67,20 +67,20 @@ function listeningMarkup(block, context) {
         <button type="button" data-listening-answer="same" aria-pressed="false">Same</button>
         <button type="button" data-listening-answer="different" aria-pressed="false">Different</button>
       </fieldset>
-      <button class="text-button reveal-answer" type="button" data-reveal-answer>Reveal notes and answer</button>
+      <button class="text-button reveal-answer" type="button" data-reveal-answer disabled>Reveal notes and answer</button>
       <div class="listening-reveal" data-listening-reveal hidden><p><strong>${pair.answer === 'same' ? 'Same' : 'Different'}.</strong> ${first} / ${second}</p><p>Direction: ${pair.directions}.</p><p>Now play both groups on your physical piano.</p></div>
     </article>`;
   }).join('')}</section>`;
 }
 
 function notationMarkup(block, context) {
-  const examples = block.musicRefs.map((reference) => {
+  const examples = block.musicRefs.map((reference, index) => {
     const example = context.music[reference];
-    if (!Array.isArray(block.options?.measureIndexes)) return example;
+    const title = block.options?.cardTitles?.[index] ?? block.options?.sectionTitle ?? example.title;
     return {
       ...example,
-      title: block.options.sectionTitle ?? example.title,
-      measures: block.options.measureIndexes.map((index) => ({ ...example.measures[index], displayNumber: index + 1 }))
+      title,
+      measures: block.options?.measureIndexes?.map((index) => ({ ...example.measures[index], displayNumber: index + 1 })) ?? example.measures
     };
   });
   return `<section class="notation-set" aria-label="Music notation">${examples.map((example) => {

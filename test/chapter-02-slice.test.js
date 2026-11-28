@@ -112,7 +112,7 @@ test('each first step presents a score and observable action in the approved ses
     ['025', 'Find Your Place on the Grand Staff', ['C02-025'], /touch middle C.*touch the next C/],
     ['026', 'Start Without a Sound', ['C02-026'], /rest a right-hand finger.*without pressing/],
     ['027', 'Read from Treble G', ['C02-027'], /play G and the white key immediately to its left/],
-    ['028', 'Read from Bass F', ['C02-028'], /play F with finger 2 and G with finger 1/],
+    ['028', 'Read from Bass F', ['C02-028'], /Play F with finger 2 and G with finger 1/],
     ['029', 'Read, Glance, Return', ['C02-026'], /Glance toward your keyboard.*point to the first note of bar 2/],
     ['030', 'Two Beats to a Bar', ['C02-030'], /Say an even.*tap your leg once for each/],
     ['031', 'Two Beats in the Left Hand', ['C02-031'], /Point to the quarter rest.*tapping your leg only on 1/],
