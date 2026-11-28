@@ -1070,6 +1070,7 @@ const session021Steps = [
     blocks: [
       { type: 'notation', musicRefs: ['P03'], options: { measureIndexes: [5], sectionTitle: 'Across the Keys · left-hand start of the join', measureNumbers: true, caption: 'Measure 6 uses lower C, E and bass G.' } },
       { type: 'practice', phase: 'try', instruction: 'Try measure 6 by itself. Play lower C with finger 5, skip one white key to E with 3, then skip one to G with 1. Hold G for beats 3 and 4. Release G as the next 1 arrives and play lower C with finger 5. Let your hand move back freely. You can pause between tries.', hint: 'Try just releasing G and returning to lower C slowly first. Let your unused fingers rest easily.' },
+      { type: 'notation', musicRefs: ['P03'], options: { measureIndexes: [0, 1], sectionTitle: 'Across the Keys · right-hand opening', showEntranceFingers: true } },
       { type: 'practice', phase: 'try', instruction: 'Try Measures 1–2 with your right hand and Measure 6 with your left. If you want more practice, try the other entrances one hand at a time.', hint: 'Use the visible entrance fingers. The waiting hand stays easy near its keys and never joins.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can each hand find all of its notes without the other hand sounding?', legacySelfCheck: true }
     ]
@@ -1088,6 +1089,7 @@ const session021Steps = [
     id: 'connect-piece-sections', title: 'Connect each four-measure section', kicker: 'No full run required',
     intro: 'Try one section and choose one place to revisit. Add the other section if you have time.',
     blocks: [
+      { type: 'notation', musicRefs: ['P03'], options: { showEntranceFingers: true, enlarge: true } },
       { type: 'practice', phase: 'try', instruction: 'Choose Measures 1–4 at p or Measures 5–8 at a comfortable f. Give a fresh four-count before each section you try. Pause after a section or stop here and return later.', hint: 'Practice starting from Measure 5 and from Measure 7 so the piece does not depend on always starting at the beginning.' },
       { type: 'audio-reference', title: 'Separate phrase references at 52 bpm', collapsed: true, summary: 'Hear after preparing both sections', tracks: [{ assetRef: 'p03-sections', label: 'Hear Measures 1–4, reset, then 5–8' }], transcript: 'A four-count and Measures 1–4 are followed by a short reset, another four-count, and Measures 5–8. The second section includes the Measure 7 LH-to-RH change.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Which measure is ready, practicing, or stuck, and why?', legacySelfCheck: true }
@@ -1173,7 +1175,7 @@ const session023Steps = [
       { type: 'practice', phase: 'try', instruction: 'Play M001 from memory. Only after the attempt, open its metered score below.', hint: 'The pitch sequence begins C–D–E and reaches G before returning to C.' },
       { type: 'notation', musicRefs: ['M001-METERED'], options: { hiddenUntilReveal: true, revealLabel: 'Reveal M001 after my memory attempt', showStartingFinger: true } },
       independentScore(['P03'], { measureIndexes: [4, 5, 6, 7], sectionTitle: 'Across the Keys · challenge excerpt', measureNumbers: true, showEntranceFingers: true, enlarge: true }),
-      { type: 'practice', phase: 'try', instruction: 'Play Measures 5–8 from the score, or choose the full piece if desired. Keep f comfortable and preserve the Measure 7 silence.', hint: 'After your first attempt, use Session 021’s Measures 6–7 mini-score and eight-beat cue if the hand change needs work.' },
+      { type: 'practice', phase: 'try', instruction: 'Play Measures 5–8 from the score, or choose the full piece if desired. Keep f comfortable and count through any written silence.', hint: 'After your first attempt, use Session 021’s Measures 6–7 mini-score and eight-beat cue if the hand change needs work.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Name one understanding target and one physical playing target for later reinforcement.', legacySelfCheck: true }
     ]
   }

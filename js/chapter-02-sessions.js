@@ -268,7 +268,7 @@ export const chapterTwoSessions = [
       model('c02-036-model', 'four', 'Four spoken counts, then lower C on 1, silence on 2 and 3, and D on 4. Bar 2 holds E through 2, then plays D and C.')
     ],
     practice: [
-      score(['C02-036']),
+      score(['C02-036-DEMO', 'C02-036']),
       tryIt('Count and play the half-rest card first. Then tap 1 and 4 in the two-bar score’s first bar and play that score. Release C as beat 2 arrives and play D on 4.', 'Replay the first bar more slowly and let your hand stay easy during the silence.')
     ],
     outcome: 'Did you leave two complete silent beats and resume on 4?',

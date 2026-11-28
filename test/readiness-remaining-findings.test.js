@@ -35,6 +35,8 @@ test('the paired mini-score cue names every attack, hold and silent beat in P03 
     assert.deepEqual(cues.map(([, , action]) => action), expected);
     assert.ok(render(session, key).includes(score.options.caption));
   }
+  const preparation = step('021', 'prepare-each-hand').blocks.filter(({ type }) => type === 'notation');
+  assert.deepEqual(preparation.map(({ options }) => options.measureIndexes), [[5], [0, 1]]);
 });
 
 test('beat-boundary instructions match the written attacks, rests and tie continuations', () => {
@@ -72,6 +74,7 @@ test('beat-boundary instructions match the written attacks, rests and tie contin
     assert.equal(beat - 1, meter.beats, ref);
     assert.match(JSON.stringify(step(id, key)), words, id);
   }
+  assert.match(render('036', 'play'), /Half rest on beats 3 and 4/);
 });
 
 test('early practice names a small first attempt and useful optional work in all ten lessons', () => {
