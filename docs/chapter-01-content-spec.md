@@ -687,7 +687,7 @@ Point to the centered rest on the lower staff while the learner counts “1, 2, 
 
 ### 024 — Chapter 01 Milestone · Play
 
-Use 14 minutes as a planning estimate. Set one attempt per activity and pause at section changes. A small walk with each hand, one new clef line, one mixed-rhythm bar, one same/different choice, and one four-measure piece section keep the milestone representative. The remaining cards and longer performances can follow on a revisit. Proceed to reflection even if a part is unfinished. Sessions 021–023 likewise start with a section or one selected challenge. Session 022 offers the score on the first attempt and keeps replay after the first repair optional.
+Use 14 minutes as a planning estimate. Set one attempt per activity and pause at section changes. A small walk with each hand, one new clef line, Measure 2 of the mixed-rhythm card, one same/different choice, and one four-measure piece section keep the milestone representative. The remaining cards and longer performances can follow on a revisit. Proceed to reflection even if a part is unfinished. Sessions 021–023 likewise start with a section or one selected challenge. Session 022 offers the score on the first attempt and keeps replay after the first repair optional.
 
 - **Primary objective:** Demonstrate integrated beginner musicianship and make an evidence-based next-step choice.
 - **Prerequisites:** The learner chooses when to attempt; Session 023 is recommended, not a gate.
@@ -703,7 +703,7 @@ Use 14 minutes as a planning estimate. Set one attempt per activity and pause at
 
 1. Find your confirmed middle C and try a small walk with each hand.
 2. Read one new short clef line. Use landmark reminders if needed and try the other clef if time permits.
-3. Tap and play one bar of the mixed rhythm. Add the second bar if useful.
+3. Tap and play Measure 2 of the mixed rhythm. Measure 1 is an optional warm-up.
 4. Make one same/different choice with the E001 pair. Play a revealed pattern if useful.
 5. Prepare and try a section or all of P03 with the written dynamic in mind.
 6. Reflect on understanding, playing and one skill to revisit, even if some activities are unfinished.

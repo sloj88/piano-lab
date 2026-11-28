@@ -1206,7 +1206,7 @@ const session024Steps = [
     intro: 'This two-measure card includes quarters, a half note, and a quarter rest.',
     blocks: [
       independentScore(['R004-E'], { cardTitles: ['Mixed rhythm review'], showBeatGrid: true }),
-      { type: 'practice', phase: 'try', instruction: 'Speak and tap one measure, then play it after a four-count while keeping time through silence. Add the second measure if there is time.', hint: 'Keep counting during any hold or rest. Check the beat guide after your attempt.' },
+      { type: 'practice', phase: 'try', instruction: 'Use Measure 2 for your rhythm attempt. Speak and tap it, then play it after a four-count at the same pace. If you want a warm-up, try Measure 1 first.', hint: 'Keep counting during any hold or rest. Check the beat guide after your attempt.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you distinguish continuing sound, silence, and a new note inside the pulse?', legacySelfCheck: true }
     ]
   },
