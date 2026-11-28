@@ -36,3 +36,40 @@ test('the paired mini-score cue names every attack, hold and silent beat in P03 
     assert.ok(render(session, key).includes(score.options.caption));
   }
 });
+
+test('beat-boundary instructions match the written attacks, rests and tie continuations', () => {
+  const checks = [
+    ['005', 'hold-middle-c', 'R001-D', 0, 'C4:1–2 C4:3–4', /again as count 3 arrives/],
+    ['005', 'move-the-pitches', 'R001-A', 0, 'C4:1 C4:2 C4:3–4', /E for two beats.*as the next 1/],
+    ['006', 'echo-method', 'R002-A', 0, 'C4:1 C4:2 C4:3–4', /Tap on new sounds only/],
+    ['017', 'quarter-rest-meaning', 'R003-A', 0, 'C4:1 rest:2 D4:3 E4:4', /lift C as beat 2 begins.*D as beat 3 begins/],
+    ['017', 'play-rest-patterns', 'R003-B', 0, 'C4:1–2 rest:3 C4:4', /holding C through 2, lifting on 3 and pressing C again on 4/],
+    ['030', 'play', 'C02-030', 1, 'E4:1–2', /hold E through beat 2.*press E again as the next 1 arrives/],
+    ['030', 'play', 'C02-030', 2, 'E4:1 D4:2', /press E again as the next 1 arrives/],
+    ['031', 'play', 'C02-031', 0, 'C3:1 rest:2', /lift as beat 2 begins/],
+    ['032', 'model', 'C02-032', 0, 'C4:1–2 D4:3', /C down through 2.*play D on 3/],
+    ['033', 'play', 'C02-033', 0, 'C3:1–4', /C down through 4.*play D on the next 1/],
+    ['033', 'play', 'C02-033', 1, 'D3:1 E3:2 D3:3–4', /play D on the next 1/],
+    ['036', 'preview', 'C02-036-DEMO', 0, 'C3:1 D3:2 rest:3–4', /release D as beat 3 arrives/],
+    ['036', 'play', 'C02-036', 0, 'C3:1 rest:2 rest:3 D3:4', /Release C as beat 2 arrives and play D on 4/],
+    ['036', 'model', 'C02-036', 1, 'E3:1–2 D3:3 C3:4', /E down through beat 2.*play D on beat 3/],
+    ['042', 'play', 'C02-042-A', 1, 'hold C4:1 D4:2', /hold C through bar 2 beat 1.*play D on beat 2/],
+    ['042', 'play', 'C02-042-B', 1, 'C4:1 D4:2', /press C again as the new 1 arrives/],
+    ['043', 'play', 'C02-043', 1, 'hold C3:1 D3:2–3', /Release C as beat 2 arrives and play D/]
+  ];
+  for (const [id, key, ref, index, expected, words] of checks) {
+    const { measures, meter } = musicLibrary[ref];
+    let beat = 1;
+    const timeline = measures[index].events.map((event, eventIndex) => {
+      const continuing = eventIndex === 0 && measures[index - 1]?.events.at(-1).tieToNext;
+      const label = event.kind === 'rest' ? 'rest' : `${continuing ? 'hold ' : ''}${event.pitch}`;
+      const end = beat + event.beats - 1;
+      const cell = `${label}:${beat}${end > beat ? `–${end}` : ''}`;
+      beat += event.beats;
+      return cell;
+    });
+    assert.equal(timeline.join(' '), expected, ref);
+    assert.equal(beat - 1, meter.beats, ref);
+    assert.match(JSON.stringify(step(id, key)), words, id);
+  }
+});

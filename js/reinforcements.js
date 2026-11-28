@@ -37,7 +37,7 @@ export const reinforcementCatalog = {
   },
   'RF-RHY-1': {
     id: 'RF-RHY-1', title: 'One- and two-beat durations', sessions: ['005', '006', '009', '010'],
-    repeat: 'On middle C, play quarter, quarter, half while counting 1–4. Press once for the half note and release after its second count. Repeat half, half.',
+    repeat: 'On middle C, play quarter, quarter, half while counting 1–4. Press once for the half note on 3, hold through 4 and lift as the next 1 would arrive.',
     prerequisite: 'Use four beat boxes. Tap once in each box; then join boxes 1–2 and hold one tap gesture across them before joining 3–4.',
     readiness: 'You can perform at least two R001 patterns with one press per written note and the correct four-beat total.',
     earlierSessionId: '005'
@@ -121,7 +121,7 @@ export const reinforcementCatalog = {
   },
   'RF-REST-1': {
     id: 'RF-REST-1', title: 'Quarter rest as counted time', sessions: ['017', '018'],
-    repeat: 'Speak, tap, and play R003 A. Keep saying “2” during its quarter rest and release C4 before that silent beat.',
+    repeat: 'Speak, tap, and play R003 A. Lift middle C as you say “2,” stay silent for that beat, then play D on 3.',
     prerequisite: 'Say 1–4 and clap only on 1 and 3. Point to the silent beat boxes on 2 and 4.',
     readiness: 'You can leave exactly one silent beat and enter the next note without restarting or shortening the measure.',
     earlierSessionId: '003'
@@ -199,7 +199,7 @@ export const reinforcementCatalog = {
   },
   'RF02-WHOLE': {
     id: 'RF02-WHOLE', title: 'Hold through four counts', sessions: ['033', '034'], earlierSessionId: '005',
-    repeat: 'Play the first two bars of C02-033 after a four-count. Keep one key down throughout the whole note.',
+    repeat: 'Play the first two bars of C02-033 after a four-count. Keep C down through beat 4 and lift it as you play D on the next 1.',
     prerequisite: 'Recover a two-beat hold on one key.',
     readiness: 'Holds through beat 4 and releases at the barline without an extra attack.'
   },
@@ -223,7 +223,7 @@ export const reinforcementCatalog = {
   },
   'RF02-TIE': {
     id: 'RF02-TIE', title: 'Hold through the barline', sessions: ['042', '043', '044'], earlierSessionId: '005',
-    repeat: 'Play both C02-042 versions and say which has a new attack at bar 2. For bass, retry the sustained C in C02-043.',
+    repeat: 'Play both C02-042 versions and say which has a new attack at bar 2. In either tied example, keep C down through the next 1 and lift it as you play D on 2.',
     prerequisite: 'Play one familiar two-beat held note.',
     readiness: 'Holds through the next downbeat with one attack and a timed release.'
   },

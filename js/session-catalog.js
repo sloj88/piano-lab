@@ -404,8 +404,8 @@ const session005Steps = [
     id: 'one-or-two-beats', title: 'One beat or two beats', kicker: 'Meet two note lengths',
     intro: 'A note can begin once and continue while the pulse keeps moving.',
     blocks: [
-      { type: 'text', phase: 'explain', paragraphs: ['A <strong>quarter note</strong> lasts for one beat. A <strong>half note</strong> lasts for two beats. During a half note, press once and let the sound continue while you count the second number. Do not press the key again.', 'The pulse never waits for the note. In 4/4, every measure below contains four beats.'] },
-      { type: 'notation', musicRefs: ['R001-A', 'R001-D'], options: { showLabels: true, showBeatGrid: true, caption: 'Quarter notes begin on one beat. Half notes continue through two beats.' } },
+      { type: 'text', phase: 'explain', paragraphs: ['In 4/4, a <strong>quarter note</strong> lasts one beat and a <strong>half note</strong> lasts two. Press only once for a half note and keep the key down through the second count.', 'A <strong>measure</strong>, or bar, is a group of beats marked off by vertical lines called barlines. In 4/4 the top 4 means four beats per bar. The bottom 4 means a quarter note takes one beat.'] },
+      { type: 'notation', musicRefs: ['R001-A', 'R001-D'], options: { showLabels: true, showBeatGrid: true, caption: 'A quarter note fills one beat. A half note fills two beats with one press.' } },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you point to a one-beat note and a two-beat note?', legacySelfCheck: true }
     ]
   },
@@ -414,7 +414,8 @@ const session005Steps = [
     intro: 'The second beat belongs to the same sound—not another key press.',
     blocks: [
       { type: 'keyboard', labels: 'middle-c', highlights: ['C4'], assetRef: 'keyboard-c3-c5' },
-      { type: 'practice', phase: 'try', instruction: 'Count four even beats. Press middle C once on count 1, hold through count 2, and release before count 3. Press once again on count 3, hold through count 4, then release.', hint: 'Say “press, hold, press, hold.” Keep the pulse moving even if the piano sound fades.' },
+      { type: 'notation', musicRefs: ['R001-D'], options: { showBeatGrid: true } },
+      { type: 'practice', phase: 'try', instruction: 'Count four even beats. Press middle C once on count 1, hold through count 2, and lift and press again as count 3 arrives. Hold through count 4 and release as the next 1 would arrive.', hint: 'Say “press, hold, press, hold.” Keep the pulse moving even if the piano sound fades.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Did each two-beat sound use only one key press?', legacySelfCheck: true }
     ]
   },
@@ -431,7 +432,7 @@ const session005Steps = [
     id: 'move-the-pitches', title: 'Keep the rhythm while notes move', kicker: 'Transfer the first pattern',
     intro: 'Changing the key does not change the written duration.',
     blocks: [
-      { type: 'practice', phase: 'try', instruction: 'Play Pattern A once more as C, D, E: C for one beat, D for one beat, then E for two beats. Count 1–4 and release E after count 4.', hint: 'Say “C on 1, D on 2, E on 3—hold 4” before playing.' },
+      { type: 'practice', phase: 'try', instruction: 'Play Pattern A once more as C, D, E: C for one beat, D for one beat, then E for two beats. Count 1–4 and release E as the next 1 would arrive.', hint: 'Say “C on 1, D on 2, E on 3—hold 4” before playing.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you explain one beat versus two beats, and keep counting while E continues?', legacySelfCheck: true }
     ]
   }
@@ -442,7 +443,7 @@ const session006Steps = [
     id: 'echo-method', title: 'Hear, tap, play', kicker: 'Copy timing by ear',
     intro: 'An echo waits for the whole pattern, then sends the same timing back.',
     blocks: [
-      { type: 'text', phase: 'explain', paragraphs: ['Listen to the whole rhythm before moving. Then tap it, count it, and finally play it. The note may change, but the timing is the part you are copying.', 'Replay is a practice tool, not a penalty. Each recording begins with a spoken four-count.'] },
+      { type: 'text', phase: 'explain', paragraphs: ['Listen to the whole rhythm before moving. Then tap it, count it, and finally play it. The note may change, but the timing is the part you are copying.', 'Replay is a practice tool, not a penalty. Each recording begins with a count-in: four even beats to set your pace before the first sound. The counted version also speaks through the pattern. Tap on new sounds only. Keep counting while a longer sound continues.'] },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you name the order: Hear, Tap, Play?', legacySelfCheck: true }
     ]
   },
@@ -878,7 +879,7 @@ const session017Steps = [
     id: 'quarter-rest-meaning', title: 'Silence still has a beat', kicker: 'One counted quarter rest',
     intro: 'A quarter rest is one beat with no note, but musical time keeps moving.',
     blocks: [
-      { type: 'text', phase: 'explain', paragraphs: ['A <strong>quarter rest</strong> means one beat of intentional silence. Keep counting so the next note arrives in the right place.', 'Release the previous note before the rest. The silent beat is not a pause button, and the pulse does not reset.'] },
+      { type: 'text', phase: 'explain', paragraphs: ['In 4/4, a quarter note fills one beat with sound. A <strong>quarter rest</strong> fills one beat with silence. Keep the count at the same pace.', 'In this bar, lift C as beat 2 begins. Keep that beat silent and press D as beat 3 begins.'] },
       { type: 'notation', musicRefs: ['R003-A'], options: { showLabels: true, showBeatGrid: true, enlarge: true, caption: 'Count 1: C. Count 2: quarter rest—silent. Count 3: D. Count 4: E.' } },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you explain why the silent beat still receives a count?', legacySelfCheck: true }
     ]
@@ -898,8 +899,8 @@ const session017Steps = [
     intro: 'Use the same three-part routine for two different rest placements.',
     blocks: [
       { type: 'notation', musicRefs: ['R003-A', 'R003-B'], options: { showBeatGrid: true, showStartingFinger: true, reveal: true, revealLabel: 'Reveal note names and count guide' } },
-      { type: 'practice', phase: 'try', instruction: 'Speak and tap Pattern A, then play it on C–D–E. Reset. Speak, tap, and play Pattern B, holding C for two beats before its silent beat.', hint: 'For Pattern A say “C, rest, D, E.” For Pattern B say “C—hold, rest, C.”' },
-      { type: 'reflection', phase: 'reflect', prompt: 'Can you release before each rest and enter afterward without shortening the measure?', legacySelfCheck: true }
+      { type: 'practice', phase: 'try', instruction: 'Speak and tap Pattern A, then play it on C–D–E. Reset. Speak, tap, and play Pattern B, holding C through 2, lifting on 3 and pressing C again on 4.', hint: 'For Pattern A say “C, rest, D, E.” For Pattern B say “C—hold, rest, C.”' },
+      { type: 'reflection', phase: 'reflect', prompt: 'Can you lift as each rest begins and play on the next written note’s count?', legacySelfCheck: true }
     ]
   },
   {
@@ -1286,7 +1287,7 @@ const sliceDSessions = () => [
     id: '017', title: 'A Beat of Silence', summary: 'Count a quarter rest as one silent beat while the pulse continues.', type: 'Learn', chapter: 1,
     objective: 'Count and perform a quarter rest as one beat of intentional silence.', prerequisites: ['003', '005'], duration: { min: 10, max: 15 }, steps: session017Steps,
     musicRefs: ['R003', 'R003-A', 'R003-B'], assetRefs: [], outcome: 'Leaves one full silent beat and enters the following note without losing the measure.',
-    reflection: { understanding: 'I can explain why silence still receives a count.', playing: 'I can release before the rest and enter afterward.' }, keepPlaying: ['Insert one quarter rest into M001’s pitches, choose its exact beat, and repeat the result consistently.'],
+    reflection: { understanding: 'I can explain why silence still receives a count.', playing: 'I can lift when the rest begins and play again on the next written note’s count.' }, keepPlaying: ['Insert one quarter rest into M001’s pitches, choose its exact beat, and repeat the result consistently.'],
     readiness: { ready: { label: 'Ready', guidance: 'Continue when you choose, or repeat Pattern A once without the guide.' }, practicing: { label: 'Practicing', guidance: 'Repeat C4, rest, C4, rest on four counted beats.', reinforcementRefs: ['RF-REST-1'] }, stuck: { label: 'Stuck', guidance: 'Clap only beats 1 and 3 while saying all four numbers.', reinforcementRefs: ['RF-REST-1'], earlierSessionId: '003' } },
     reinforcementRefs: ['RF-PULSE-1', 'RF-REST-1'], pedagogicalReview: ['Quarter-rest engraving, silent-beat pacing, and release guidance require qualified piano-teacher review.']
   },

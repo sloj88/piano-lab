@@ -147,14 +147,14 @@ The learner should sit at a height and distance that allow the forearms to feel 
 
 **Instructional explanation**
 
-> A quarter note lasts for one beat. A half note lasts for two beats. During a half note, press once and let the sound continue while you count the second number. Do not press the key again. The pulse never waits for the note.
+> In 4/4 a quarter note lasts for one beat. A half note lasts for two beats. During a half note, press once and let the sound continue while you count the second number. Do not press the key again. The pulse never waits for the note.
 
 **Demonstration:** On C4, show and play R001’s first and fourth patterns with animated count blocks. Make the release at the end of the duration visible.
 
 **Core physical exercise**
 
 1. Count and tap four quarter-note beats.
-2. Press C4 once and hold through counts 1–2; release before count 3. Repeat on 3–4.
+2. Press C4 once and hold through counts 1–2; lift and press again as count 3 arrives. Hold through count 4, then lift on the imagined next 1.
 3. Speak, tap, then play each R001 pattern on C4.
 4. Play the first pattern once more using C4, D4, E4 for its three sounds while preserving the durations.
 
@@ -480,7 +480,7 @@ Point to the centered rest on the lower staff while the learner counts “1, 2, 
 
 **Instructional explanation**
 
-> A quarter rest means one beat with no note. Silence still occupies time. Keep counting through it so the next note arrives in the right place. Release the previous note before the rest; do not fill the silence with an accidental sound.
+> A quarter rest means one beat with no note. Silence still occupies time. Keep counting through it so the next note arrives in the right place. Release the previous note as the rest begins; do not fill the silence with an accidental sound.
 
 **Demonstration:** Speak “play, rest, play, play,” then count and perform R003 A. Animate the rest’s beat cell even though no key lights.
 
@@ -494,7 +494,7 @@ Point to the centered rest on the lower staff while the learner counts “1, 2, 
 - **Visual/notation:** Large quarter-rest symbol, four beat cells, R003 A–B, keyboard highlights only on sounding beats.
 - **Time budget:** explanation/model 3 min; silent tap 2 min; two patterns 4 min; independent repeat 2 min; reflection 1 min = **12 minutes**.
 - **Observable outcome:** Leaves one full silent beat and enters the following note without losing the measure.
-- **Reflection:** Understanding—“Can I explain why silence still receives a count?” Playing—“Can I release before the rest and enter afterward?”
+- **Reflection:** Understanding—“Can I explain why silence still receives a count?” Playing—“Can I release when the rest begins and enter on the next written note’s count?”
 - **Practicing:** Repeat “C4, rest, C4, rest” on four beats.
 - **Stuck:** Clap only beats 1/3 while saying all four numbers; use **RF-REST-1**.
 - **Keep Playing:** Insert one quarter rest into M001’s pitches, decide its exact beat, and repeat the result consistently.

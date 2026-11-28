@@ -72,7 +72,7 @@ Completing a reinforcement card may be recorded as a helpful event, but it must 
 ### RF-RHY-1 — One- and two-beat durations
 
 - **Relevant sessions:** Seed 005; return 006, 009–010, 014, 018, 021–024.
-- **Short repeat:** On C4, play `quarter, quarter, half` while counting 1–4. Press once for the half note and release after its second count. Repeat `half, half`.
+- **Short repeat:** On C4, play `quarter, quarter, half` while counting 1–4. Press once for the half note and release as the next count would arrive.
 - **Simpler prerequisite:** Use four beat boxes. Tap once in each box; then join boxes 1–2 and hold one tap gesture across them before joining 3–4.
 - **Readiness indicator:** Performs at least two R001 patterns with one press per written note and the correct four-beat total.
 - **Later review:** R002 in 006, P01 in 010, mixed R004 in 018, and P03 in 021–024.

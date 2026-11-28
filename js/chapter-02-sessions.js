@@ -134,7 +134,7 @@ export const chapterTwoSessions = [
       firstBar('C02-030', 'One bar in 2/4', { showBeatGrid: true }),
       tryIt('Point to the top 2. Say an even “1, 2” to get ready. Then tap your leg once for each of the two notes, saying “1, 2” again.', 'The two boxes below the staff show the two beats before the barline.')],
     demonstration: [score(['C02-030'], { showBeatGrid: true }), demonstrate('Say “1, 2” for one whole bar before you play. On the score, say “1, 2” again for every bar. One half note fills both counts with one press.')],
-    practice: [score(['C02-030'], { showBeatGrid: true }), tryIt('Speak the counts, tap the attacks, then play at a comfortable pulse. Hold the half notes through beat 2. Listen to the model and retry with the same two-beat count-in.', 'Practice the first two bars alone. Tap twice in bar 1, then tap once and keep the count going in bar 2.'),
+    practice: [score(['C02-030'], { showBeatGrid: true }), tryIt('Speak the counts, tap the attacks, then play at a comfortable pulse. In bar 2 hold E through beat 2. Lift and press E again as the next 1 arrives. In the last bar hold C through 2 and lift as another 1 would arrive. Listen to the model and retry with the same two-beat count-in.', 'Practice the first two bars alone. Tap twice in bar 1, then tap once and keep the count going in bar 2.'),
       model('c02-030-model', 'two', 'Spoken “1, 2,” then C4 and D4 as quarters, E4 held for two beats, E4 and D4 as quarters, and C4 held for two beats.')],
     outcome: 'Did every bar take two beats, including each half-note bar?',
     understanding: 'I can tell from 2/4 how many beats to count before entering.',
@@ -145,12 +145,12 @@ export const chapterTwoSessions = [
     id: '031', title: 'Two Beats in the Left Hand', type: 'Practice',
     objective: 'Keep counting in bass-clef 2/4 through a quarter rest.',
     prerequisites: ['005', '017', '030'], musicRefs: ['C02-031'], card: 'RF02-TWO', revisit: '030',
-    preview: [explain('A quarter rest takes one silent beat. In 2/4, keep counting to two even when a beat is silent.'),
+    preview: [explain('In 2/4 a quarter note takes one beat. A quarter rest takes one silent beat. Keep counting to two even when a beat is silent.'),
       firstBar('C02-031', 'One sounding beat and one silent beat', { showBeatGrid: true }),
       tryIt('Point to the quarter rest in the score. Say “1, 2,” tapping your leg only on 1. Say 2 at the same pace even though your hand stays quiet.', 'Find the rest immediately to the right of the first note. The beat guide marks it as silent.')],
     demonstration: [score(['C02-031'], { showBeatGrid: true, reveal: true, readingChallenge: true }),
       demonstrate('Trace bars 1 and 3. Point to the note on 1 and the rest on 2. The next bar begins on the next 1 without an extra wait.')],
-    practice: [score(['C02-031'], { showBeatGrid: true, reveal: true, readingChallenge: true }), tryIt('Find the first bass note and give a two-count. Speak and tap only the attacks while saying beat 2 through each rest. Then play the line with LH, releasing before the silent beats.', 'Try bars 1–2 at a slower pulse. After playing on 1, lift off for 2 while you keep counting.')],
+    practice: [score(['C02-031'], { showBeatGrid: true, reveal: true, readingChallenge: true }), tryIt('Find the first bass note and give a two-count. Speak and tap only the attacks while saying beat 2 through each rest. Then play with your left hand. In bars 1 and 3, lift as beat 2 begins and play the next note on the next 1.', 'Try bars 1–2 at a slower pulse. After playing on 1, lift off for 2 while you keep counting.')],
     outcome: 'Did the note after each silent beat arrive on time?',
     understanding: 'I can point to a quarter rest and identify which count stays silent.',
     playing: 'I can release on time and enter on the next downbeat with my left hand.',
@@ -160,11 +160,11 @@ export const chapterTwoSessions = [
     id: '032', title: 'Three Beats to a Bar', type: 'Learn',
     objective: 'Count in and read 3/4, holding a half note through beats 1 and 2 before playing beat 3.',
     prerequisites: ['005', '030', '031'], musicRefs: ['C02-032', 'C02-030'], assetRefs: ['c02-032-model'], card: 'RF02-THREE', revisit: '030',
-    preview: [explain('The quarter note lasts one beat in 2/4, 3/4, and 4/4. The top number tells you how many beats fit before the next barline. Compare the two bars below.'),
+    preview: [explain('The bottom 4 in 2/4, 3/4, and 4/4 means a quarter note takes one beat. The top number tells you how many beats fit before the next barline. Compare the two bars below.'),
       firstBar('C02-030', 'Two beats before the barline', { showBeatGrid: true }),
       firstBar('C02-032', 'Three beats before the barline', { showBeatGrid: true }),
       tryIt('Point to each top number. Say “1, 2” for the first score and “1, 2, 3” for the second, keeping the same pace. Say the three-count once more as if you were about to start playing.', 'In the 3/4 guide, the first note fills beats 1 and 2. The next note begins on 3.')],
-    demonstration: [score(['C02-032'], { showBeatGrid: true }), demonstrate('Follow bar 1: press on 1, keep holding through 2, then play the next note on 3. In bar 2 there is a new sound on every beat.'),
+    demonstration: [score(['C02-032'], { showBeatGrid: true }), demonstrate('Follow bar 1: press on 1, keep C down through 2, then lift C as you play D on 3. In bar 2 there is a new sound on every beat.'),
       model('c02-032-model', 'three', 'Spoken “1, 2, 3,” then C4 held across beats 1 and 2, D4 on beat 3, and E4, D4, C4 as quarters in bar 2.')],
     practice: [score(['C02-032'], { showBeatGrid: true }), tryIt('Speak the three counts, tap the attacks, then play both bars. Give a fresh three-count and replay from bar 2.', 'If beat 3 rushes, speak three evenly spaced numbers and play only the first bar once.')],
     outcome: 'Could you keep three evenly spaced beats in both bars?',
@@ -178,9 +178,9 @@ export const chapterTwoSessions = [
     prerequisites: ['016', '026', '032'], musicRefs: ['C02-033', 'C02-025'], assetRefs: ['c02-033-model'],
     card: 'RF02-WHOLE', revisit: '005',
     preview: [
-      explain('A whole note is an open oval without a stem. In 4/4 it fills one bar with one sound, even if the sound fades while you hold the key.'),
+      explain('A whole note is an open oval without a stem. In 4/4 the quarter note is one beat and the whole note fills all four beats with one press, even if the sound fades.'),
       firstBar('C02-033', 'One press across four counts', { showBeatGrid: true }),
-      tryIt('Find lower C. Point to the oval, press once with your left little finger, and say “1, 2, 3, 4” before releasing.', 'Keep your hand easy as the sound fades.')
+      tryIt('Find lower C. Point to the oval, press once with your left little finger, and say “1, 2, 3, 4.” Keep the key down for all of beat 4. Lift as the next 1 would arrive.', 'Keep your hand easy as the sound fades.')
     ],
     demonstration: [
       demonstrate('Compare the whole note with the stemmed half note in bar 2. The rectangle in the paired score is a whole-measure rest. Point to a note that sounds and to the sign that tells the other hand to wait.'),
@@ -190,7 +190,7 @@ export const chapterTwoSessions = [
     ],
     practice: [
       score(['C02-033']),
-      tryIt('Give a four-count, then play all three bars with your left hand. Aim for a comfortable 52–60 bpm. Count aloud during both whole notes and release after each fourth beat.', 'Rehearse bars 1 and 2 together. Bar 2 begins on a fresh 1.')
+      tryIt('Give a four-count, then play all three bars with your left hand. Aim for a comfortable 52–60 bpm. In bar 1 keep C down through 4, then lift C as you play D on the next 1. At the end of bar 3 lift C as another 1 would arrive.', 'Rehearse bars 1 and 2 together. Bar 2 begins on a fresh 1.')
     ],
     outcome: 'Did one press last through all four counts in each whole-note bar?',
     understanding: 'I can tell a whole note, a half note, and a waiting sign apart.',
@@ -256,10 +256,10 @@ export const chapterTwoSessions = [
     preview: [
       explain('A half rest is a small rectangle that sits on the middle line. In this 4/4 bar it covers beats 3 and 4. Keep counting while the key is up.'),
       score(['C02-036-DEMO'], { showBeatGrid: true }),
-      tryIt('Point to the rectangle. Count “1, 2, 3, 4” and tap on 1 and 2 only. Keep saying 3 and 4 evenly.', 'Look at the two silent beat cells.')
+      tryIt('Point to the rectangle. Count “1, 2, 3, 4” and tap on 1 and 2 only. Keep saying 3 and 4 evenly.', 'Look at the two silent beat cells. On the piano, release D as beat 3 arrives and stay silent through 4.')
     ],
     demonstration: [
-      demonstrate('In the recording’s first bar, two quarter rests show silence on beats 2 and 3 separately. Two signs keep the middle of the bar clear. Compare those beats with the held E on beats 1 and 2 of bar 2.'),
+      demonstrate('In the recording’s first bar, two quarter rests show silence on beats 2 and 3 separately. Two signs keep the middle of the bar clear. In bar 2, keep E down through beat 2 and lift it as you play D on beat 3.'),
       score(['C02-036'], { showBeatGrid: true }),
       model('c02-036-model', 'four', 'Four spoken counts, then lower C on 1, silence on 2 and 3, and D on 4. Bar 2 holds E through 2, then plays D and C.')
     ],
@@ -416,7 +416,7 @@ export const chapterTwoSessions = [
     ],
     practice: [
       score(['C02-042-A', 'C02-042-B']),
-      tryIt('Count through both versions and play them separately. In the tied score, hold C through bar 2 beat 1 and play D on beat 2.', 'Trace both C noteheads before you play. Think “press, hold” on 2 and the next 1.')
+      tryIt('Count through both versions and play them separately. In the tied score, hold C through bar 2 beat 1. Lift it as you play D on beat 2. In the untied score, lift and press C again as the new 1 arrives.', 'Trace both C noteheads before you play. Think “press, hold” on 2 and the next 1.')
     ],
     outcome: 'Did you hear one C attack in the tied version and two in the repeat?',
     understanding: 'I can explain why the tie has two noteheads and one attack.',
@@ -434,7 +434,7 @@ export const chapterTwoSessions = [
       tryIt('Point to the tie on beat 3 and follow it to the next 1. Say “3, 1, 2” and tap only 3 and 2.', 'Keep your tapping finger down across the middle count.')
     ],
     demonstration: [
-      demonstrate('Follow both count guides. The tied C3 continues as the second bar begins. The next attack is D3 on beat 2.'),
+      demonstrate('Follow both count guides. The tied C3 continues as the second bar begins. Lift C3 as you press D3 on beat 2. Hold D3 through beat 3 and lift as another 1 would arrive.'),
       score(['C02-043'], { showBeatGrid: true })
     ],
     practice: [
