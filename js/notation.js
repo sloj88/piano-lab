@@ -69,7 +69,9 @@ export function beatGridMarkup(example) {
 }
 
 function quarterRestMarkup(x, top = STAFF_TOP) {
-  return `<g class="quarter-rest" data-rhythm="quarter-rest" aria-label="quarter rest, one silent beat"><text x="${x}" y="${top + 38}">𝄽</text></g>`;
+  const middle = top + 2 * STAFF_GAP;
+  // Draw the zigzag and lower hook around the middle line so no music font is needed.
+  return `<g class="quarter-rest" data-rhythm="quarter-rest" aria-label="quarter rest, one silent beat" transform="translate(${x} ${middle})"><path d="M -4 -17 L 5 -7 L 0 -1 L 6 7 C 2 4 -2 5 -2 8 C -2 11 0 14 2 17 C -3 14 -6 11 -6 8 C -6 5 -4 3 -1 3 L -6 -3 L 0 -10 Z"/></g>`;
 }
 
 function staffLines(width, top = STAFF_TOP, left = 0) {

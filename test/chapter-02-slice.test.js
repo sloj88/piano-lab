@@ -75,12 +75,12 @@ test('2/4 and 3/4 scores show meter, matching grids, beat spacing, and scrollabl
   }
   const bass = musicLibrary['C02-031'];
   const html = scoreMarkup(bass);
-  const x = (markup) => Number(markup.match(/ x="([\d.]+)"/)[1]);
-  const rests = [...html.matchAll(/class="quarter-rest"[^>]+><text([^>]+)/g)];
-  assert.equal(rests.length, 2);
+  const restPositions = [...html.matchAll(/class="quarter-rest"[^>]+transform="translate\(([\d.]+) 52\)"/g)]
+    .map(([, x]) => Number(x));
+  assert.equal(restPositions.length, 2);
   const bars = [...html.matchAll(/class="barline" x1="([\d.]+)"/g)].map((match) => Number(match[1]));
   const firstNoteX = Number(html.match(/data-pitch="C3"[^>]+>\s*<ellipse[^>]+cx="([\d.]+)"/)[1]);
-  assert.equal(x(rests[0][1]) - firstNoteX, (bars[1] - bars[0] - 28) / 2);
+  assert.equal(restPositions[0] - firstNoteX, (bars[1] - bars[0] - 28) / 2);
   assert.match(beatGridMarkup(bass), /is-rest"><strong>2<\/strong><span>rest · silent/);
 });
 

@@ -68,11 +68,18 @@ test('paired P02 notation aligns two staves, barlines, hand labels, and whole-me
 });
 
 test('quarter rests occupy one beat in notation, count guides, and accessible text', () => {
-  const html = scoreMarkup(musicLibrary['R003-A']);
+  const example = musicLibrary['R003-A'];
+  for (const [options, x] of [[{}, 135.25], [{ enlarged: true }, 144], [{ shortRow: true }, 124]]) {
+    const html = scoreMarkup(example, { ...options, readingChallenge: true });
+    const rests = [...html.matchAll(/<g class="quarter-rest"[^>]*transform="translate\(([^)]+)\)"><path d="([^"]+)"\/><\/g>/g)];
+    assert.equal(rests.length, 1);
+    assert.equal(rests[0][1], `${x} 52`);
+    assert.match(rests[0][2], /^M [^C]+ L [^C]+ C .+ Z$/);
+    assert.doesNotMatch(html, /𝄽|class="pitch-label"|[A-G][34] quarter/);
+    assert.match(html, /bottom line, quarter note|ledger line below the staff, quarter note/);
+    assert.match(html, /quarter rest, one silent beat/);
+  }
   const grid = beatGridMarkup(musicLibrary['R003-A']);
-  assert.equal((html.match(/class="quarter-rest"/g) ?? []).length, 1);
-  assert.match(html, /quarter rest, one silent beat/);
-  assert.match(html, /𝄽/);
   assert.equal((grid.match(/<strong>[1-4]<\/strong>/g) ?? []).length, 4);
   assert.match(grid, /rest · silent/);
 });
