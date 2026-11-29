@@ -6,6 +6,9 @@
   "scripts": {
     "generate:audio": "node scripts/generate-audio.js",
     "test": "node --test",
-    "validate:content": "node scripts/validate-content.js"
+    "validate:content": "node scripts/validate-content.js",
+    "test:curriculum": "node scripts/check-curriculum-browser.js",
+    "test:progress-browser": "node scripts/check-progress-browser.js",
+    "verify:curriculum": "npm test && npm run validate:content && npm run test:curriculum && npm run test:progress-browser"
   }
 }
