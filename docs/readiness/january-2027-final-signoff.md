@@ -1,10 +1,16 @@
 # Piano Lab final technical sign-off
 
-**CONDITIONAL GO for a controlled January 1, 2027 start.** No technical release blocker was found in Chapters 01–02. The live application matches the tested candidate, including the quarter-rest correction. The learner reported accepting all four audio samples and all five visual and usability checks. Initial technique and instrument setup still need confirmation on the equipment the learner will use. The learner decides whether to start.
+**GO for a controlled January 1, 2027 start.** No technical release blocker was found in Chapters 01–02. The live application matched the tested candidate, including the quarter-rest correction. The learner reported accepting all four audio samples and all five visual and usability checks and has accepted the outstanding educational review risk.
+
+## Learner’s risk acceptance
+
+A qualified piano teacher did not review Sessions 001–02. Independent validation of physical technique and instructional progression remains outstanding. The learner understands and accepts this residual risk and has decided to begin January 1 without arranging that review. Teacher observation remains recommended and is no longer a launch condition.
+
+Avoid forcing an uncomfortable reach and stop if a movement causes pain. Use the app’s guidance or seek qualified instruction if difficulties persist.
 
 ## Release candidate
 
-Verified November 29, 2026, from a clean local `main` fast-forwarded to `origin/main` at `cbc2d1e75cb61f2114e916df604bc8b648caa54f`. This is the merge commit for [PR #22](https://github.com/sloj88/piano-lab/pull/22). No additional commits had merged after it. The sign-off branch adds documentation and two screenshots only. Its commit identifies the evidence record, while the SHA above identifies the application tested and deployed.
+Verified November 29, 2026, from a clean local `main` fast-forwarded to `origin/main` at `cbc2d1e75cb61f2114e916df604bc8b648caa54f`. This is the merge commit for [PR #22](https://github.com/sloj88/piano-lab/pull/22). It was the tip of `main` at verification. [PR #23](https://github.com/sloj88/piano-lab/pull/23) subsequently recorded the evidence in documentation and two screenshots. The SHA above identifies the application tested and deployed.
 
 ## Automated verification
 
@@ -37,19 +43,18 @@ The learner accepted four recordings and five usability checks, including the fi
 
 | Risk | Severity and disposition |
 | --- | --- |
-| Early technique and progression | **Medium, initial-use condition.** A qualified teacher still needs to observe Sessions 001–02 setup and early press, release, and smaller-pattern comfort on the intended instrument. A full check of progression, later hand transitions, and milestone pacing remains open. Content warnings record these review needs. A failed comfort or reach check in the first lessons would hold launch until resolved. |
+| Early technique and progression | **Medium, explicitly accepted by the learner.** Qualified observation of Sessions 001–02 setup, press and release, and smaller-pattern comfort remains recommended. Independent review of instructional progression, later hand transitions, and milestone pacing remains open. Content warnings record these review needs. |
 | Listening beyond the accepted samples | **Low for the start, open for later material.** Automated checks establish timing, signal presence, and asset integrity. Only the four accepted samples carry learner listening evidence. Clarity, balance, and expressive usefulness of the other recordings remain open. |
 | Cross-platform display and fonts | **Low for the reviewed setup, conditional on a changed device.** Quarter rests use SVG. Clefs still rely on platform fonts. Both were accepted in the reviewed experience. Other browser and OS combinations were outside this sign-off. |
 | Assistive technology | **Medium if required for initial use.** A real screen-reader session has not been performed. If the learner relies on one, confirm that Session 001 instructions, progress controls, and the Stuck route work in that setup before starting. |
-| Browser-local progress | **Medium, accepted storage limitation.** Verified IndexedDB transactions protect normal writes between tabs. Clearing site data, discarding the learning profile, or moving to a different browser or device can lose access to saved progress. Keep the normal learning profile and its site data. |
+| Browser-local progress | **Medium, accepted storage limitation.** The learner chose to use the same MacBook, browser, and existing browser profile at both practice locations throughout 2027. Progress stays in that profile’s local IndexedDB storage. Verified transactions protect normal writes between tabs. Keep the profile and its Piano Lab site data to preserve progress. Cloud and cross-device synchronization are outside the agreed scope. |
 
 Physical instrument setup, practice space, and routine belong to [personal readiness](january-2027-launch-acceptance.md#personal-readiness). They are separate from software defects.
 
 ## Conditions before January 1
 
-1. Have a qualified piano teacher check the first-session seating, reach, easy press and release, and smaller patterns used in Sessions 001–02 on the instrument chosen for launch. Resolve any discomfort or unreachable starting position before playing.
-2. Set up the chosen instrument and practice space. If starting on a travel keyboard, confirm sounding C4, transpose or octave settings, and the available range. Apply the same setup check before switching instruments later.
-3. Confirm the intended browser and, if used, the actual screen reader can present and operate Session 001. If the device or browser changes, repeat the clef and initial-screen checks in a disposable profile. Leave the regular profile and its saved site data intact.
-4. Keep the verified runtime as the release candidate. If runtime files change before launch, rerun the affected checks and verify the new Pages deployment. Evidence-only edits do not change this decision.
+1. Set up the primary acoustic piano and practice space for comfortable seating, relaxed playing, and a clear view of the screen. Before first using the travel keyboard, verify its usable range, sounding C4 and C3 where available, and octave or transpose settings.
+2. Confirm the intended browser and, if used, the actual screen reader can present and operate Session 001. Run any further checks in a disposable profile. Keep the learner’s January 1 starting state intact by preserving Piano Lab site data in the existing profile and leaving Reset alone.
+3. Keep the verified runtime as the release candidate. If runtime files change before launch, rerun the affected checks and verify the new Pages deployment. Evidence-only edits do not change this decision.
 
 Later teacher review and broader listening remain open. No release tag, merge, or deployment is part of this sign-off.
