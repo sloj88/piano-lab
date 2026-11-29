@@ -116,7 +116,7 @@ The first successful change creates the IndexedDB record. Both localStorage sour
 - A same-origin notification updates an open Home view and announces a reset. An active lesson refreshes on focus or resume. Each save reads the current record even if notifications are delayed or unavailable.
 - If IndexedDB is unavailable, a transaction fails, or the saved format is newer than this build, the app warns and keeps practice in the current tab’s memory. A failed write leaves the last committed record intact. Work done while the warning is active can be lost on reload or close. Clearing browser data or using a different profile or origin affects access to the saved record.
 
-Run `node scripts/check-progress-browser.js` with Node 22+ and an optional `CHROME_BIN`. The local runner creates disposable Chrome profiles and checks queued transactions, migration, reload, and representative lesson states at desktop and 390px.
+Run `npm run test:progress-browser` for queued transactions, migration, Reset and reload. Run `npm run test:curriculum` for all published steps and sampled learner journeys. Both use disposable Chrome profiles at desktop and 390px. See the [regression harness guide](readiness/curriculum-regression-harness.md) for targeted commands and release verification.
 
 ## Navigation and reinforcement
 
