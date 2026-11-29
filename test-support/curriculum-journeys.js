@@ -120,6 +120,83 @@ async function protectedScore(page, selector = '.notation-card > .score-figure')
   assert.equal(await page.evaluate(`document.querySelector(${JSON.stringify(selector + ' .pitch-label')})`), null);
 }
 
+async function visibleQuarterRest(page, selector, staff = '.staff-lines') {
+  await page.wait(selector);
+  const { box, middle, anchor, clip, label, scoreLabel } = await page.evaluate(`(() => {
+    const rest = document.querySelector(${JSON.stringify(selector)});
+    const path = rest.querySelector('path');
+    if (!path || rest.querySelector('text')) throw new Error('Quarter rest must be drawn without text');
+    rest.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+    const { x, y, width, height } = path.getBBox();
+    const onscreen = path.getBoundingClientRect();
+    const scrollBox = rest.closest('.score-scroll').getBoundingClientRect();
+    if (onscreen.left < Math.max(0, scrollBox.left) || onscreen.right > Math.min(innerWidth, scrollBox.right) ||
+        onscreen.top < 0 || onscreen.bottom > innerHeight) throw new Error('Quarter rest is clipped');
+    const svg = rest.ownerSVGElement;
+    return {
+      box: { x, y, width, height },
+      middle: svg.querySelector(${JSON.stringify(staff)}).children[2].y1.baseVal.value,
+      anchor: rest.transform.baseVal.getItem(0).matrix.f,
+      clip: { x: Math.floor(onscreen.left + scrollX), y: Math.floor(onscreen.top + scrollY),
+        width: Math.ceil(onscreen.right) - Math.floor(onscreen.left),
+        height: Math.ceil(onscreen.bottom) - Math.floor(onscreen.top), scale: 1 },
+      label: rest.getAttribute('aria-label'),
+      scoreLabel: svg.getAttribute('aria-label')
+    };
+  })()`);
+  assert.equal(label, 'quarter rest, one silent beat');
+  assert.equal(anchor, middle);
+  assert.ok(box.x >= -7 && box.x + box.width <= 7);
+  assert.ok(box.y < -12 && box.y + box.height > 12 && box.height < 48);
+
+  // Subtract the underlying staff to check for real ink across the symbol.
+  const capture = async () => (await page.send('Page.captureScreenshot', {
+    format: 'png', captureBeyondViewport: true, clip
+  })).data;
+  const painted = await capture();
+  const toggle = (value) => page.evaluate(`document.querySelector(${JSON.stringify(selector)}).style.visibility = '${value}'`);
+  await toggle('hidden');
+  const staffOnly = await capture().finally(() => toggle(''));
+  const rows = await page.evaluate(`(async () => {
+    const pixels = async (data) => {
+      const image = new Image();
+      image.src = 'data:image/png;base64,' + data;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const context = canvas.getContext('2d');
+      context.drawImage(image, 0, 0);
+      return context.getImageData(0, 0, image.width, image.height).data;
+    };
+    const [before, after] = await Promise.all([${JSON.stringify(staffOnly)}, ${JSON.stringify(painted)}].map(pixels));
+    return Array.from({ length: ${clip.height} }, (_, y) => {
+      const start = y * ${clip.width} * 4;
+      return before.slice(start, start + ${clip.width} * 4)
+        .some((channel, offset) => Math.abs(channel - after[start + offset]) > 24);
+    }).filter(Boolean).length;
+  })()`);
+  assert.ok(rows >= clip.height * 0.7, `Quarter rest only paints ${rows} of ${clip.height} rows: ${selector}`);
+  assert.ok(scoreLabel?.includes(label));
+  assert.ok((await imageNames(page)).includes(scoreLabel));
+}
+
+async function quarterRestRendering(page, catalog) {
+  await openFixture(page, catalog, '017', 'quarter-rest-meaning');
+  await visibleQuarterRest(page, '.notation-card > .score-figure .quarter-rest');
+  await activateByKeyboard(page, '.score-enlarge summary');
+  await visibleQuarterRest(page, '.score-enlarge[open] .quarter-rest');
+
+  await openFixture(page, catalog, '021', 'isolate-six-seven');
+  await visibleQuarterRest(page, '.paired-score-figure .quarter-rest:nth-child(1 of .quarter-rest)', '.treble-staff');
+  await visibleQuarterRest(page, '.paired-score-figure .quarter-rest:nth-child(3 of .quarter-rest)', '.bass-staff');
+
+  const finalStep = resolveLesson(catalog, '052').session.steps.at(-1).id;
+  await openFixture(page, catalog, '052', finalStep);
+  await activateByKeyboard(page, '.score-short-rows summary');
+  await visibleQuarterRest(page, '.score-short-rows[open] .quarter-rest');
+}
+
 async function milestones(page, catalog) {
   await openFixture(page, catalog, '024', 'milestone-rhythm');
   assert.match(await lessonText(page), /Use Measure 2.*Measure 1 first/);
@@ -204,6 +281,7 @@ export async function runCurriculumJourneys(page, catalog, music, reinforcement)
   const failures = [];
   const groups = [
     ['keyboard and score regression cases', () => historicalLessons(page, catalog)],
+    ['quarter-rest geometry and rendered pixels', () => quarterRestRendering(page, catalog)],
     ['milestones and hidden answers', () => milestones(page, catalog)],
     ['practice, repeat and Stuck return', () => supportAndHistory(page, catalog, reinforcement)],
     ['audio playback, listening and beat guide', () => sampleComponents(page, catalog, music)]
