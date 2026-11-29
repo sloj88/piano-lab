@@ -31,8 +31,11 @@ The learner reported that their regular browser still showed Session 001 at 0% a
 
 ## Personal readiness
 
-- Set a stable bench or chair, support both feet, and position the screen and speaker so the learner can see and hear comfortably.
-- On a travel keyboard, confirm sounding C4, check octave shift or transpose, and verify which lower keys are available before attempting material that uses them. Use the manual or a knowledgeable helper.
-- Choose a practice location and a manageable 10–15-minute window. Pause or repeat as needed.
+- **Home.** The acoustic piano is the primary learning instrument.
+- **Iowa condo.** Use the travel keyboard for weekday practice while working in Iowa. Before using it, check its usable key range, confirm sounding C4 and C3 where available, and verify octave shift and transpose settings. Use the manual or a knowledgeable helper.
+- **Both locations.** Set up stable, comfortable seating with supported feet. Place the screen where it is easy to read while playing and keep the playing position relaxed.
+- **Pace.** Sessions are self-paced and can be done at either location on any day. Choose a manageable 10–15-minute window and pause or repeat as needed.
 
-Qualified teacher observation remains open for early seating, reach, press and release, and the smaller hand pattern. Later checks include the G3-to-C3 return, dynamics, and the pacing of independent reading and milestones. If the learner uses a screen reader, verify the first lesson and Stuck route with their actual setup before starting. See the [final technical sign-off](january-2027-final-signoff.md) for the release decision and conditions.
+Progress is stored in the browser profile’s local IndexedDB database. Using the same MacBook and browser profile at both locations should preserve progress as long as the site data is retained. Different devices and profiles do not automatically synchronize.
+
+Qualified teacher observation remains recommended for early seating, reach, press and release, and the smaller hand pattern. Later checks include the G3-to-C3 return, dynamics, and the pacing of independent reading and milestones. If the learner uses a screen reader, verify the first lesson and Stuck route with their actual setup before starting. See the [final technical sign-off](january-2027-final-signoff.md) for the learner’s risk acceptance and remaining launch conditions.
