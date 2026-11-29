@@ -51,7 +51,7 @@ The learner should sit at a height and distance that allow the forearms to feel 
 
 **Instructional explanation**
 
-> The long keyboard is made from one small pattern repeated many times. The black keys come in groups of two and three. These groups are landmarks. Find two black keys: the white key immediately to their left is C. Middle C is the C nearest the middle of a standard piano; on a smaller keyboard it may sit a little away from the physical center.
+> The long keyboard is made from one small pattern repeated many times. The black keys come in groups of two and three. These groups are landmarks. Find a complete group of two black keys with a white key immediately to its left. That white key is C. Cropped keyboard edges can omit part of a group. Middle C is the fourth C on a standard 88-key acoustic piano. On a shorter keyboard, confirm sounding C4 from its range and settings or a known pitch. Check that C3 exists before using it, and use C4 alone if C3 is unavailable.
 >
 > Starting on middle C, the next white keys to the right are D, E, F, and G. Right-hand fingers are numbered from thumb to little finger: 1, 2, 3, 4, 5. Rest those fingers on C, D, E, F, G. Your first melody is C–D–E–G–E–D–C, using 1–2–3–5–3–2–1.
 
@@ -59,8 +59,8 @@ The learner should sit at a height and distance that allow the forearms to feel 
 
 **Core physical exercise**
 
-1. Point to two groups of two black keys and two groups of three on the instrument.
-2. Find C beside two different two-black-key groups; then find C4.
+1. Point to complete groups of two and three black keys. Use the diagram to compare an unavailable group.
+2. Find C beside a complete two-key group. Confirm C4, and check whether C3 is present before attempting the two-register exercise.
 3. Play C4–G4 one key at a time while saying the names.
 4. Place RH 1–5 on C4–G4. Release, shake out gently, and reset if the wrist or shoulder tightens.
 5. Play one K001 ascent and descent at any calm speed.
@@ -687,7 +687,7 @@ Point to the centered rest on the lower staff while the learner counts “1, 2, 
 
 ### 024 — Chapter 01 Milestone · Play
 
-Use 14 minutes as a planning estimate. Set one attempt per activity and pause at section changes. A small walk with each hand, one new clef line, one mixed-rhythm bar, one same/different choice, and one four-measure piece section keep the milestone representative. The remaining cards and longer performances can follow on a revisit. Proceed to reflection even if a part is unfinished. Sessions 021–023 likewise start with a section or one selected challenge. Session 022 offers the score on the first attempt and keeps replay after the first repair optional.
+Use 14 minutes as a planning estimate. Set one attempt per activity and pause at section changes. A small walk with each hand, one new clef line, Measure 2 of the mixed-rhythm card, one same/different choice, and one four-measure piece section keep the milestone representative. The remaining cards and longer performances can follow on a revisit. Proceed to reflection even if a part is unfinished. Sessions 021–023 likewise start with a section or one selected challenge. Session 022 offers the score on the first attempt and keeps replay after the first repair optional.
 
 - **Primary objective:** Demonstrate integrated beginner musicianship and make an evidence-based next-step choice.
 - **Prerequisites:** The learner chooses when to attempt; Session 023 is recommended, not a gate.
@@ -703,7 +703,7 @@ Use 14 minutes as a planning estimate. Set one attempt per activity and pause at
 
 1. Find your confirmed middle C and try a small walk with each hand.
 2. Read one new short clef line. Use landmark reminders if needed and try the other clef if time permits.
-3. Tap and play one bar of the mixed rhythm. Add the second bar if useful.
+3. Tap and play Measure 2 of the mixed rhythm. Measure 1 is an optional warm-up.
 4. Make one same/different choice with the E001 pair. Play a revealed pattern if useful.
 5. Prepare and try a section or all of P03 with the written dynamic in mind.
 6. Reflect on understanding, playing and one skill to revisit, even if some activities are unfinished.
@@ -715,6 +715,8 @@ Use 14 minutes as a planning estimate. Set one attempt per activity and pause at
 - **Practicing:** Open the one named reinforcement card and schedule a later milestone revisit.
 - **Stuck:** Use the reinforcement map to find the earliest prerequisite; prior completion and current position remain intact.
 - **Keep Playing:** Perform P01, P02, and P03 as a three-piece mini-recital with pauses to reset.
+
+The repair in Session 010 and performance in Session 016 keep the full score alongside the action. The enlarged view and optional reference remain available.
 
 ## Coherence validation
 

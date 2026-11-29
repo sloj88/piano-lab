@@ -101,6 +101,8 @@ Completing a reinforcement card may be recorded as a helpful event, but it must 
 - **Readiness indicator:** Identifies C4 and G4 from staff position without a mnemonic and plays the correct key in the fixed RH position.
 - **Later review:** C4-based step reading 009, M001 in 020, final piece 021–022, and landmarks in 023–024.
 
+Session 008 offers its own labeled landmark example in Stuck. This keeps the check-in in view. For later lessons, Session 008 is the earlier landmark lesson.
+
 ### RF-TREBLE-1 — Treble C4–D4–E4 step reading
 
 - **Relevant sessions:** Seed 009; apply 010, 018, 020–024.
@@ -144,7 +146,7 @@ Completing a reinforcement card may be recorded as a helpful event, but it must 
 ### RF-BASS-2 — Bass C3–D3–E3 step reading
 
 - **Relevant sessions:** Seed 014; apply 016, 018, 021–024.
-- **Short repeat:** Preview one N005 card from C3 and its direction, play after four counts, and reveal names after the attempt.
+- **Short repeat:** Use bass C3 as a landmark and derive the first written key from there. That key can be C3, D3, or E3. Play after four counts and check names after the attempt.
 - **Simpler prerequisite:** Read only C3/D3 two-note cards with LH 5/4. Reopen RF-BASS-1 if C3 is not recognized.
 - **Readiness indicator:** Plays a new four-note C3–E3 card without written letter names while maintaining the hand position.
 - **Later review:** P02 in 016, R004 bass cards in 018, P03 and milestones 021–024.

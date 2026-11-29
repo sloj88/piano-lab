@@ -3,7 +3,7 @@ export const reinforcementCatalog = {
     id: 'RF-KG-1',
     title: 'Keyboard groups and C landmarks',
     sessions: ['001', '002'],
-    repeat: 'Find three groups of two black keys. For each, point to the white key immediately left and say “C.” Return to the middle C confirmed in Session 001 and play it once. Recheck the register if you changed instruments.',
+    repeat: 'Find a complete group of two black keys with a white key immediately to its left. Point to that C. Try another group if available. Play your confirmed middle C if it is present, and recheck the register if you changed instruments.',
     prerequisite: 'Cover most of the keyboard so only one two-black-key group and nearby white keys remain. Touch the group, slide to its left edge, and point to C without playing.',
     readiness: 'You can find C beside two different two-black-key groups without counting white keys from an end.',
     earlierSessionId: null
@@ -61,7 +61,7 @@ export const reinforcementCatalog = {
     repeat: 'Shuffle four C and G cards. Point, name, and play; then perform N002 A after a count-in.',
     prerequisite: 'Match only middle C’s ledger-line note to middle C three times. Add G only after C is secure.',
     readiness: 'You can identify C and G from staff position without a mnemonic and play the correct key in the fixed right-hand position.',
-    earlierSessionId: '007'
+    earlierSessionId: '008'
   },
   'RF-TREBLE-1': {
     id: 'RF-TREBLE-1', title: 'Treble C–D–E step reading', sessions: ['009', '010'],
@@ -100,7 +100,7 @@ export const reinforcementCatalog = {
   },
   'RF-BASS-2': {
     id: 'RF-BASS-2', title: 'Bass C–D–E step reading', sessions: ['014', '016'],
-    repeat: 'Preview one N005 card from C3 and its direction, play after four counts, and reveal names after the attempt.',
+    repeat: 'Use written bass C3 as a landmark to find the first written note on your card. Start on that note, which may be C3, D3, or E3. Give a four-count, play, then check the note names.',
     prerequisite: 'Read only C3/D3 two-note cards with left-hand fingers 5 and 4. Reopen the bass-landmark support if C3 is not recognized.',
     readiness: 'You can play a new four-note C3–E3 card without written letter names while maintaining the hand position.',
     earlierSessionId: '013'

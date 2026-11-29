@@ -20,6 +20,16 @@ function audioButton(ref, action, { label = action, accessibleAction = action, t
   return `<button class="${classes}" type="button" data-audio-control="${ref}" data-audio-label="${label}" data-audio-action="${action}" data-audio-accessible-action="${accessibleAction}" aria-label="${initial.accessible}">${textButton ? action : initial.text}</button>`;
 }
 
+const keyboardDescriptions = {
+  groups: 'Complete black-key groups alternate between two and three.',
+  'middle-c': 'Middle C (C4) is the white key just left of a complete two-black-key group.',
+  'octave-c': 'Lower C (C3) is the next C to the left of middle C (C4). Each is just left of a complete two-black-key group in this diagram.',
+  'five-notes': 'From middle C, the white keys go right in order: C, D, E, F, G.',
+  'left-five-notes': 'From lower C (C3), the white keys go right in order: C, D, E, F, G.',
+  fingers: 'Right hand on C4 through G4: C thumb 1, D index 2, E middle 3, F ring 4, G little finger 5.',
+  'left-fingers': 'Left hand on C3 through G3: C little finger 5, D ring 4, E middle 3, F index 2, G thumb 1.'
+};
+
 export function keyboardMarkup(config) {
   const highlighted = new Set(config.highlights ?? []);
   const whiteKeys = WHITE_NOTES.map((key) => {
@@ -37,8 +47,9 @@ export function keyboardMarkup(config) {
   }).join('');
   const blackKeys = BLACK_KEYS.map((key) => `<div class="black-key" style="--left:${((key.after + 1) / WHITE_NOTES.length) * 100}%" data-note="${key.id}"></div>`).join('');
   const groups = config.labels === 'groups' ? '<span class="group-label group-two">group of 2</span><span class="group-label group-three">group of 3</span>' : '';
-  const description = highlighted.size ? `highlighted ${[...highlighted].join(', ')}` : 'groups of black and white keys';
-  return `<figure class="keyboard-figure"><div class="keyboard" role="img" aria-label="Piano keyboard diagram showing ${description}">${whiteKeys}${blackKeys}${groups}</div><figcaption>Keyboard section from C to C · Green keys are the focus notes</figcaption></figure>`;
+  const description = keyboardDescriptions[config.labels] ?? keyboardDescriptions.groups;
+  const focus = highlighted.size ? ` Focus keys: ${[...highlighted].join(', ')}.` : '';
+  return `<figure class="keyboard-figure"><div class="keyboard" role="img" aria-label="Piano keyboard diagram. ${description}${focus}">${whiteKeys}${blackKeys}${groups}</div><figcaption>Keyboard section from C to C · Green keys are the focus notes</figcaption></figure>`;
 }
 
 function fingerMarkup(hand = 'right') {
@@ -269,8 +280,12 @@ export function renderReadinessGuidance(session, state, reinforcements, context 
   const earlierSessionId = config.earlierSessionId ?? reinforcement.earlierSessionId;
   const options = readiness === 'stuck' && !config.earlierSessionId ? reinforcement.revisitOptions : undefined;
   const revisits = options ?? (earlierSessionId ? [{ sessionId: earlierSessionId }] : []);
-  const revisitButtons = renderRevisitButtons(revisits);
-  return `<div class="reinforcement-card"><p><strong>${config.label}:</strong> ${config.guidance}</p><h4>${reinforcement.title}</h4><p>${instruction}</p><button class="text-button" type="button" data-reinforcement="${reinforcement.id}" data-reinforcement-kind="${readiness}">I tried this support</button>${revisitButtons}</div>`;
+  const revisitButtons = renderRevisitButtons(revisits.filter(({ sessionId }) => sessionId !== session.id));
+  const review = readiness === 'stuck' && config.reviewMusicRef ? notationMarkup({
+    musicRefs: [config.reviewMusicRef],
+    options: { hiddenUntilReveal: true, showLabels: true, revealLabel: 'Open the landmark example' }
+  }, context) : '';
+  return `<div class="reinforcement-card"><p><strong>${config.label}:</strong> ${config.guidance}</p><h4>${reinforcement.title}</h4><p>${instruction}</p>${review}<button class="text-button" type="button" data-reinforcement="${reinforcement.id}" data-reinforcement-kind="${readiness}">I tried this support</button>${revisitButtons}</div>`;
 }
 
 export function renderSessionEnding(session, state, reinforcements, context = {}) {

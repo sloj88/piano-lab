@@ -3,7 +3,5 @@ export function finishSession(store, sessionId) {
 }
 
 export function continueSession(store, sessionId, targetSessionId, advancesCurrent) {
-  let progress = store.completeSession(sessionId);
-  if (advancesCurrent) progress = store.setCurrentSession(targetSessionId);
-  return progress;
+  return store.completeSession(sessionId, advancesCurrent ? targetSessionId : undefined);
 }

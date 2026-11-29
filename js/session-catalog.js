@@ -61,10 +61,10 @@ const publishedSteps = [
         ]
       },
       { type: 'keyboard', labels: 'groups', highlights: [], assetRef: 'keyboard-c3-c5' },
-      { type: 'text', phase: 'demonstrate', paragraphs: ['Start at the left side of your instrument and let your eyes travel to the right: two black keys, then three, then two, then three.'] },
+      { type: 'text', phase: 'demonstrate', paragraphs: ['Look for complete groups in the middle of your keyboard. They alternate between two black keys and three. A group at either end may be cut short.'] },
       {
         type: 'practice', phase: 'try',
-        instruction: 'On your physical instrument, point to every group of two black keys. Then point to every group of three. Do not play yet—just notice the repeating shape.',
+        instruction: 'Point to one complete group of two black keys and one of three if you can find both. If a group is missing on your keyboard, find it in the diagram. Notice the shape before playing.',
         hint: 'If the keys blur together, cover part of the keyboard with a sheet of paper and examine one small area at a time.'
       },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you find a two-key group without counting from the end of the piano? That visual landmark is the skill you need.', legacySelfCheck: true }
@@ -79,7 +79,7 @@ const publishedSteps = [
       {
         type: 'text', phase: 'explain',
         paragraphs: [
-          'Find any group of <strong>two black keys</strong>. The white key immediately to its left is <strong>C</strong>. Every C on the keyboard follows this rule.',
+          'Find a complete group of <strong>two black keys</strong>. When the white key immediately to its left is present, that key is <strong>C</strong>. Use a complete group away from a cropped edge. The highest C of an 88-key piano has no black keys to its right.',
           '<strong>Middle C</strong> names one particular C sound, also called <strong>C4</strong> here. On a standard 88-key acoustic piano, middle C is the fourth C from the left.',
           '<strong>Short or travel keyboard:</strong> The middle of the case cannot tell you which C sounds as C4. Set octave shift and transpose to 0, if your keyboard has those controls. Octave shift moves the sound to a higher or lower register. Transpose can change which note a key sounds.',
           'Check the manual’s key-range diagram or the labeled notes on your keyboard. If the manual gives the lowest note, count up from it using the repeating C groups. If its octave numbers differ or it gives no range, ask someone to help match your C to a verified middle C on an acoustic piano.'
@@ -89,7 +89,7 @@ const publishedSteps = [
       { type: 'text', phase: 'demonstrate', paragraphs: ['In the diagram, the green key is middle C. Notice that it sits directly to the left of a two-black-key group.'] },
       {
         type: 'practice', phase: 'try',
-        instruction: 'Confirm middle C on your instrument, then play it once with any right-hand finger. Point to the next C to its left, called C3. Briefly touch each C with the nearer hand. Move your arm freely between them and release after each touch.',
+        instruction: 'Before playing, check that your instrument has the confirmed middle C (C4) and the next C to its left, called C3. If both are present, play C4 with your right hand, release, then touch C3 with your left hand. If C3 is missing, play only your confirmed C4. If C4 is unavailable or uncertain, practise finding a C beside a complete group and use the acoustic piano or ask for help before the register exercise.',
         hint: 'The black-key group finds a C. Your instrument check tells you which C it is. If you cannot yet confirm C4, practise finding any C and ask for help before choosing a register.'
       },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you find your confirmed middle C again? Repeat the register check whenever you change instruments.', legacySelfCheck: true }
@@ -112,7 +112,7 @@ const publishedSteps = [
       { type: 'text', phase: 'demonstrate', paragraphs: ['Trace the five green keys from left to right and say their names aloud: C, D, E, F, G.'] },
       {
         type: 'practice', phase: 'try',
-        instruction: 'On your piano, find middle C. Play C, then move right one white key at a time through D, E, F, and G. Say each letter before you press the key.',
+        instruction: 'On your piano, find middle C. Play C, then move right one white key at a time through D, E, F, and G. Say each letter before you press the key. If your keyboard ends sooner, stop at the last available key.',
         hint: 'If you lose your place, return to the two-black-key group: C is left of it, D is between it, and E is right of it.'
       },
       { type: 'reflection', phase: 'reflect', prompt: 'Could you find C, D, and E? If you want another try, find G and F out of order.', legacySelfCheck: true }
@@ -160,7 +160,7 @@ const publishedSteps = [
       { type: 'musical-pattern', musicRef: 'M001' },
       {
         type: 'practice', phase: 'try',
-        instruction: 'Say the note names, then try the opening C–D or C–D–E on your piano. That is enough for a first try. If the hand moves easily, play more of the melody at your own pace.',
+        instruction: 'Say the note names, then try the opening C–D or C–D–E on your piano. That is enough for a first try. If the hand moves easily and the keys are present, play more at your own pace. If only middle C is available for this exercise, one easy press and release is enough today.',
         hint: 'Let your hand move easily toward G. If reaching it feels awkward, stop after the opening notes and release your hand.'
       },
       { type: 'reflection', phase: 'reflect', prompt: 'Which part could you play comfortably? Try the opening from memory only if you want another go.', legacySelfCheck: true }
@@ -241,7 +241,7 @@ const sliceBSessions = () => [
     readiness: {
       ready: { label: 'Ready', guidance: 'Continue when you choose, or shuffle the two landmarks once more.' },
       practicing: { label: 'Practicing', guidance: 'Point, name, and play four mixed C and G cards.', reinforcementRefs: ['RF-READ-2'] },
-      stuck: { label: 'Stuck', guidance: 'Match only the ledger-line middle C before adding G.', reinforcementRefs: ['RF-READ-2'], earlierSessionId: '007' }
+      stuck: { label: 'Stuck', guidance: 'Open the treble landmark example here. Find middle C on the short line below the staff before adding G.', reinforcementRefs: ['RF-READ-2'], reviewMusicRef: 'N002-A' }
     },
     reinforcementRefs: ['RF-READ-1', 'RF-READ-2'],
     pedagogicalReview: ['Session 008 treble-clef, ledger-line, and landmark teaching require qualified piano-teacher review.']
@@ -287,8 +287,8 @@ const session002Steps = [
     id: 'retrieve-landmarks', title: 'Find the landmarks again', kicker: 'Try before the hint',
     intro: 'A short memory attempt makes the keyboard pattern easier to retrieve next time.',
     blocks: [
-      { type: 'text', phase: 'explain', paragraphs: ['Without opening a diagram, look for a group of <strong>two black keys</strong>. The white key immediately to its left is C. Find two Cs, then return to the middle C you confirmed in Session 001.'] },
-      { type: 'practice', phase: 'try', instruction: 'On your physical instrument, point to two groups of two black keys, find the C beside each one, and return to your confirmed middle C. If you changed instruments, repeat the setup check in Session 001.', hint: 'C is the white key immediately to the left of two black keys. On a standard 88-key acoustic piano, use the fourth C from the left. On a travel keyboard, check the key range and octave/transpose settings in Session 001.', hintVisual: { type: 'keyboard', labels: 'middle-c', highlights: ['C4'], assetRef: 'keyboard-c3-c5' } },
+      { type: 'text', phase: 'explain', paragraphs: ['Without opening a diagram, look for a group of <strong>two black keys</strong>. The white key immediately to its left is C. Find a C, then return to the middle C you confirmed in Session 001 if it is available.'] },
+      { type: 'practice', phase: 'try', instruction: 'Find the C to the left of one complete two-key group. Try a second group if your keyboard has one. If you changed instruments, repeat the setup check in Session 001 before using middle C.', hint: 'C is the white key immediately to the left of two black keys. On a standard 88-key acoustic piano, use the fourth C from the left. On a travel keyboard, check the key range and octave/transpose settings in Session 001.', hintVisual: { type: 'keyboard', labels: 'middle-c', highlights: ['C4'], assetRef: 'keyboard-c3-c5' } },
       { type: 'reflection', phase: 'reflect', prompt: 'Could you use the black-key shape without counting white keys from one end?', legacySelfCheck: true }
     ]
   },
@@ -630,6 +630,7 @@ const session010Steps = [
     id: 'repair-and-replay', title: 'Repair one measure and replay', kicker: 'Practice a specific place',
     intro: 'One named repair is more useful than judging the whole performance.',
     blocks: [
+      { type: 'notation', musicRefs: ['P01'], options: { measureNumbers: true, showStartingFinger: true, enlarge: true } },
       { type: 'practice', phase: 'try', instruction: 'Choose one measure to revisit. Count it, play it slowly once, then add the next measure or replay the piece if useful.', hint: 'If the whole piece feels too large, prepare and play only Measures 1–2 today.' },
       { type: 'audio-reference', title: 'Reference performances', collapsed: true, summary: 'Hear after my try', tracks: [{ assetRef: 'p01-practice', label: 'Play the practice version at 56 bpm' }, { assetRef: 'p01-musical', label: 'Play the faster reference at 64 bpm' }], transcript: 'Both recordings use the same notes and tone settings after a spoken four-count. The faster reference changes the pace. For a change in loudness within a phrase, compare the models in Session 020.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you show your preview method and complete the phrase with a recognizable ending?', legacySelfCheck: true }
@@ -867,6 +868,7 @@ const session016Steps = [
     id: 'play-two-hand-conversation', title: 'Play the complete conversation', kicker: 'Change hands by measure',
     intro: 'Practice each hand change, then keep the musical thread through all four measures.',
     blocks: [
+      { type: 'notation', musicRefs: ['P02'], options: { measureNumbers: true, showEntranceFingers: true, enlarge: true } },
       { type: 'practice', phase: 'try', instruction: 'Practice the Measure 1→2 and Measure 3→4 changes. Then count four and play all of Hello, Down There at a comfortable 52–60 bpm. Repair one transition and replay.', hint: 'If needed, play Measure 1, count one full silent four-beat measure with both hands prepared, then play Measure 2.' },
       { type: 'audio-reference', title: 'Reference performances', collapsed: true, summary: 'Hear after my try', tracks: [{ assetRef: 'p02-practice', label: 'Play the practice version at 52 bpm' }, { assetRef: 'p02-musical', label: 'Play the faster reference at 60 bpm' }], transcript: 'Four-count, then RH Measure 1, LH Measure 2, RH Measure 3, and LH Measure 4. No notes sound simultaneously.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you follow top/right and bottom/left staves and change hands while the count continues?', legacySelfCheck: true }
@@ -1206,7 +1208,7 @@ const session024Steps = [
     intro: 'This two-measure card includes quarters, a half note, and a quarter rest.',
     blocks: [
       independentScore(['R004-E'], { cardTitles: ['Mixed rhythm review'], showBeatGrid: true }),
-      { type: 'practice', phase: 'try', instruction: 'Speak and tap one measure, then play it after a four-count while keeping time through silence. Add the second measure if there is time.', hint: 'Keep counting during any hold or rest. Check the beat guide after your attempt.' },
+      { type: 'practice', phase: 'try', instruction: 'Use Measure 2 for your rhythm attempt. Speak and tap it, then play it after a four-count at the same pace. If you want a warm-up, try Measure 1 first.', hint: 'Keep counting during any hold or rest. Check the beat guide after your attempt.' },
       { type: 'reflection', phase: 'reflect', prompt: 'Can you distinguish continuing sound, silence, and a new note inside the pulse?', legacySelfCheck: true }
     ]
   },

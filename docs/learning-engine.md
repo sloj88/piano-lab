@@ -79,7 +79,7 @@ Future blocks should be added only with real session content, a renderer, access
 
 ## Progress model
 
-The engine stores v2 state under `piano-lab.progress.v2`. It keeps these concepts independent:
+The engine stores schema v3 in the `piano-lab.learning` IndexedDB database, in one record named `sessions` in the `progress` object store. It keeps these concepts independent.
 
 1. `currentSessionId`: furthest/current position in the main sequence;
 2. per-session `completed` history;
@@ -97,16 +97,26 @@ The sidebar labels three different signals rather than compressing them into one
 - **Position** reports the currently viewed step, such as “Step 2 of 5.” Repeating may intentionally return this to Step 1 without implying lost learning.
 - **Core status** reports whether the session has ever been explicitly completed. It remains completed through repeats and revisits, even if self-assessments are still developing.
 
-### v0.1 preservation
+### Previous progress records
 
-The original key remains `piano-lab.progress.v1`. When no v2 record exists, the engine reads v1 once and maps:
+With no IndexedDB record, the engine imports `piano-lab.progress.v2` from localStorage. If v2 is absent, it reads `piano-lab.progress.v1` and maps the following fields.
 
 - `currentStep` to Session 001's current step;
 - every indexed understanding/playing check to the corresponding published step;
 - all-understanding and all-playing to the initial session-level reflections; and
 - fully checked legacy progress to completed/Ready.
 
-The migration never writes, changes, or removes the v1 key. The first subsequent change writes v2. Reset writes a fresh v2 record, preventing the preserved legacy record from being imported again on reload. If localStorage cannot be read or written, the same normalized state remains available in memory for the page session. If an older application encounters an unknown future schema version, it uses memory for that page session and leaves the newer stored record untouched.
+The first successful change creates the IndexedDB record. Both localStorage source keys remain intact. A still-open tab running the pre-update code can only write its old localStorage record. Once the new record exists, reload the old tab before taking any further actions there. Later changes to the old snapshot are retained in the old key and are not reconciled into IndexedDB. They do not identify which fields the learner changed.
+
+### Save and Reset across tabs
+
+- Every change reads the current record and updates the relevant field in one IndexedDB read/write transaction. A second transaction in the same scope sees the first transaction's committed values. Continue records completion and advances only from the current session to its immediate successor in the same transaction. The interface uses the result after the transaction completes. [IndexedDB transaction scheduling](https://www.w3.org/TR/IndexedDB-3/#transaction-scheduling)
+- Changes to different fields accumulate. For two explicit changes to the same field, the last committed value wins, including an unchecked assessment. The saved step is shared for that session and follows the last explicit step change. Recording the same support in two tabs adds both increments.
+- Reset replaces the record and increments its reset generation in one transaction. An action begun from an older generation leaves the new record intact. The tab returns to Home with notice of the reset. Following a reset, the new record prevents v1 or v2 data from being imported on reload.
+- A same-origin notification updates an open Home view and announces a reset. An active lesson refreshes on focus or resume. Each save reads the current record even if notifications are delayed or unavailable.
+- If IndexedDB is unavailable, a transaction fails, or the saved format is newer than this build, the app warns and keeps practice in the current tab’s memory. A failed write leaves the last committed record intact. Work done while the warning is active can be lost on reload or close. Clearing browser data or using a different profile or origin affects access to the saved record.
+
+Run `node scripts/check-progress-browser.js` with Node 22+ and an optional `CHROME_BIN`. The local runner creates disposable Chrome profiles and checks queued transactions, migration, reload, and representative lesson states at desktop and 390px.
 
 ## Navigation and reinforcement
 
@@ -159,6 +169,6 @@ Arbitrary `voices` or unrecognized `staves` still fail with `polyphony-unsupport
 - Chapter 03 has yet to be implemented. Qualified piano-educator and adult-beginner review are pending.
 - Listening and reference demonstrations use locally bundled spoken counts and compact synthesized tones, not teacher-performed piano recordings. Their pitch, timing, file format, and references are tested, but timbre, balance, and learning effectiveness still require human and teacher review.
 - Single-staff scores support 2/4, 3/4, and 4/4, with meter-aware beat grids and one spoken count-in bar in generated models. They show whole, half, and quarter notes, quarter and half rests, eighth-note pairs, and cross-bar ties between matching quarter notes. Pair onsets are checked against whole beats. A tie carries one synthesized attack through the first beat of the next bar. Tied examples use a single scrollable system, so the curve stays intact at narrow widths. Paired scores use 4/4 and retain the waiting sign.
-- The v2 migration supports the existing v1 shape; future schema versions need explicit migration functions rather than silent coercion.
-- localStorage remains browser/device-local with no account or cloud synchronization.
+- Migration supports v1 and v2. A future schema will need an explicit migration.
+- Progress remains local to the browser profile and origin.
 - The engine records self-report and completion; it does not verify playing.
