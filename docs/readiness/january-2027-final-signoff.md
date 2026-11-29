@@ -47,14 +47,14 @@ The learner accepted four recordings and five usability checks, including the fi
 | Listening beyond the accepted samples | **Low for the start, open for later material.** Automated checks establish timing, signal presence, and asset integrity. Only the four accepted samples carry learner listening evidence. Clarity, balance, and expressive usefulness of the other recordings remain open. |
 | Cross-platform display and fonts | **Low for the reviewed setup, conditional on a changed device.** Quarter rests use SVG. Clefs still rely on platform fonts. Both were accepted in the reviewed experience. Other browser and OS combinations were outside this sign-off. |
 | Assistive technology | **Medium if required for initial use.** A real screen-reader session has not been performed. If the learner relies on one, confirm that Session 001 instructions, progress controls, and the Stuck route work in that setup before starting. |
-| Browser-local progress | **Medium, accepted storage limitation.** Progress lives in the browser profile’s local IndexedDB storage. Verified transactions protect normal writes between tabs. Using the same MacBook and browser profile at both locations should preserve progress while its site data is retained. Different devices and profiles do not automatically synchronize. Clearing site data or discarding the profile can remove access to saved progress. |
+| Browser-local progress | **Medium, accepted storage limitation.** The learner chose to use the same MacBook, browser, and existing browser profile at both practice locations throughout 2027. Progress stays in that profile’s local IndexedDB storage. Verified transactions protect normal writes between tabs. Keep the profile and its Piano Lab site data to preserve progress. Cloud and cross-device synchronization are outside the agreed scope. |
 
 Physical instrument setup, practice space, and routine belong to [personal readiness](january-2027-launch-acceptance.md#personal-readiness). They are separate from software defects.
 
 ## Conditions before January 1
 
 1. Set up the primary acoustic piano and practice space for comfortable seating, relaxed playing, and a clear view of the screen. Before first using the travel keyboard, verify its usable range, sounding C4 and C3 where available, and octave or transpose settings.
-2. Confirm the intended browser and, if used, the actual screen reader can present and operate Session 001. If the device or browser changes, repeat the clef and initial-screen checks in a disposable profile. Leave the regular profile and its saved site data intact.
+2. Confirm the intended browser and, if used, the actual screen reader can present and operate Session 001. Run any further checks in a disposable profile. Keep the learner’s January 1 starting state intact by preserving Piano Lab site data in the existing profile and leaving Reset alone.
 3. Keep the verified runtime as the release candidate. If runtime files change before launch, rerun the affected checks and verify the new Pages deployment. Evidence-only edits do not change this decision.
 
 Later teacher review and broader listening remain open. No release tag, merge, or deployment is part of this sign-off.

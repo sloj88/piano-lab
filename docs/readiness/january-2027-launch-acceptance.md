@@ -36,6 +36,8 @@ The learner reported that their regular browser still showed Session 001 at 0% a
 - **Both locations.** Set up stable, comfortable seating with supported feet. Place the screen where it is easy to read while playing and keep the playing position relaxed.
 - **Pace.** Sessions are self-paced and can be done at either location on any day. Choose a manageable 10–15-minute window and pause or repeat as needed.
 
-Progress is stored in the browser profile’s local IndexedDB database. Using the same MacBook and browser profile at both locations should preserve progress as long as the site data is retained. Different devices and profiles do not automatically synchronize.
+**Device plan for 2027.** The learner will use the same MacBook at home and in Iowa, with one consistent browser and the existing Piano Lab browser profile throughout the year. Progress stays in that profile’s local IndexedDB database. Keep the profile and its Piano Lab site data so progress carries between locations. The learner chose this setup for simplicity. Different devices and profiles do not synchronize, and adding synchronization is outside the agreed scope.
+
+Preserve the learner’s January 1 starting state. Keep Reset and practice checks out of the regular profile, and leave its Piano Lab site data intact.
 
 Qualified teacher observation remains recommended for early seating, reach, press and release, and the smaller hand pattern. Later checks include the G3-to-C3 return, dynamics, and the pacing of independent reading and milestones. If the learner uses a screen reader, verify the first lesson and Stuck route with their actual setup before starting. See the [final technical sign-off](january-2027-final-signoff.md) for the learner’s risk acceptance and remaining launch conditions.
